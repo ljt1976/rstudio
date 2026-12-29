@@ -1,0 +1,6 @@
+# Stage-1 keypoint detection additionally needs Ultralytics.
+# IMPORTANT: YOLO26 weights (yolo26n/s/m/l/x-pose.pt, released 2026-01,
+# assets tag v8.4.0) require ultralytics>=8.4.0. The often-quoted 8.3.10
+# predates YOLO26 and cannot load yolo26*-pose.pt.
+-r requirements.txt
+ultralytics>=8.4.0
