@@ -1,0 +1,11 @@
+# Stage-2 bone-age regression core.
+# Tested target: Python 3.10-3.12 + CUDA 12.x. CPU wheels work for smoke tests.
+torch>=2.2
+torchvision>=0.17
+timm>=0.9.16
+numpy>=1.26,<3
+pandas>=2.0
+opencv-python>=4.8
+Pillow>=10
+tqdm>=4.66
+PyYAML>=6.0
