@@ -1,0 +1,7 @@
+# PriceRadar 核心功能（采集模拟源 / 清洗分析 / CLI / Web 服务 / HTML 报告）
+# 仅依赖 Python 3.10+ 标准库，无需安装任何第三方包即可运行：
+#   python -m price_compare web
+#   python -m price_compare search "无线蓝牙耳机"
+
+# 可选：仅在使用 `--mode live` 真实 HTTP 抓取时需要
+requests>=2.31

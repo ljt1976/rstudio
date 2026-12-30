@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PriceRadar · 电商商品价格采集与对比工具</title>
+  <style>
+/* PriceRadar 演示网页样式 —— 纯原生 CSS，无外部依赖 */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #1c2433;
+  --ink-2: #556070;
+  --ink-3: #8a94a6;
+  --line: #e6eaf2;
+  --brand: #2f6bff;
+  --brand-dark: #1e4fd6;
+  --brand-soft: #eaf0ff;
+  --red: #e1251b;
+  --orange: #ff6a00;
+  --pink: #d63384;
+  --green: #12a150;
+  --gold: #f5a623;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(28, 36, 51, 0.07);
+  --shadow-lg: 0 16px 48px rgba(28, 36, 51, 0.18);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.hidden { display: none !important; }
+
+/* ---------- 顶部 ---------- */
+.topbar {
+  background: linear-gradient(120deg, #16234a 0%, #1e3a8a 55%, #2f6bff 100%);
+  color: #fff;
+  padding: 22px 0;
+  box-shadow: var(--shadow);
+}
+.topbar-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo {
+  width: 46px; height: 46px; border-radius: 12px; flex: none;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 18px; letter-spacing: 0.5px;
+  backdrop-filter: blur(4px);
+}
+.brand-text h1 { margin: 0; font-size: 21px; letter-spacing: 0.5px; }
+.brand-text p { margin: 4px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.mode-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 12px; border-radius: 999px; font-size: 12.5px;
+  white-space: nowrap;
+}
+.version-pill { font-size: 12px; color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.25); padding: 5px 9px; border-radius: 999px; }
+
+/* ---------- 布局 ---------- */
+.container { max-width: 1280px; margin: 22px auto 60px; padding: 0 24px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 18px 20px; margin-bottom: 18px;
+}
+h2, h3 { margin: 0; }
+
+/* ---------- 搜索区 ---------- */
+.search-card { position: sticky; top: 10px; z-index: 30; }
+.search-row { display: flex; gap: 12px; }
+.search-input-wrap { position: relative; flex: 1; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; opacity: .55; }
+#keywordInput {
+  width: 100%; padding: 13px 16px 13px 40px; font-size: 15px;
+  border: 1.5px solid var(--line); border-radius: 11px; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  background: #fafbfe;
+}
+#keywordInput:focus { border-color: var(--brand); background: #fff; box-shadow: 0 0 0 4px rgba(47,107,255,.12); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  color: #fff; border: none; border-radius: 11px;
+  padding: 0 26px; font-size: 15px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: transform .12s, box-shadow .12s, opacity .12s;
+  box-shadow: 0 6px 16px rgba(47, 107, 255, 0.32);
+  white-space: nowrap;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(47,107,255,.4); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: .65; cursor: wait; transform: none; }
+.btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 9px; }
+.btn-ghost {
+  background: #fff; border: 1.5px solid var(--line); color: var(--ink-2);
+  border-radius: 9px; padding: 8px 14px; font-size: 13px; cursor: pointer;
+  transition: border-color .15s, color .15s; white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+.btn-spinner {
+  width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.options-row { display: flex; align-items: center; gap: 22px; margin-top: 14px; flex-wrap: wrap; }
+.platform-checks { display: flex; gap: 16px; flex-wrap: wrap; }
+.plat-check { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 13.5px; color: var(--ink-2); user-select: none; }
+.plat-check input { accent-color: var(--brand); width: 15px; height: 15px; cursor: pointer; }
+.plat-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.opt { font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+.opt select {
+  padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px;
+  font-size: 13px; background: #fafbfe; color: var(--ink); cursor: pointer; outline: none;
+}
+.command-line {
+  margin-top: 14px; background: #0f1730; color: #9fe870; border-radius: 10px;
+  padding: 9px 14px; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px;
+  display: flex; align-items: center; gap: 10px; overflow-x: auto;
+}
+.command-line code { color: #c9d7ff; white-space: nowrap; flex: 1; }
+.cmd-prefix { color: #9fe870; font-weight: 700; }
+.cmd-copy { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #cdd8ff; border-radius: 7px; padding: 3px 10px; font-size: 11.5px; cursor: pointer; flex: none; }
+.cmd-copy:hover { background: rgba(255,255,255,.2); }
+
+/* ---------- 加载 / 错误 ---------- */
+.loading-box { padding: 26px 20px; }
+.loading-steps { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.step {
+  flex: 1; min-width: 200px; text-align: center; padding: 12px 10px;
+  border-radius: 10px; background: #f2f5fb; color: var(--ink-3);
+  font-size: 13px; transition: all .25s; border: 1px dashed transparent;
+}
+.step.active { background: var(--brand-soft); color: var(--brand-dark); border-color: rgba(47,107,255,.35); font-weight: 600; }
+.step.done { background: #e9f9f0; color: var(--green); }
+.error-box { border-left: 4px solid var(--red); background: #fff5f5; color: #8a1f17; }
+.error-box .err-title { font-weight: 700; margin-bottom: 6px; }
+.error-box pre { white-space: pre-wrap; word-break: break-all; font-size: 12.5px; margin: 8px 0 0; font-family: inherit; }
+
+/* ---------- 原始数据 ---------- */
+.raw-card { border-left: 4px solid var(--gold); }
+.raw-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.raw-head h2 { font-size: 16px; }
+.raw-sub { margin: 6px 0 0; color: var(--ink-2); font-size: 13px; }
+.raw-table-wrap { margin-top: 14px; max-height: 460px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+
+/* ---------- KPI ---------- */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.kpi-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.kpi-card::after { content: ""; position: absolute; right: -22px; top: -22px; width: 84px; height: 84px; border-radius: 50%; background: var(--brand-soft); opacity: .8; }
+.kpi-card.k-red::after { background: #ffeceb; }
+.kpi-card.k-green::after { background: #e6f8ef; }
+.kpi-card.k-gold::after { background: #fff5dd; }
+.kpi-label { font-size: 12.5px; color: var(--ink-3); position: relative; z-index: 1; }
+.kpi-value { font-size: 26px; font-weight: 800; margin-top: 4px; position: relative; z-index: 1; letter-spacing: .3px; }
+.kpi-value .unit { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-left: 2px; }
+.kpi-foot { font-size: 12px; color: var(--ink-2); margin-top: 4px; position: relative; z-index: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-red .kpi-value { color: var(--red); }
+.k-green .kpi-value { color: var(--green); }
+.k-gold .kpi-value { color: #c47e00; }
+
+/* ---------- 推荐卡片 ---------- */
+.rec-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.rec-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 15px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+  border-top: 3px solid var(--brand); transition: transform .15s, box-shadow .15s;
+}
+.rec-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.rec-card.r-value { border-top-color: var(--gold); }
+.rec-card.r-sales { border-top-color: var(--pink); }
+.rec-card.r-rating { border-top-color: var(--green); }
+.rec-badge { align-self: flex-start; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff; background: var(--brand); }
+.r-value .rec-badge { background: var(--gold); }
+.r-sales .rec-badge { background: var(--pink); }
+.r-rating .rec-badge { background: var(--green); }
+.rec-title { font-size: 13.5px; font-weight: 600; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 39px; }
+.rec-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rec-price { color: var(--red); font-size: 20px; font-weight: 800; }
+.rec-score { font-size: 12px; color: var(--ink-3); }
+.rec-platform { font-size: 12px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.rec-link { margin-top: auto; font-size: 12.5px; color: var(--brand); text-decoration: none; font-weight: 600; }
+.rec-link:hover { text-decoration: underline; }
+
+/* ---------- 清洗条 ---------- */
+.clean-strip { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: linear-gradient(100deg, #f3f8ff, #ffffff 60%); }
+.clean-strip .cs-title { font-weight: 700; font-size: 14px; }
+.cs-stat { font-size: 13px; color: var(--ink-2); }
+.cs-stat b { color: var(--ink); font-size: 15px; }
+.cs-arrow { color: var(--ink-3); }
+.cs-pill { background: #e9f9f0; color: var(--green); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+/* ---------- 图表 ---------- */
+.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.chart-card { margin-bottom: 0; }
+.chart-wide { grid-column: 1 / -1; }
+.chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.chart-head h3 { font-size: 15.5px; }
+.chart-note { font-size: 12px; color: var(--ink-3); }
+.chart-body { width: 100%; }
+.chart-body svg { width: 100%; height: auto; display: block; }
+.line-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.legend-item {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px;
+  cursor: pointer; background: #fff; color: var(--ink-2); user-select: none;
+  transition: opacity .15s;
+}
+.legend-item:hover { border-color: #c6d2ea; }
+.legend-item.off { opacity: .42; text-decoration: line-through; }
+.legend-chip { width: 14px; height: 3px; border-radius: 2px; }
+
+/* ---------- 表格 ---------- */
+.table-card { padding: 18px 8px 8px; }
+.table-head { padding: 0 12px; }
+.table-tools { display: flex; gap: 8px; }
+.table-filter {
+  padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 9px;
+  font-size: 13px; width: 220px; outline: none; background: #fafbfe;
+}
+.table-filter:focus { border-color: var(--brand); background: #fff; }
+.table-wrap { overflow: auto; border-radius: 10px; }
+.main-table-wrap { max-height: 720px; }
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.data-table thead th {
+  position: sticky; top: 0; z-index: 5;
+  background: #f0f4fc; color: #3c4860; font-weight: 700; text-align: left;
+  padding: 11px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.data-table tbody td { padding: 11px 12px; border-bottom: 1px solid #f0f3f9; vertical-align: middle; }
+.data-table tbody tr:hover { background: #f7f9ff; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table th.num { text-align: right; }
+.col-check { width: 46px; text-align: center; }
+.col-platform { width: 76px; }
+.plat-tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; padding: 4px 10px; border-radius: 8px; color: #fff; white-space: nowrap; }
+.prod-title { font-weight: 600; color: var(--ink); line-height: 1.45; max-width: 380px; }
+.prod-title a { color: inherit; text-decoration: none; }
+.prod-title a:hover { color: var(--brand); }
+.badge-list { margin-top: 5px; display: flex; gap: 5px; flex-wrap: wrap; }
+.mini-badge { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; color: #fff; white-space: nowrap; }
+.mb-cheapest { background: var(--red); }
+.mb-value { background: var(--gold); }
+.mb-sales { background: var(--pink); }
+.mb-rating { background: var(--green); }
+.mb-platform { background: #64748b; }
+.price-now { color: var(--red); font-weight: 800; font-size: 15px; }
+.price-origin { color: var(--ink-3); text-decoration: line-through; font-size: 11.5px; display: block; }
+.discount-tag { color: var(--orange); font-weight: 700; font-size: 12px; }
+.sales-cell { color: var(--ink-2); }
+.shop-cell { color: var(--ink-2); max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rating-star { color: var(--gold); font-weight: 700; }
+.score-cell { min-width: 92px; }
+.score-num { font-weight: 800; color: var(--brand-dark); }
+.score-bar { height: 5px; border-radius: 3px; background: #e8edf8; margin-top: 4px; overflow: hidden; }
+.score-bar > i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #5b8cff, #2f6bff); }
+.row-link { color: var(--brand); text-decoration: none; font-size: 12.5px; font-weight: 600; }
+.row-link:hover { text-decoration: underline; }
+.compare-check { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
+tr.row-selected { background: #f0f5ff; }
+.remove-flag { font-size: 11px; color: var(--red); font-weight: 700; white-space: nowrap; }
+.keep-flag { font-size: 11px; color: var(--green); white-space: nowrap; }
+
+/* ---------- 对比悬浮栏 ---------- */
+.compare-tray {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 60; background: #101a36; color: #fff; border-radius: 14px;
+  box-shadow: var(--shadow-lg); padding: 12px 16px; display: flex; align-items: center; gap: 16px;
+  max-width: calc(100vw - 40px);
+}
+.tray-items { display: flex; gap: 8px; flex-wrap: wrap; }
+.tray-chip { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 9px; padding: 5px 10px; font-size: 12px; display: inline-flex; align-items: center; gap: 8px; max-width: 260px; }
+.tray-chip .t-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tray-chip button { background: none; border: none; color: rgba(255,255,255,.65); cursor: pointer; font-size: 13px; padding: 0; }
+.tray-chip button:hover { color: #fff; }
+.tray-empty { font-size: 12.5px; color: rgba(255,255,255,.65); }
+.tray-actions { display: flex; gap: 8px; flex: none; }
+.compare-tray .btn-ghost { background: transparent; color: #cdd8ff; border-color: rgba(255,255,255,.25); }
+.compare-tray .btn-ghost:hover { border-color: #fff; color: #fff; }
+
+/* ---------- 对比弹窗 ---------- */
+.modal-mask {
+  position: fixed; inset: 0; background: rgba(15, 23, 48, .55); z-index: 80;
+  display: flex; align-items: center; justify-content: center; padding: 28px;
+  backdrop-filter: blur(3px);
+}
+.modal { background: #fff; border-radius: 16px; width: 100%; max-width: 1080px; max-height: 88vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+.modal-head h3 { font-size: 17px; }
+.modal-close { border: none; background: #f1f4fa; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; font-size: 14px; color: var(--ink-2); }
+.modal-close:hover { background: #e4eaf7; }
+.modal-body { padding: 18px 24px 24px; overflow: auto; }
+.compare-grid { width: 100%; border-collapse: separate; border-spacing: 0; }
+.compare-grid th, .compare-grid td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+.compare-grid th:first-child, .compare-grid td:first-child { width: 120px; color: var(--ink-3); font-weight: 600; background: #fafbfe; position: sticky; left: 0; }
+.compare-grid .cg-prod-title { font-weight: 700; font-size: 13.5px; line-height: 1.45; }
+.compare-grid .cg-price { color: var(--red); font-size: 20px; font-weight: 800; }
+.spark-cell svg { width: 150px; height: 44px; display: block; }
+.cg-link { display: inline-block; margin-top: 6px; color: var(--brand); text-decoration: none; font-weight: 600; font-size: 12.5px; }
+.cg-link:hover { text-decoration: underline; }
+.winner-dot { color: var(--gold); }
+
+/* ---------- 页脚 ---------- */
+.footer { margin-top: 26px; color: var(--ink-3); font-size: 12px; text-align: center; }
+.footer p { margin: 4px 0; }
+
+/* ---------- 独立报告模式 ---------- */
+body.standalone #searchCard { display: none; }
+body.standalone .container { margin-top: 26px; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .kpi-row, .rec-row { grid-template-columns: repeat(2, 1fr); }
+  .charts-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 14px; }
+  .search-row { flex-direction: column; }
+  .btn-primary { padding: 13px; justify-content: center; }
+  .kpi-row, .rec-row { grid-template-columns: 1fr; }
+  .brand-text p { display: none; }
+  .compare-tray { flex-direction: column; align-items: stretch; }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">PR</div>
+        <div class="brand-text">
+          <h1>PriceRadar 比价雷达</h1>
+          <p>京东 · 淘宝 · 拼多多 ｜ 关键词采集 → 清洗去重 → 价格排序 → 横向对比 → 趋势图表 → 性价比推荐</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="mode-pill" id="dataModePill" title="当前数据源模式">数据源：初始化中…</span>
+        <span class="version-pill">v1.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 搜索控制台 -->
+    <section class="card search-card" id="searchCard">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="keywordInput" type="text" value="无线蓝牙耳机" placeholder="输入商品关键词，如：无线蓝牙耳机 / 机械键盘 / 跑步鞋" maxlength="40" />
+        </div>
+        <button id="searchBtn" class="btn-primary">
+          <span class="btn-label">开始采集对比</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </div>
+      <div class="options-row">
+        <div class="platform-checks" id="platformChecks">
+          <label class="plat-check"><input type="checkbox" value="jd" checked /><span class="plat-dot" style="background:#e1251b"></span>京东</label>
+          <label class="plat-check"><input type="checkbox" value="taobao" checked /><span class="plat-dot" style="background:#ff6a00"></span>淘宝</label>
+          <label class="plat-check"><input type="checkbox" value="pdd" checked /><span class="plat-dot" style="background:#d63384"></span>拼多多</label>
+        </div>
+        <label class="opt">每平台
+          <select id="limitSelect">
+            <option value="6">6</option>
+            <option value="8" selected>8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+          </select> 条
+        </label>
+        <label class="opt">数据源
+          <select id="modeSelect">
+            <option value="simulated" selected>离线模拟（演示推荐，结果可复现）</option>
+            <option value="live">在线实时抓取（最佳努力，可能被风控）</option>
+          </select>
+        </label>
+      </div>
+      <div class="command-line">
+        <span class="cmd-prefix">$</span>
+        <code id="commandText">正在加载初始化示例…</code>
+        <button class="cmd-copy" id="copyCmdBtn" title="复制命令">复制</button>
+      </div>
+    </section>
+
+    <!-- 加载进度 -->
+    <section id="loadingBox" class="card loading-box hidden">
+      <div class="loading-steps" id="loadingSteps">
+        <span class="step active">① 并发采集三平台数据</span>
+        <span class="step">② 清洗 / 去重 / 归一化</span>
+        <span class="step">③ 评分 / 排序 / 趋势计算</span>
+        <span class="step">④ 生成图表与对比结果</span>
+      </div>
+    </section>
+
+    <!-- 错误提示 -->
+    <section id="errorBox" class="card error-box hidden"></section>
+
+    <!-- 初始化数据示例 / 原始采集数据 -->
+    <section class="card raw-card" id="rawCard">
+      <div class="raw-head">
+        <div>
+          <h2 id="rawTitle">📦 初始化数据示例：原始采集结果（未清洗）</h2>
+          <p class="raw-sub" id="rawSub">页面首次打开会自动运行内置示例「无线蓝牙耳机」，下方为脚本采集到的原始记录，其中刻意包含重复与近似重复的脏数据。</p>
+        </div>
+        <button class="btn-ghost" id="toggleRawBtn">展开原始数据表 ▾</button>
+      </div>
+      <div class="table-wrap raw-table-wrap hidden" id="rawTableWrap">
+        <table class="data-table" id="rawTable">
+          <thead>
+            <tr>
+              <th>平台</th><th>商品名称</th><th class="num">价格</th><th class="num">原价</th>
+              <th class="num">销量</th><th>店铺</th><th class="num">评分</th><th>链接</th><th>清洗判定</th>
+            </tr>
+          </thead>
+          <tbody id="rawTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 结果区 -->
+    <div id="resultArea" class="hidden">
+      <!-- KPI -->
+      <section class="kpi-row" id="kpiRow"></section>
+
+      <!-- 推荐 -->
+      <section class="rec-row" id="recRow"></section>
+
+      <!-- 清洗报告条 -->
+      <section class="card clean-strip" id="cleanStrip"></section>
+
+      <!-- 图表 -->
+      <section class="charts-grid">
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3>📊 平台价格横向对比</h3>
+            <span class="chart-note">各平台最低价 / 平均价（元）</span>
+          </div>
+          <div id="barChart" class="chart-body"></div>
+        </div>
+        <div class="card chart-card chart-wide">
+          <div class="chart-head">
+            <h3>📈 近 30 天价格趋势</h3>
+            <span class="chart-note">默认展示低价 / 推荐代表商品，点击图例可显示或隐藏</span>
+          </div>
+          <div id="lineLegend" class="line-legend"></div>
+          <div id="lineChart" class="chart-body"></div>
+        </div>
+        <div class="card chart-card chart-wide">
+          <div class="chart-head">
+            <h3>🫧 价格 · 评分 · 销量 性价比分布</h3>
+            <span class="chart-note">横轴价格（元）｜纵轴店铺评分｜气泡大小为销量</span>
+          </div>
+          <div id="scatterChart" class="chart-body"></div>
+        </div>
+      </section>
+
+      <!-- 商品对比表 -->
+      <section class="card table-card">
+        <div class="chart-head table-head">
+          <div>
+            <h3>🧮 商品横向对比表（已按价格从低到高排序）</h3>
+            <span class="chart-note">勾选最多 3 件商品，加入底部对比栏查看逐项横向对比</span>
+          </div>
+          <div class="table-tools">
+            <input type="text" id="tableFilter" class="table-filter" placeholder="在结果中筛选商品名/店铺…" />
+          </div>
+        </div>
+        <div class="table-wrap main-table-wrap">
+          <table class="data-table main-table" id="productTable">
+            <thead>
+              <tr>
+                <th class="col-check">对比</th>
+                <th class="col-platform">平台</th>
+                <th>商品名称 / 推荐标注</th>
+                <th class="num">当前价</th>
+                <th class="num">折扣</th>
+                <th class="num">月销量</th>
+                <th>店铺</th>
+                <th class="num">评分</th>
+                <th class="num">性价比分</th>
+                <th class="num">30天最低</th>
+                <th>链接</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>PriceRadar 演示工具 ｜ 默认数据为基于真实电商数据形态生成的<strong>确定性模拟数据</strong>（同关键词结果可复现），用于演示完整采集-分析流程。</p>
+      <p>切换「在线实时抓取」将请求平台公开搜索页，受登录墙 / 风控签名 / 异步渲染限制可能失败；生产环境请使用平台开放平台 API 或已授权数据源，并遵守目标平台服务条款与 robots 协议。</p>
+    </footer>
+  </main>
+
+  <!-- 对比悬浮栏 -->
+  <div id="compareTray" class="compare-tray hidden">
+    <div class="tray-items" id="trayItems"></div>
+    <div class="tray-actions">
+      <button class="btn-primary btn-sm" id="openCompareBtn">开始横向对比</button>
+      <button class="btn-ghost btn-sm" id="clearCompareBtn">清空</button>
+    </div>
+  </div>
+
+  <!-- 横向对比弹窗 -->
+  <div id="compareModal" class="modal-mask hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>商品横向对比</h3>
+        <button class="modal-close" id="closeCompareBtn">✕</button>
+      </div>
+      <div class="modal-body table-wrap" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+window.__INITIAL_DATA__ = {"query": {"keyword": "无线蓝牙耳机", "platforms": ["jd", "taobao", "pdd"], "limit": 8, "mode": "simulated"}, "command": "python -m price_compare search \"无线蓝牙耳机\" --platforms jd,taobao,pdd --limit 8 --mode simulated --format json", "generated_at": "2026-12-30T16:28:17+08:00", "elapsed_ms": 7, "data_mode": "simulated", "errors": [], "clean_report": {"raw_count": 30, "clean_count": 24, "dropped_invalid": 0, "removed_exact_dup": 3, "removed_near_dup": 3, "removed_total": 6, "dropped_details": [{"title": "漫步者 LolliPods Pro 无线降噪耳机", "reason": "京东内商品ID重复"}, {"title": "漫步者 LolliPods Pro 无线降噪耳机", "reason": "淘宝内商品ID重复"}, {"title": "漫步者 LolliPods Pro 无线降噪耳机", "reason": "拼多多内商品ID重复"}, {"title": "【官方正品】小米 Redmi Buds 5 入耳式降噪耳机", "reason": "同平台标题与价格近似重复（保留销量更高链接）"}, {"title": "【新品冲量】小米 Redmi Buds 5 入耳式降噪耳机", "reason": "同平台标题与价格近似重复（保留销量更高链接）"}, {"title": "【新品冲量】小米 Redmi Buds 5 入耳式降噪耳机", "reason": "同平台标题与价格近似重复（保留销量更高链接）"}]}, "products": [{"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "99779345763", "title": "QCY ArcBuds Lite 主动降噪耳机", "price": 76.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=99779345763", "original_price": 115.0, "sales": 1840, "sales_text": "1840+人付款", "shop_name": "QCY拼多多品牌专营店", "shop_rating": 4.58, "location": "江苏苏州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 80.7, "badges": ["全网最低价", "性价比之选"], "price_trend": [{"date": "2026-12-01", "price": 87.88}, {"date": "2026-12-02", "price": 87.04}, {"date": "2026-12-03", "price": 84.19}, {"date": "2026-12-04", "price": 86.5}, {"date": "2026-12-05", "price": 86.19}, {"date": "2026-12-06", "price": 88.55}, {"date": "2026-12-07", "price": 88.2}, {"date": "2026-12-08", "price": 88.15}, {"date": "2026-12-09", "price": 89.34}, {"date": "2026-12-10", "price": 88.72}, {"date": "2026-12-11", "price": 87.74}, {"date": "2026-12-12", "price": 90.07}, {"date": "2026-12-13", "price": 88.73}, {"date": "2026-12-14", "price": 87.75}, {"date": "2026-12-15", "price": 88.09}, {"date": "2026-12-16", "price": 85.43}, {"date": "2026-12-17", "price": 86.2}, {"date": "2026-12-18", "price": 87.6}, {"date": "2026-12-19", "price": 74.06}, {"date": "2026-12-20", "price": 82.68}, {"date": "2026-12-21", "price": 91.3}, {"date": "2026-12-22", "price": 90.52}, {"date": "2026-12-23", "price": 91.46}, {"date": "2026-12-24", "price": 92.88}, {"date": "2026-12-25", "price": 91.06}, {"date": "2026-12-26", "price": 89.07}, {"date": "2026-12-27", "price": 86.28}, {"date": "2026-12-28", "price": 87.19}, {"date": "2026-12-29", "price": 77.79}, {"date": "2026-12-30", "price": 76.9}], "normalized_title": "qcyarcbudslite主动降噪耳机", "extra": {"brand": "QCY"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "92119037395", "title": "小米 Redmi Buds 5 入耳式降噪耳机", "price": 115.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=92119037395", "original_price": 151.0, "sales": 15413, "sales_text": "1.5万+人付款", "shop_name": "小米拼多多品牌专营店", "shop_rating": 4.54, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 67.5, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 126.0}, {"date": "2026-12-02", "price": 121.64}, {"date": "2026-12-03", "price": 123.28}, {"date": "2026-12-04", "price": 102.9}, {"date": "2026-12-05", "price": 114.48}, {"date": "2026-12-06", "price": 108.93}, {"date": "2026-12-07", "price": 113.51}, {"date": "2026-12-08", "price": 119.7}, {"date": "2026-12-09", "price": 121.37}, {"date": "2026-12-10", "price": 123.06}, {"date": "2026-12-11", "price": 120.66}, {"date": "2026-12-12", "price": 125.29}, {"date": "2026-12-13", "price": 129.15}, {"date": "2026-12-14", "price": 127.49}, {"date": "2026-12-15", "price": 125.38}, {"date": "2026-12-16", "price": 121.52}, {"date": "2026-12-17", "price": 119.49}, {"date": "2026-12-18", "price": 119.31}, {"date": "2026-12-19", "price": 124.04}, {"date": "2026-12-20", "price": 122.91}, {"date": "2026-12-21", "price": 127.5}, {"date": "2026-12-22", "price": 131.62}, {"date": "2026-12-23", "price": 126.9}, {"date": "2026-12-24", "price": 123.59}, {"date": "2026-12-25", "price": 126.78}, {"date": "2026-12-26", "price": 124.28}, {"date": "2026-12-27", "price": 127.23}, {"date": "2026-12-28", "price": 129.86}, {"date": "2026-12-29", "price": 119.23}, {"date": "2026-12-30", "price": 115.9}], "normalized_title": "小米redmibuds5入耳式降噪耳机", "extra": {"brand": "小米"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "69208605345", "title": "QCY ArcBuds Lite 主动降噪耳机", "price": 126.0, "url": "https://item.taobao.com/item.htm?id=69208605345", "original_price": 154.0, "sales": 1257, "sales_text": "1257+人付款", "shop_name": "QCY淘宝官方旗舰店", "shop_rating": 4.6, "location": "广东广州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 60.9, "badges": ["淘宝低价"], "price_trend": [{"date": "2026-12-01", "price": 137.42}, {"date": "2026-12-02", "price": 134.31}, {"date": "2026-12-03", "price": 132.94}, {"date": "2026-12-04", "price": 130.86}, {"date": "2026-12-05", "price": 133.04}, {"date": "2026-12-06", "price": 134.07}, {"date": "2026-12-07", "price": 134.89}, {"date": "2026-12-08", "price": 133.73}, {"date": "2026-12-09", "price": 133.88}, {"date": "2026-12-10", "price": 138.0}, {"date": "2026-12-11", "price": 141.43}, {"date": "2026-12-12", "price": 139.33}, {"date": "2026-12-13", "price": 141.03}, {"date": "2026-12-14", "price": 141.91}, {"date": "2026-12-15", "price": 136.86}, {"date": "2026-12-16", "price": 134.87}, {"date": "2026-12-17", "price": 130.88}, {"date": "2026-12-18", "price": 126.7}, {"date": "2026-12-19", "price": 109.58}, {"date": "2026-12-20", "price": 118.14}, {"date": "2026-12-21", "price": 127.64}, {"date": "2026-12-22", "price": 127.14}, {"date": "2026-12-23", "price": 125.96}, {"date": "2026-12-24", "price": 122.67}, {"date": "2026-12-25", "price": 119.88}, {"date": "2026-12-26", "price": 122.72}, {"date": "2026-12-27", "price": 125.08}, {"date": "2026-12-28", "price": 123.28}, {"date": "2026-12-29", "price": 128.55}, {"date": "2026-12-30", "price": 126.0}], "normalized_title": "qcyarcbudslite主动降噪耳机", "extra": {"brand": "QCY"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "90496283854", "title": "华为 FreeBuds SE 2 真无线耳机", "price": 130.0, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=90496283854", "original_price": 176.0, "sales": 107237, "sales_text": "10.7万+人付款", "shop_name": "华为拼多多品牌专营店", "shop_rating": 4.6, "location": "广东深圳", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 69.6, "badges": ["销量爆款"], "price_trend": [{"date": "2026-12-01", "price": 135.79}, {"date": "2026-12-02", "price": 136.65}, {"date": "2026-12-03", "price": 132.85}, {"date": "2026-12-04", "price": 135.2}, {"date": "2026-12-05", "price": 132.46}, {"date": "2026-12-06", "price": 129.65}, {"date": "2026-12-07", "price": 128.64}, {"date": "2026-12-08", "price": 128.17}, {"date": "2026-12-09", "price": 126.56}, {"date": "2026-12-10", "price": 126.89}, {"date": "2026-12-11", "price": 124.94}, {"date": "2026-12-12", "price": 126.56}, {"date": "2026-12-13", "price": 81.84}, {"date": "2026-12-14", "price": 107.66}, {"date": "2026-12-15", "price": 131.95}, {"date": "2026-12-16", "price": 136.44}, {"date": "2026-12-17", "price": 139.81}, {"date": "2026-12-18", "price": 144.22}, {"date": "2026-12-19", "price": 147.07}, {"date": "2026-12-20", "price": 144.94}, {"date": "2026-12-21", "price": 140.04}, {"date": "2026-12-22", "price": 142.27}, {"date": "2026-12-23", "price": 144.23}, {"date": "2026-12-24", "price": 139.64}, {"date": "2026-12-25", "price": 137.7}, {"date": "2026-12-26", "price": 133.1}, {"date": "2026-12-27", "price": 133.3}, {"date": "2026-12-28", "price": 132.81}, {"date": "2026-12-29", "price": 132.13}, {"date": "2026-12-30", "price": 130.0}], "normalized_title": "华为freebudsse2真无线耳机", "extra": {"brand": "华为"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "93884370220", "title": "OPPO Enco Air4 真无线耳机", "price": 139.0, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=93884370220", "original_price": 183.0, "sales": 3088, "sales_text": "3088+人付款", "shop_name": "OPPO拼多多品牌专营店", "shop_rating": 4.7, "location": "广东广州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 62.5, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 151.6}, {"date": "2026-12-02", "price": 154.5}, {"date": "2026-12-03", "price": 149.95}, {"date": "2026-12-04", "price": 145.89}, {"date": "2026-12-05", "price": 145.18}, {"date": "2026-12-06", "price": 147.02}, {"date": "2026-12-07", "price": 147.18}, {"date": "2026-12-08", "price": 142.38}, {"date": "2026-12-09", "price": 142.31}, {"date": "2026-12-10", "price": 147.41}, {"date": "2026-12-11", "price": 144.92}, {"date": "2026-12-12", "price": 148.22}, {"date": "2026-12-13", "price": 147.21}, {"date": "2026-12-14", "price": 143.95}, {"date": "2026-12-15", "price": 133.78}, {"date": "2026-12-16", "price": 146.31}, {"date": "2026-12-17", "price": 148.64}, {"date": "2026-12-18", "price": 150.49}, {"date": "2026-12-19", "price": 120.49}, {"date": "2026-12-20", "price": 135.33}, {"date": "2026-12-21", "price": 143.49}, {"date": "2026-12-22", "price": 140.21}, {"date": "2026-12-23", "price": 143.69}, {"date": "2026-12-24", "price": 146.92}, {"date": "2026-12-25", "price": 152.24}, {"date": "2026-12-26", "price": 148.91}, {"date": "2026-12-27", "price": 145.96}, {"date": "2026-12-28", "price": 149.38}, {"date": "2026-12-29", "price": 137.23}, {"date": "2026-12-30", "price": 139.0}], "normalized_title": "oppoencoair4真无线耳机", "extra": {"brand": "OPPO"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1008318411258", "title": "QCY ArcBuds Lite 主动降噪耳机", "price": 144.9, "url": "https://item.jd.com/1008318411258.html", "original_price": 216.9, "sales": 5250, "sales_text": "5250+人付款", "shop_name": "QCY京东自营旗舰店", "shop_rating": 4.99, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 69.8, "badges": ["口碑之选", "京东低价"], "price_trend": [{"date": "2026-12-01", "price": 167.44}, {"date": "2026-12-02", "price": 165.39}, {"date": "2026-12-03", "price": 169.21}, {"date": "2026-12-04", "price": 174.55}, {"date": "2026-12-05", "price": 170.71}, {"date": "2026-12-06", "price": 167.77}, {"date": "2026-12-07", "price": 162.31}, {"date": "2026-12-08", "price": 168.16}, {"date": "2026-12-09", "price": 164.98}, {"date": "2026-12-10", "price": 167.7}, {"date": "2026-12-11", "price": 163.22}, {"date": "2026-12-12", "price": 136.71}, {"date": "2026-12-13", "price": 152.29}, {"date": "2026-12-14", "price": 159.75}, {"date": "2026-12-15", "price": 158.73}, {"date": "2026-12-16", "price": 154.44}, {"date": "2026-12-17", "price": 152.69}, {"date": "2026-12-18", "price": 149.89}, {"date": "2026-12-19", "price": 150.07}, {"date": "2026-12-20", "price": 148.79}, {"date": "2026-12-21", "price": 144.85}, {"date": "2026-12-22", "price": 148.71}, {"date": "2026-12-23", "price": 152.53}, {"date": "2026-12-24", "price": 156.9}, {"date": "2026-12-25", "price": 159.1}, {"date": "2026-12-26", "price": 157.46}, {"date": "2026-12-27", "price": 155.51}, {"date": "2026-12-28", "price": 160.82}, {"date": "2026-12-29", "price": 145.0}, {"date": "2026-12-30", "price": 144.9}], "normalized_title": "qcyarcbudslite主动降噪耳机", "extra": {"brand": "QCY"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "63759453777", "title": "华为 FreeBuds SE 2 真无线耳机", "price": 157.9, "url": "https://item.taobao.com/item.htm?id=63759453777", "original_price": 194.9, "sales": 420, "sales_text": "420+人付款", "shop_name": "华为淘宝官方旗舰店", "shop_rating": 4.74, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 55.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 178.15}, {"date": "2026-12-02", "price": 176.9}, {"date": "2026-12-03", "price": 180.77}, {"date": "2026-12-04", "price": 180.05}, {"date": "2026-12-05", "price": 181.34}, {"date": "2026-12-06", "price": 175.47}, {"date": "2026-12-07", "price": 172.15}, {"date": "2026-12-08", "price": 171.19}, {"date": "2026-12-09", "price": 167.01}, {"date": "2026-12-10", "price": 166.44}, {"date": "2026-12-11", "price": 165.86}, {"date": "2026-12-12", "price": 162.58}, {"date": "2026-12-13", "price": 159.35}, {"date": "2026-12-14", "price": 162.48}, {"date": "2026-12-15", "price": 162.75}, {"date": "2026-12-16", "price": 168.64}, {"date": "2026-12-17", "price": 166.65}, {"date": "2026-12-18", "price": 138.5}, {"date": "2026-12-19", "price": 162.15}, {"date": "2026-12-20", "price": 179.16}, {"date": "2026-12-21", "price": 180.2}, {"date": "2026-12-22", "price": 183.32}, {"date": "2026-12-23", "price": 188.37}, {"date": "2026-12-24", "price": 191.28}, {"date": "2026-12-25", "price": 185.0}, {"date": "2026-12-26", "price": 181.72}, {"date": "2026-12-27", "price": 182.65}, {"date": "2026-12-28", "price": 179.9}, {"date": "2026-12-29", "price": 161.98}, {"date": "2026-12-30", "price": 157.9}], "normalized_title": "华为freebudsse2真无线耳机", "extra": {"brand": "华为"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "95060934296", "title": "倍思 M2s Pro 降噪蓝牙耳机", "price": 177.0, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=95060934296", "original_price": 226.9, "sales": 29689, "sales_text": "3.0万+人付款", "shop_name": "倍思拼多多品牌专营店", "shop_rating": 4.72, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 62.0, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 200.45}, {"date": "2026-12-02", "price": 202.19}, {"date": "2026-12-03", "price": 201.91}, {"date": "2026-12-04", "price": 197.12}, {"date": "2026-12-05", "price": 196.26}, {"date": "2026-12-06", "price": 193.67}, {"date": "2026-12-07", "price": 167.62}, {"date": "2026-12-08", "price": 188.25}, {"date": "2026-12-09", "price": 192.56}, {"date": "2026-12-10", "price": 156.51}, {"date": "2026-12-11", "price": 171.89}, {"date": "2026-12-12", "price": 186.04}, {"date": "2026-12-13", "price": 186.24}, {"date": "2026-12-14", "price": 189.38}, {"date": "2026-12-15", "price": 188.12}, {"date": "2026-12-16", "price": 184.68}, {"date": "2026-12-17", "price": 181.43}, {"date": "2026-12-18", "price": 177.65}, {"date": "2026-12-19", "price": 182.01}, {"date": "2026-12-20", "price": 177.79}, {"date": "2026-12-21", "price": 174.89}, {"date": "2026-12-22", "price": 177.66}, {"date": "2026-12-23", "price": 182.32}, {"date": "2026-12-24", "price": 187.61}, {"date": "2026-12-25", "price": 182.28}, {"date": "2026-12-26", "price": 188.37}, {"date": "2026-12-27", "price": 193.94}, {"date": "2026-12-28", "price": 189.33}, {"date": "2026-12-29", "price": 179.53}, {"date": "2026-12-30", "price": 177.0}], "normalized_title": "倍思m2spro降噪蓝牙耳机", "extra": {"brand": "倍思"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "64057702852", "title": "倍思 M2s Pro 降噪蓝牙耳机", "price": 180.9, "url": "https://item.taobao.com/item.htm?id=64057702852", "original_price": 259.9, "sales": 20137, "sales_text": "2.0万+人付款", "shop_name": "倍思淘宝官方旗舰店", "shop_rating": 4.8, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 62.6, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 216.82}, {"date": "2026-12-02", "price": 213.15}, {"date": "2026-12-03", "price": 206.75}, {"date": "2026-12-04", "price": 204.36}, {"date": "2026-12-05", "price": 209.91}, {"date": "2026-12-06", "price": 186.79}, {"date": "2026-12-07", "price": 202.44}, {"date": "2026-12-08", "price": 207.34}, {"date": "2026-12-09", "price": 205.57}, {"date": "2026-12-10", "price": 203.02}, {"date": "2026-12-11", "price": 197.14}, {"date": "2026-12-12", "price": 159.9}, {"date": "2026-12-13", "price": 183.7}, {"date": "2026-12-14", "price": 193.28}, {"date": "2026-12-15", "price": 188.86}, {"date": "2026-12-16", "price": 185.47}, {"date": "2026-12-17", "price": 193.53}, {"date": "2026-12-18", "price": 197.32}, {"date": "2026-12-19", "price": 201.95}, {"date": "2026-12-20", "price": 199.21}, {"date": "2026-12-21", "price": 204.14}, {"date": "2026-12-22", "price": 204.32}, {"date": "2026-12-23", "price": 199.64}, {"date": "2026-12-24", "price": 203.94}, {"date": "2026-12-25", "price": 204.17}, {"date": "2026-12-26", "price": 202.49}, {"date": "2026-12-27", "price": 207.93}, {"date": "2026-12-28", "price": 210.68}, {"date": "2026-12-29", "price": 183.61}, {"date": "2026-12-30", "price": 180.9}], "normalized_title": "倍思m2spro降噪蓝牙耳机", "extra": {"brand": "倍思"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "67608750455", "title": "OPPO Enco Air4 真无线耳机", "price": 187.9, "url": "https://item.taobao.com/item.htm?id=67608750455", "original_price": 252.0, "sales": 1620, "sales_text": "1620+人付款", "shop_name": "OPPO淘宝官方旗舰店", "shop_rating": 4.7, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 53.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 208.34}, {"date": "2026-12-02", "price": 201.65}, {"date": "2026-12-03", "price": 199.61}, {"date": "2026-12-04", "price": 193.34}, {"date": "2026-12-05", "price": 197.14}, {"date": "2026-12-06", "price": 195.6}, {"date": "2026-12-07", "price": 197.45}, {"date": "2026-12-08", "price": 192.46}, {"date": "2026-12-09", "price": 197.88}, {"date": "2026-12-10", "price": 196.09}, {"date": "2026-12-11", "price": 200.74}, {"date": "2026-12-12", "price": 195.74}, {"date": "2026-12-13", "price": 203.59}, {"date": "2026-12-14", "price": 209.51}, {"date": "2026-12-15", "price": 177.82}, {"date": "2026-12-16", "price": 201.9}, {"date": "2026-12-17", "price": 215.39}, {"date": "2026-12-18", "price": 211.53}, {"date": "2026-12-19", "price": 217.19}, {"date": "2026-12-20", "price": 212.03}, {"date": "2026-12-21", "price": 204.53}, {"date": "2026-12-22", "price": 209.91}, {"date": "2026-12-23", "price": 208.07}, {"date": "2026-12-24", "price": 208.07}, {"date": "2026-12-25", "price": 208.39}, {"date": "2026-12-26", "price": 211.38}, {"date": "2026-12-27", "price": 208.86}, {"date": "2026-12-28", "price": 209.5}, {"date": "2026-12-29", "price": 189.49}, {"date": "2026-12-30", "price": 187.9}], "normalized_title": "oppoencoair4真无线耳机", "extra": {"brand": "OPPO"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "64406083359", "title": "小米 Redmi Buds 5 入耳式降噪耳机", "price": 190.9, "url": "https://item.taobao.com/item.htm?id=64406083359", "original_price": 272.9, "sales": 485, "sales_text": "485+人付款", "shop_name": "小米淘宝官方旗舰店", "shop_rating": 4.76, "location": "江苏苏州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 52.5, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 216.96}, {"date": "2026-12-02", "price": 218.32}, {"date": "2026-12-03", "price": 219.92}, {"date": "2026-12-04", "price": 220.65}, {"date": "2026-12-05", "price": 214.13}, {"date": "2026-12-06", "price": 220.77}, {"date": "2026-12-07", "price": 182.16}, {"date": "2026-12-08", "price": 207.42}, {"date": "2026-12-09", "price": 227.69}, {"date": "2026-12-10", "price": 230.93}, {"date": "2026-12-11", "price": 235.89}, {"date": "2026-12-12", "price": 230.03}, {"date": "2026-12-13", "price": 228.38}, {"date": "2026-12-14", "price": 229.63}, {"date": "2026-12-15", "price": 229.5}, {"date": "2026-12-16", "price": 221.67}, {"date": "2026-12-17", "price": 223.79}, {"date": "2026-12-18", "price": 223.73}, {"date": "2026-12-19", "price": 218.87}, {"date": "2026-12-20", "price": 219.66}, {"date": "2026-12-21", "price": 220.9}, {"date": "2026-12-22", "price": 226.67}, {"date": "2026-12-23", "price": 227.71}, {"date": "2026-12-24", "price": 232.74}, {"date": "2026-12-25", "price": 228.86}, {"date": "2026-12-26", "price": 227.68}, {"date": "2026-12-27", "price": 226.22}, {"date": "2026-12-28", "price": 220.49}, {"date": "2026-12-29", "price": 188.85}, {"date": "2026-12-30", "price": 190.9}], "normalized_title": "小米redmibuds5入耳式降噪耳机", "extra": {"brand": "小米"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1007809756386", "title": "华为 FreeBuds SE 2 真无线耳机", "price": 192.9, "url": "https://item.jd.com/1007809756386.html", "original_price": 255.0, "sales": 6974, "sales_text": "6974+人付款", "shop_name": "华为京东自营旗舰店", "shop_rating": 4.92, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 62.0, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 213.23}, {"date": "2026-12-02", "price": 220.05}, {"date": "2026-12-03", "price": 219.63}, {"date": "2026-12-04", "price": 214.24}, {"date": "2026-12-05", "price": 220.23}, {"date": "2026-12-06", "price": 220.81}, {"date": "2026-12-07", "price": 223.54}, {"date": "2026-12-08", "price": 226.22}, {"date": "2026-12-09", "price": 229.95}, {"date": "2026-12-10", "price": 225.47}, {"date": "2026-12-11", "price": 228.65}, {"date": "2026-12-12", "price": 229.25}, {"date": "2026-12-13", "price": 229.53}, {"date": "2026-12-14", "price": 221.06}, {"date": "2026-12-15", "price": 227.23}, {"date": "2026-12-16", "price": 231.22}, {"date": "2026-12-17", "price": 232.26}, {"date": "2026-12-18", "price": 209.94}, {"date": "2026-12-19", "price": 214.66}, {"date": "2026-12-20", "price": 219.35}, {"date": "2026-12-21", "price": 214.47}, {"date": "2026-12-22", "price": 217.37}, {"date": "2026-12-23", "price": 209.87}, {"date": "2026-12-24", "price": 215.26}, {"date": "2026-12-25", "price": 209.16}, {"date": "2026-12-26", "price": 208.57}, {"date": "2026-12-27", "price": 210.48}, {"date": "2026-12-28", "price": 214.03}, {"date": "2026-12-29", "price": 198.65}, {"date": "2026-12-30", "price": 192.9}], "normalized_title": "华为freebudsse2真无线耳机", "extra": {"brand": "华为"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "94245937320", "title": "漫步者 LolliPods Pro 无线降噪耳机", "price": 200.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=94245937320", "original_price": 311.9, "sales": 27514, "sales_text": "2.8万+人付款", "shop_name": "漫步者拼多多品牌专营店", "shop_rating": 4.61, "location": "浙江杭州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 56.5, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 229.28}, {"date": "2026-12-02", "price": 237.17}, {"date": "2026-12-03", "price": 241.22}, {"date": "2026-12-04", "price": 245.51}, {"date": "2026-12-05", "price": 197.29}, {"date": "2026-12-06", "price": 228.97}, {"date": "2026-12-07", "price": 255.58}, {"date": "2026-12-08", "price": 247.95}, {"date": "2026-12-09", "price": 248.89}, {"date": "2026-12-10", "price": 244.68}, {"date": "2026-12-11", "price": 244.74}, {"date": "2026-12-12", "price": 236.34}, {"date": "2026-12-13", "price": 233.21}, {"date": "2026-12-14", "price": 227.49}, {"date": "2026-12-15", "price": 235.49}, {"date": "2026-12-16", "price": 232.72}, {"date": "2026-12-17", "price": 238.93}, {"date": "2026-12-18", "price": 236.61}, {"date": "2026-12-19", "price": 244.18}, {"date": "2026-12-20", "price": 244.12}, {"date": "2026-12-21", "price": 248.28}, {"date": "2026-12-22", "price": 251.79}, {"date": "2026-12-23", "price": 254.95}, {"date": "2026-12-24", "price": 248.91}, {"date": "2026-12-25", "price": 240.19}, {"date": "2026-12-26", "price": 234.11}, {"date": "2026-12-27", "price": 238.85}, {"date": "2026-12-28", "price": 240.4}, {"date": "2026-12-29", "price": 198.19}, {"date": "2026-12-30", "price": 200.9}], "normalized_title": "漫步者lollipodspro无线降噪耳机", "extra": {"brand": "漫步者"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1008505190122", "title": "漫步者 LolliPods Pro 无线降噪耳机", "price": 204.0, "url": "https://item.jd.com/1008505190122.html", "original_price": 263.9, "sales": 13765, "sales_text": "1.4万+人付款", "shop_name": "漫步者京东自营旗舰店", "shop_rating": 4.9, "location": "广东广州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 61.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 240.79}, {"date": "2026-12-02", "price": 244.07}, {"date": "2026-12-03", "price": 243.55}, {"date": "2026-12-04", "price": 250.03}, {"date": "2026-12-05", "price": 252.08}, {"date": "2026-12-06", "price": 207.83}, {"date": "2026-12-07", "price": 221.76}, {"date": "2026-12-08", "price": 232.88}, {"date": "2026-12-09", "price": 235.66}, {"date": "2026-12-10", "price": 228.75}, {"date": "2026-12-11", "price": 224.95}, {"date": "2026-12-12", "price": 222.21}, {"date": "2026-12-13", "price": 221.92}, {"date": "2026-12-14", "price": 226.14}, {"date": "2026-12-15", "price": 228.35}, {"date": "2026-12-16", "price": 236.12}, {"date": "2026-12-17", "price": 233.5}, {"date": "2026-12-18", "price": 226.67}, {"date": "2026-12-19", "price": 229.8}, {"date": "2026-12-20", "price": 230.3}, {"date": "2026-12-21", "price": 227.96}, {"date": "2026-12-22", "price": 234.99}, {"date": "2026-12-23", "price": 240.56}, {"date": "2026-12-24", "price": 234.98}, {"date": "2026-12-25", "price": 232.57}, {"date": "2026-12-26", "price": 240.05}, {"date": "2026-12-27", "price": 247.56}, {"date": "2026-12-28", "price": 241.6}, {"date": "2026-12-29", "price": 207.76}, {"date": "2026-12-30", "price": 204.0}], "normalized_title": "漫步者lollipodspro无线降噪耳机", "extra": {"brand": "漫步者"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1009292969720", "title": "倍思 M2s Pro 降噪蓝牙耳机", "price": 216.0, "url": "https://item.jd.com/1009292969720.html", "original_price": 348.0, "sales": 2599, "sales_text": "2599+人付款", "shop_name": "倍思京东自营旗舰店", "shop_rating": 4.92, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 57.8, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 243.23}, {"date": "2026-12-02", "price": 246.33}, {"date": "2026-12-03", "price": 247.2}, {"date": "2026-12-04", "price": 254.13}, {"date": "2026-12-05", "price": 261.05}, {"date": "2026-12-06", "price": 257.45}, {"date": "2026-12-07", "price": 260.58}, {"date": "2026-12-08", "price": 215.1}, {"date": "2026-12-09", "price": 238.21}, {"date": "2026-12-10", "price": 247.4}, {"date": "2026-12-11", "price": 199.13}, {"date": "2026-12-12", "price": 221.95}, {"date": "2026-12-13", "price": 243.2}, {"date": "2026-12-14", "price": 243.47}, {"date": "2026-12-15", "price": 243.64}, {"date": "2026-12-16", "price": 246.92}, {"date": "2026-12-17", "price": 246.57}, {"date": "2026-12-18", "price": 246.93}, {"date": "2026-12-19", "price": 239.8}, {"date": "2026-12-20", "price": 248.49}, {"date": "2026-12-21", "price": 256.3}, {"date": "2026-12-22", "price": 247.18}, {"date": "2026-12-23", "price": 240.11}, {"date": "2026-12-24", "price": 242.48}, {"date": "2026-12-25", "price": 247.44}, {"date": "2026-12-26", "price": 254.13}, {"date": "2026-12-27", "price": 245.72}, {"date": "2026-12-28", "price": 253.04}, {"date": "2026-12-29", "price": 216.96}, {"date": "2026-12-30", "price": 216.0}], "normalized_title": "倍思m2spro降噪蓝牙耳机", "extra": {"brand": "倍思"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1007787618646", "title": "小米 Redmi Buds 5 入耳式降噪耳机", "price": 217.0, "url": "https://item.jd.com/1007787618646.html", "original_price": 264.0, "sales": 11737, "sales_text": "1.2万+人付款", "shop_name": "小米京东自营旗舰店", "shop_rating": 4.88, "location": "四川成都", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 59.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 255.11}, {"date": "2026-12-02", "price": 252.58}, {"date": "2026-12-03", "price": 258.92}, {"date": "2026-12-04", "price": 259.98}, {"date": "2026-12-05", "price": 257.7}, {"date": "2026-12-06", "price": 251.9}, {"date": "2026-12-07", "price": 249.76}, {"date": "2026-12-08", "price": 254.15}, {"date": "2026-12-09", "price": 246.66}, {"date": "2026-12-10", "price": 251.67}, {"date": "2026-12-11", "price": 245.51}, {"date": "2026-12-12", "price": 240.92}, {"date": "2026-12-13", "price": 249.39}, {"date": "2026-12-14", "price": 245.35}, {"date": "2026-12-15", "price": 252.5}, {"date": "2026-12-16", "price": 209.48}, {"date": "2026-12-17", "price": 236.26}, {"date": "2026-12-18", "price": 261.63}, {"date": "2026-12-19", "price": 263.62}, {"date": "2026-12-20", "price": 254.97}, {"date": "2026-12-21", "price": 247.11}, {"date": "2026-12-22", "price": 248.48}, {"date": "2026-12-23", "price": 240.38}, {"date": "2026-12-24", "price": 245.21}, {"date": "2026-12-25", "price": 193.7}, {"date": "2026-12-26", "price": 223.14}, {"date": "2026-12-27", "price": 234.84}, {"date": "2026-12-28", "price": 240.87}, {"date": "2026-12-29", "price": 216.22}, {"date": "2026-12-30", "price": 217.0}], "normalized_title": "小米redmibuds5入耳式降噪耳机", "extra": {"brand": "小米"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "66685345504", "title": "漫步者 LolliPods Pro 无线降噪耳机", "price": 217.0, "url": "https://item.taobao.com/item.htm?id=66685345504", "original_price": 292.9, "sales": 1081, "sales_text": "1081+人付款", "shop_name": "漫步者淘宝官方旗舰店", "shop_rating": 4.77, "location": "四川成都", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 52.0, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 264.02}, {"date": "2026-12-02", "price": 258.94}, {"date": "2026-12-03", "price": 261.93}, {"date": "2026-12-04", "price": 257.34}, {"date": "2026-12-05", "price": 257.2}, {"date": "2026-12-06", "price": 259.18}, {"date": "2026-12-07", "price": 256.25}, {"date": "2026-12-08", "price": 264.64}, {"date": "2026-12-09", "price": 260.1}, {"date": "2026-12-10", "price": 252.24}, {"date": "2026-12-11", "price": 249.53}, {"date": "2026-12-12", "price": 254.46}, {"date": "2026-12-13", "price": 260.97}, {"date": "2026-12-14", "price": 260.1}, {"date": "2026-12-15", "price": 263.89}, {"date": "2026-12-16", "price": 264.41}, {"date": "2026-12-17", "price": 263.07}, {"date": "2026-12-18", "price": 242.72}, {"date": "2026-12-19", "price": 263.09}, {"date": "2026-12-20", "price": 277.59}, {"date": "2026-12-21", "price": 272.67}, {"date": "2026-12-22", "price": 273.77}, {"date": "2026-12-23", "price": 265.22}, {"date": "2026-12-24", "price": 262.12}, {"date": "2026-12-25", "price": 267.87}, {"date": "2026-12-26", "price": 261.38}, {"date": "2026-12-27", "price": 268.14}, {"date": "2026-12-28", "price": 265.19}, {"date": "2026-12-29", "price": 220.39}, {"date": "2026-12-30", "price": 217.0}], "normalized_title": "漫步者lollipodspro无线降噪耳机", "extra": {"brand": "漫步者"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1003233757595", "title": "OPPO Enco Air4 真无线耳机", "price": 226.0, "url": "https://item.jd.com/1003233757595.html", "original_price": 353.0, "sales": 14300, "sales_text": "1.4万+人付款", "shop_name": "OPPO京东自营旗舰店", "shop_rating": 4.9, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 60.2, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 246.25}, {"date": "2026-12-02", "price": 253.9}, {"date": "2026-12-03", "price": 261.06}, {"date": "2026-12-04", "price": 262.25}, {"date": "2026-12-05", "price": 264.61}, {"date": "2026-12-06", "price": 263.17}, {"date": "2026-12-07", "price": 268.0}, {"date": "2026-12-08", "price": 268.15}, {"date": "2026-12-09", "price": 259.97}, {"date": "2026-12-10", "price": 251.46}, {"date": "2026-12-11", "price": 252.72}, {"date": "2026-12-12", "price": 221.27}, {"date": "2026-12-13", "price": 241.62}, {"date": "2026-12-14", "price": 250.69}, {"date": "2026-12-15", "price": 248.61}, {"date": "2026-12-16", "price": 252.99}, {"date": "2026-12-17", "price": 252.09}, {"date": "2026-12-18", "price": 228.25}, {"date": "2026-12-19", "price": 238.24}, {"date": "2026-12-20", "price": 246.44}, {"date": "2026-12-21", "price": 240.27}, {"date": "2026-12-22", "price": 233.36}, {"date": "2026-12-23", "price": 241.67}, {"date": "2026-12-24", "price": 243.89}, {"date": "2026-12-25", "price": 240.66}, {"date": "2026-12-26", "price": 246.37}, {"date": "2026-12-27", "price": 246.7}, {"date": "2026-12-28", "price": 252.0}, {"date": "2026-12-29", "price": 231.26}, {"date": "2026-12-30", "price": 226.0}], "normalized_title": "oppoencoair4真无线耳机", "extra": {"brand": "OPPO"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "92802610891", "title": "苹果 AirPods 4 无线蓝牙耳机", "price": 613.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=92802610891", "original_price": 808.9, "sales": 7907, "sales_text": "7907+人付款", "shop_name": "苹果拼多多品牌专营店", "shop_rating": 4.74, "location": "广东深圳", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 44.1, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 656.01}, {"date": "2026-12-02", "price": 660.32}, {"date": "2026-12-03", "price": 663.51}, {"date": "2026-12-04", "price": 642.82}, {"date": "2026-12-05", "price": 655.18}, {"date": "2026-12-06", "price": 666.86}, {"date": "2026-12-07", "price": 648.82}, {"date": "2026-12-08", "price": 663.16}, {"date": "2026-12-09", "price": 673.41}, {"date": "2026-12-10", "price": 692.33}, {"date": "2026-12-11", "price": 704.02}, {"date": "2026-12-12", "price": 718.33}, {"date": "2026-12-13", "price": 730.72}, {"date": "2026-12-14", "price": 746.55}, {"date": "2026-12-15", "price": 723.89}, {"date": "2026-12-16", "price": 733.12}, {"date": "2026-12-17", "price": 591.68}, {"date": "2026-12-18", "price": 643.05}, {"date": "2026-12-19", "price": 680.18}, {"date": "2026-12-20", "price": 696.53}, {"date": "2026-12-21", "price": 692.43}, {"date": "2026-12-22", "price": 692.14}, {"date": "2026-12-23", "price": 673.91}, {"date": "2026-12-24", "price": 651.42}, {"date": "2026-12-25", "price": 636.86}, {"date": "2026-12-26", "price": 633.24}, {"date": "2026-12-27", "price": 642.33}, {"date": "2026-12-28", "price": 643.4}, {"date": "2026-12-29", "price": 608.81}, {"date": "2026-12-30", "price": 613.9}], "normalized_title": "苹果airpods4无线蓝牙耳机", "extra": {"brand": "苹果"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "61133213557", "title": "苹果 AirPods 4 无线蓝牙耳机", "price": 832.9, "url": "https://item.taobao.com/item.htm?id=61133213557", "original_price": 1302.9, "sales": 9820, "sales_text": "9820+人付款", "shop_name": "苹果淘宝官方旗舰店", "shop_rating": 4.75, "location": "广东深圳", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 43.2, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 975.19}, {"date": "2026-12-02", "price": 1004.19}, {"date": "2026-12-03", "price": 1004.93}, {"date": "2026-12-04", "price": 991.66}, {"date": "2026-12-05", "price": 1010.6}, {"date": "2026-12-06", "price": 982.26}, {"date": "2026-12-07", "price": 990.57}, {"date": "2026-12-08", "price": 960.66}, {"date": "2026-12-09", "price": 971.18}, {"date": "2026-12-10", "price": 956.03}, {"date": "2026-12-11", "price": 951.73}, {"date": "2026-12-12", "price": 954.83}, {"date": "2026-12-13", "price": 928.58}, {"date": "2026-12-14", "price": 942.66}, {"date": "2026-12-15", "price": 963.83}, {"date": "2026-12-16", "price": 938.87}, {"date": "2026-12-17", "price": 947.01}, {"date": "2026-12-18", "price": 832.77}, {"date": "2026-12-19", "price": 913.21}, {"date": "2026-12-20", "price": 945.98}, {"date": "2026-12-21", "price": 847.55}, {"date": "2026-12-22", "price": 922.39}, {"date": "2026-12-23", "price": 955.88}, {"date": "2026-12-24", "price": 968.1}, {"date": "2026-12-25", "price": 955.15}, {"date": "2026-12-26", "price": 974.41}, {"date": "2026-12-27", "price": 973.85}, {"date": "2026-12-28", "price": 957.62}, {"date": "2026-12-29", "price": 827.41}, {"date": "2026-12-30", "price": 832.9}], "normalized_title": "苹果airpods4无线蓝牙耳机", "extra": {"brand": "苹果"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1008878190998", "title": "苹果 AirPods 4 无线蓝牙耳机", "price": 1080.9, "url": "https://item.jd.com/1008878190998.html", "original_price": 1682.9, "sales": 3495, "sales_text": "3495+人付款", "shop_name": "苹果京东自营旗舰店", "shop_rating": 4.97, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 45.4, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 1175.02}, {"date": "2026-12-02", "price": 1154.05}, {"date": "2026-12-03", "price": 1185.31}, {"date": "2026-12-04", "price": 1066.01}, {"date": "2026-12-05", "price": 1095.4}, {"date": "2026-12-06", "price": 1141.78}, {"date": "2026-12-07", "price": 1159.25}, {"date": "2026-12-08", "price": 1153.88}, {"date": "2026-12-09", "price": 1127.49}, {"date": "2026-12-10", "price": 1165.02}, {"date": "2026-12-11", "price": 1144.19}, {"date": "2026-12-12", "price": 1113.88}, {"date": "2026-12-13", "price": 1139.66}, {"date": "2026-12-14", "price": 1176.86}, {"date": "2026-12-15", "price": 1140.34}, {"date": "2026-12-16", "price": 928.43}, {"date": "2026-12-17", "price": 1060.63}, {"date": "2026-12-18", "price": 1192.73}, {"date": "2026-12-19", "price": 1159.1}, {"date": "2026-12-20", "price": 1121.15}, {"date": "2026-12-21", "price": 1110.74}, {"date": "2026-12-22", "price": 1088.06}, {"date": "2026-12-23", "price": 1069.5}, {"date": "2026-12-24", "price": 1063.4}, {"date": "2026-12-25", "price": 1115.46}, {"date": "2026-12-26", "price": 1094.51}, {"date": "2026-12-27", "price": 1091.3}, {"date": "2026-12-28", "price": 1108.42}, {"date": "2026-12-29", "price": 1076.43}, {"date": "2026-12-30", "price": 1080.9}], "normalized_title": "苹果airpods4无线蓝牙耳机", "extra": {"brand": "苹果"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "90854058744", "title": "索尼 WF-1000XM5 旗舰降噪豆", "price": 1149.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=90854058744", "original_price": 1557.0, "sales": 3452, "sales_text": "3452+人付款", "shop_name": "索尼拼多多品牌专营店", "shop_rating": 4.56, "location": "北京", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 34.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 1294.76}, {"date": "2026-12-02", "price": 1297.02}, {"date": "2026-12-03", "price": 1283.54}, {"date": "2026-12-04", "price": 1259.24}, {"date": "2026-12-05", "price": 1308.44}, {"date": "2026-12-06", "price": 1122.55}, {"date": "2026-12-07", "price": 1245.88}, {"date": "2026-12-08", "price": 1277.03}, {"date": "2026-12-09", "price": 1253.26}, {"date": "2026-12-10", "price": 1289.37}, {"date": "2026-12-11", "price": 1280.51}, {"date": "2026-12-12", "price": 1285.95}, {"date": "2026-12-13", "price": 1317.75}, {"date": "2026-12-14", "price": 1303.47}, {"date": "2026-12-15", "price": 1330.32}, {"date": "2026-12-16", "price": 1304.45}, {"date": "2026-12-17", "price": 1317.49}, {"date": "2026-12-18", "price": 1346.86}, {"date": "2026-12-19", "price": 1353.45}, {"date": "2026-12-20", "price": 1345.62}, {"date": "2026-12-21", "price": 1387.82}, {"date": "2026-12-22", "price": 1372.43}, {"date": "2026-12-23", "price": 1343.52}, {"date": "2026-12-24", "price": 1308.89}, {"date": "2026-12-25", "price": 1266.93}, {"date": "2026-12-26", "price": 1247.24}, {"date": "2026-12-27", "price": 1216.56}, {"date": "2026-12-28", "price": 1270.44}, {"date": "2026-12-29", "price": 1173.49}, {"date": "2026-12-30", "price": 1149.9}], "normalized_title": "索尼wf1000m5旗舰降噪豆", "extra": {"brand": "索尼"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1005590794249", "title": "索尼 WF-1000XM5 旗舰降噪豆", "price": 1551.0, "url": "https://item.jd.com/1005590794249.html", "original_price": 2262.9, "sales": 686, "sales_text": "686+人付款", "shop_name": "索尼京东自营旗舰店", "shop_rating": 4.76, "location": "江苏苏州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 35.6, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 1757.35}, {"date": "2026-12-02", "price": 1713.69}, {"date": "2026-12-03", "price": 1772.69}, {"date": "2026-12-04", "price": 1494.85}, {"date": "2026-12-05", "price": 1659.11}, {"date": "2026-12-06", "price": 1746.35}, {"date": "2026-12-07", "price": 1748.61}, {"date": "2026-12-08", "price": 1730.73}, {"date": "2026-12-09", "price": 1733.18}, {"date": "2026-12-10", "price": 1748.83}, {"date": "2026-12-11", "price": 1717.14}, {"date": "2026-12-12", "price": 1758.86}, {"date": "2026-12-13", "price": 1814.74}, {"date": "2026-12-14", "price": 1780.8}, {"date": "2026-12-15", "price": 1740.87}, {"date": "2026-12-16", "price": 1734.67}, {"date": "2026-12-17", "price": 1735.8}, {"date": "2026-12-18", "price": 1746.93}, {"date": "2026-12-19", "price": 1755.17}, {"date": "2026-12-20", "price": 1752.23}, {"date": "2026-12-21", "price": 1748.29}, {"date": "2026-12-22", "price": 1402.64}, {"date": "2026-12-23", "price": 1579.51}, {"date": "2026-12-24", "price": 1723.89}, {"date": "2026-12-25", "price": 1680.63}, {"date": "2026-12-26", "price": 1693.1}, {"date": "2026-12-27", "price": 1646.7}, {"date": "2026-12-28", "price": 1677.97}, {"date": "2026-12-29", "price": 1596.29}, {"date": "2026-12-30", "price": 1551.0}], "normalized_title": "索尼wf1000m5旗舰降噪豆", "extra": {"brand": "索尼"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "69603681771", "title": "索尼 WF-1000XM5 旗舰降噪豆", "price": 1688.9, "url": "https://item.taobao.com/item.htm?id=69603681771", "original_price": 2450.0, "sales": 21506, "sales_text": "2.2万+人付款", "shop_name": "索尼淘宝官方旗舰店", "shop_rating": 4.83, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 44.6, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 1863.71}, {"date": "2026-12-02", "price": 1856.69}, {"date": "2026-12-03", "price": 1847.96}, {"date": "2026-12-04", "price": 1797.29}, {"date": "2026-12-05", "price": 1784.87}, {"date": "2026-12-06", "price": 1789.7}, {"date": "2026-12-07", "price": 1829.83}, {"date": "2026-12-08", "price": 1830.93}, {"date": "2026-12-09", "price": 1792.65}, {"date": "2026-12-10", "price": 1830.76}, {"date": "2026-12-11", "price": 1851.12}, {"date": "2026-12-12", "price": 1726.75}, {"date": "2026-12-13", "price": 1868.98}, {"date": "2026-12-14", "price": 1962.19}, {"date": "2026-12-15", "price": 1915.81}, {"date": "2026-12-16", "price": 1961.08}, {"date": "2026-12-17", "price": 1909.23}, {"date": "2026-12-18", "price": 1947.12}, {"date": "2026-12-19", "price": 1982.81}, {"date": "2026-12-20", "price": 1999.07}, {"date": "2026-12-21", "price": 1978.45}, {"date": "2026-12-22", "price": 1982.62}, {"date": "2026-12-23", "price": 1974.29}, {"date": "2026-12-24", "price": 1961.27}, {"date": "2026-12-25", "price": 1994.77}, {"date": "2026-12-26", "price": 1993.7}, {"date": "2026-12-27", "price": 1976.43}, {"date": "2026-12-28", "price": 2026.31}, {"date": "2026-12-29", "price": 1669.55}, {"date": "2026-12-30", "price": 1688.9}], "normalized_title": "索尼wf1000m5旗舰降噪豆", "extra": {"brand": "索尼"}}], "platform_summary": [{"platform": "pdd", "platform_name": "拼多多", "color": "#d63384", "count": 8, "min_price": 76.9, "avg_price": 325.44, "median_price": 177.0, "total_sales": 196140, "avg_rating": 4.63}, {"platform": "taobao", "platform_name": "淘宝", "color": "#ff6a00", "count": 8, "min_price": 126.0, "avg_price": 447.8, "median_price": 190.9, "total_sales": 56326, "avg_rating": 4.74}, {"platform": "jd", "platform_name": "京东", "color": "#e1251b", "count": 8, "min_price": 144.9, "avg_price": 479.09, "median_price": 217.0, "total_sales": 58806, "avg_rating": 4.91}], "recommendations": {"cheapest": "99779345763", "best_value": "99779345763", "best_sales": "90496283854", "best_rated": "1008318411258"}, "raw_products": [{"platform": "jd", "platform_name": "京东", "platform_product_id": "1008505190122", "title": "漫步者 LolliPods Pro 无线降噪耳机", "price": 204.0, "url": "https://item.jd.com/1008505190122.html", "original_price": 263.9, "sales": 13765, "sales_text": "1.4万+人付款", "shop_name": "漫步者京东自营旗舰店", "shop_rating": 4.9, "location": "广东广州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 61.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 240.79}, {"date": "2026-12-02", "price": 244.07}, {"date": "2026-12-03", "price": 243.55}, {"date": "2026-12-04", "price": 250.03}, {"date": "2026-12-05", "price": 252.08}, {"date": "2026-12-06", "price": 207.83}, {"date": "2026-12-07", "price": 221.76}, {"date": "2026-12-08", "price": 232.88}, {"date": "2026-12-09", "price": 235.66}, {"date": "2026-12-10", "price": 228.75}, {"date": "2026-12-11", "price": 224.95}, {"date": "2026-12-12", "price": 222.21}, {"date": "2026-12-13", "price": 221.92}, {"date": "2026-12-14", "price": 226.14}, {"date": "2026-12-15", "price": 228.35}, {"date": "2026-12-16", "price": 236.12}, {"date": "2026-12-17", "price": 233.5}, {"date": "2026-12-18", "price": 226.67}, {"date": "2026-12-19", "price": 229.8}, {"date": "2026-12-20", "price": 230.3}, {"date": "2026-12-21", "price": 227.96}, {"date": "2026-12-22", "price": 234.99}, {"date": "2026-12-23", "price": 240.56}, {"date": "2026-12-24", "price": 234.98}, {"date": "2026-12-25", "price": 232.57}, {"date": "2026-12-26", "price": 240.05}, {"date": "2026-12-27", "price": 247.56}, {"date": "2026-12-28", "price": 241.6}, {"date": "2026-12-29", "price": 207.76}, {"date": "2026-12-30", "price": 204.0}], "normalized_title": "漫步者lollipodspro无线降噪耳机", "extra": {"brand": "漫步者"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1007787618646", "title": "小米 Redmi Buds 5 入耳式降噪耳机", "price": 217.0, "url": "https://item.jd.com/1007787618646.html", "original_price": 264.0, "sales": 11737, "sales_text": "1.2万+人付款", "shop_name": "小米京东自营旗舰店", "shop_rating": 4.88, "location": "四川成都", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 59.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 255.11}, {"date": "2026-12-02", "price": 252.58}, {"date": "2026-12-03", "price": 258.92}, {"date": "2026-12-04", "price": 259.98}, {"date": "2026-12-05", "price": 257.7}, {"date": "2026-12-06", "price": 251.9}, {"date": "2026-12-07", "price": 249.76}, {"date": "2026-12-08", "price": 254.15}, {"date": "2026-12-09", "price": 246.66}, {"date": "2026-12-10", "price": 251.67}, {"date": "2026-12-11", "price": 245.51}, {"date": "2026-12-12", "price": 240.92}, {"date": "2026-12-13", "price": 249.39}, {"date": "2026-12-14", "price": 245.35}, {"date": "2026-12-15", "price": 252.5}, {"date": "2026-12-16", "price": 209.48}, {"date": "2026-12-17", "price": 236.26}, {"date": "2026-12-18", "price": 261.63}, {"date": "2026-12-19", "price": 263.62}, {"date": "2026-12-20", "price": 254.97}, {"date": "2026-12-21", "price": 247.11}, {"date": "2026-12-22", "price": 248.48}, {"date": "2026-12-23", "price": 240.38}, {"date": "2026-12-24", "price": 245.21}, {"date": "2026-12-25", "price": 193.7}, {"date": "2026-12-26", "price": 223.14}, {"date": "2026-12-27", "price": 234.84}, {"date": "2026-12-28", "price": 240.87}, {"date": "2026-12-29", "price": 216.22}, {"date": "2026-12-30", "price": 217.0}], "normalized_title": "小米redmibuds5入耳式降噪耳机", "extra": {"brand": "小米"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1007809756386", "title": "华为 FreeBuds SE 2 真无线耳机", "price": 192.9, "url": "https://item.jd.com/1007809756386.html", "original_price": 255.0, "sales": 6974, "sales_text": "6974+人付款", "shop_name": "华为京东自营旗舰店", "shop_rating": 4.92, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 62.0, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 213.23}, {"date": "2026-12-02", "price": 220.05}, {"date": "2026-12-03", "price": 219.63}, {"date": "2026-12-04", "price": 214.24}, {"date": "2026-12-05", "price": 220.23}, {"date": "2026-12-06", "price": 220.81}, {"date": "2026-12-07", "price": 223.54}, {"date": "2026-12-08", "price": 226.22}, {"date": "2026-12-09", "price": 229.95}, {"date": "2026-12-10", "price": 225.47}, {"date": "2026-12-11", "price": 228.65}, {"date": "2026-12-12", "price": 229.25}, {"date": "2026-12-13", "price": 229.53}, {"date": "2026-12-14", "price": 221.06}, {"date": "2026-12-15", "price": 227.23}, {"date": "2026-12-16", "price": 231.22}, {"date": "2026-12-17", "price": 232.26}, {"date": "2026-12-18", "price": 209.94}, {"date": "2026-12-19", "price": 214.66}, {"date": "2026-12-20", "price": 219.35}, {"date": "2026-12-21", "price": 214.47}, {"date": "2026-12-22", "price": 217.37}, {"date": "2026-12-23", "price": 209.87}, {"date": "2026-12-24", "price": 215.26}, {"date": "2026-12-25", "price": 209.16}, {"date": "2026-12-26", "price": 208.57}, {"date": "2026-12-27", "price": 210.48}, {"date": "2026-12-28", "price": 214.03}, {"date": "2026-12-29", "price": 198.65}, {"date": "2026-12-30", "price": 192.9}], "normalized_title": "华为freebudsse2真无线耳机", "extra": {"brand": "华为"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1008318411258", "title": "QCY ArcBuds Lite 主动降噪耳机", "price": 144.9, "url": "https://item.jd.com/1008318411258.html", "original_price": 216.9, "sales": 5250, "sales_text": "5250+人付款", "shop_name": "QCY京东自营旗舰店", "shop_rating": 4.99, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 69.8, "badges": ["口碑之选", "京东低价"], "price_trend": [{"date": "2026-12-01", "price": 167.44}, {"date": "2026-12-02", "price": 165.39}, {"date": "2026-12-03", "price": 169.21}, {"date": "2026-12-04", "price": 174.55}, {"date": "2026-12-05", "price": 170.71}, {"date": "2026-12-06", "price": 167.77}, {"date": "2026-12-07", "price": 162.31}, {"date": "2026-12-08", "price": 168.16}, {"date": "2026-12-09", "price": 164.98}, {"date": "2026-12-10", "price": 167.7}, {"date": "2026-12-11", "price": 163.22}, {"date": "2026-12-12", "price": 136.71}, {"date": "2026-12-13", "price": 152.29}, {"date": "2026-12-14", "price": 159.75}, {"date": "2026-12-15", "price": 158.73}, {"date": "2026-12-16", "price": 154.44}, {"date": "2026-12-17", "price": 152.69}, {"date": "2026-12-18", "price": 149.89}, {"date": "2026-12-19", "price": 150.07}, {"date": "2026-12-20", "price": 148.79}, {"date": "2026-12-21", "price": 144.85}, {"date": "2026-12-22", "price": 148.71}, {"date": "2026-12-23", "price": 152.53}, {"date": "2026-12-24", "price": 156.9}, {"date": "2026-12-25", "price": 159.1}, {"date": "2026-12-26", "price": 157.46}, {"date": "2026-12-27", "price": 155.51}, {"date": "2026-12-28", "price": 160.82}, {"date": "2026-12-29", "price": 145.0}, {"date": "2026-12-30", "price": 144.9}], "normalized_title": "qcyarcbudslite主动降噪耳机", "extra": {"brand": "QCY"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1008878190998", "title": "苹果 AirPods 4 无线蓝牙耳机", "price": 1080.9, "url": "https://item.jd.com/1008878190998.html", "original_price": 1682.9, "sales": 3495, "sales_text": "3495+人付款", "shop_name": "苹果京东自营旗舰店", "shop_rating": 4.97, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 45.4, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 1175.02}, {"date": "2026-12-02", "price": 1154.05}, {"date": "2026-12-03", "price": 1185.31}, {"date": "2026-12-04", "price": 1066.01}, {"date": "2026-12-05", "price": 1095.4}, {"date": "2026-12-06", "price": 1141.78}, {"date": "2026-12-07", "price": 1159.25}, {"date": "2026-12-08", "price": 1153.88}, {"date": "2026-12-09", "price": 1127.49}, {"date": "2026-12-10", "price": 1165.02}, {"date": "2026-12-11", "price": 1144.19}, {"date": "2026-12-12", "price": 1113.88}, {"date": "2026-12-13", "price": 1139.66}, {"date": "2026-12-14", "price": 1176.86}, {"date": "2026-12-15", "price": 1140.34}, {"date": "2026-12-16", "price": 928.43}, {"date": "2026-12-17", "price": 1060.63}, {"date": "2026-12-18", "price": 1192.73}, {"date": "2026-12-19", "price": 1159.1}, {"date": "2026-12-20", "price": 1121.15}, {"date": "2026-12-21", "price": 1110.74}, {"date": "2026-12-22", "price": 1088.06}, {"date": "2026-12-23", "price": 1069.5}, {"date": "2026-12-24", "price": 1063.4}, {"date": "2026-12-25", "price": 1115.46}, {"date": "2026-12-26", "price": 1094.51}, {"date": "2026-12-27", "price": 1091.3}, {"date": "2026-12-28", "price": 1108.42}, {"date": "2026-12-29", "price": 1076.43}, {"date": "2026-12-30", "price": 1080.9}], "normalized_title": "苹果airpods4无线蓝牙耳机", "extra": {"brand": "苹果"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1005590794249", "title": "索尼 WF-1000XM5 旗舰降噪豆", "price": 1551.0, "url": "https://item.jd.com/1005590794249.html", "original_price": 2262.9, "sales": 686, "sales_text": "686+人付款", "shop_name": "索尼京东自营旗舰店", "shop_rating": 4.76, "location": "江苏苏州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 35.6, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 1757.35}, {"date": "2026-12-02", "price": 1713.69}, {"date": "2026-12-03", "price": 1772.69}, {"date": "2026-12-04", "price": 1494.85}, {"date": "2026-12-05", "price": 1659.11}, {"date": "2026-12-06", "price": 1746.35}, {"date": "2026-12-07", "price": 1748.61}, {"date": "2026-12-08", "price": 1730.73}, {"date": "2026-12-09", "price": 1733.18}, {"date": "2026-12-10", "price": 1748.83}, {"date": "2026-12-11", "price": 1717.14}, {"date": "2026-12-12", "price": 1758.86}, {"date": "2026-12-13", "price": 1814.74}, {"date": "2026-12-14", "price": 1780.8}, {"date": "2026-12-15", "price": 1740.87}, {"date": "2026-12-16", "price": 1734.67}, {"date": "2026-12-17", "price": 1735.8}, {"date": "2026-12-18", "price": 1746.93}, {"date": "2026-12-19", "price": 1755.17}, {"date": "2026-12-20", "price": 1752.23}, {"date": "2026-12-21", "price": 1748.29}, {"date": "2026-12-22", "price": 1402.64}, {"date": "2026-12-23", "price": 1579.51}, {"date": "2026-12-24", "price": 1723.89}, {"date": "2026-12-25", "price": 1680.63}, {"date": "2026-12-26", "price": 1693.1}, {"date": "2026-12-27", "price": 1646.7}, {"date": "2026-12-28", "price": 1677.97}, {"date": "2026-12-29", "price": 1596.29}, {"date": "2026-12-30", "price": 1551.0}], "normalized_title": "索尼wf1000m5旗舰降噪豆", "extra": {"brand": "索尼"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1009292969720", "title": "倍思 M2s Pro 降噪蓝牙耳机", "price": 216.0, "url": "https://item.jd.com/1009292969720.html", "original_price": 348.0, "sales": 2599, "sales_text": "2599+人付款", "shop_name": "倍思京东自营旗舰店", "shop_rating": 4.92, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 57.8, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 243.23}, {"date": "2026-12-02", "price": 246.33}, {"date": "2026-12-03", "price": 247.2}, {"date": "2026-12-04", "price": 254.13}, {"date": "2026-12-05", "price": 261.05}, {"date": "2026-12-06", "price": 257.45}, {"date": "2026-12-07", "price": 260.58}, {"date": "2026-12-08", "price": 215.1}, {"date": "2026-12-09", "price": 238.21}, {"date": "2026-12-10", "price": 247.4}, {"date": "2026-12-11", "price": 199.13}, {"date": "2026-12-12", "price": 221.95}, {"date": "2026-12-13", "price": 243.2}, {"date": "2026-12-14", "price": 243.47}, {"date": "2026-12-15", "price": 243.64}, {"date": "2026-12-16", "price": 246.92}, {"date": "2026-12-17", "price": 246.57}, {"date": "2026-12-18", "price": 246.93}, {"date": "2026-12-19", "price": 239.8}, {"date": "2026-12-20", "price": 248.49}, {"date": "2026-12-21", "price": 256.3}, {"date": "2026-12-22", "price": 247.18}, {"date": "2026-12-23", "price": 240.11}, {"date": "2026-12-24", "price": 242.48}, {"date": "2026-12-25", "price": 247.44}, {"date": "2026-12-26", "price": 254.13}, {"date": "2026-12-27", "price": 245.72}, {"date": "2026-12-28", "price": 253.04}, {"date": "2026-12-29", "price": 216.96}, {"date": "2026-12-30", "price": 216.0}], "normalized_title": "倍思m2spro降噪蓝牙耳机", "extra": {"brand": "倍思"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1003233757595", "title": "OPPO Enco Air4 真无线耳机", "price": 226.0, "url": "https://item.jd.com/1003233757595.html", "original_price": 353.0, "sales": 14300, "sales_text": "1.4万+人付款", "shop_name": "OPPO京东自营旗舰店", "shop_rating": 4.9, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 60.2, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 246.25}, {"date": "2026-12-02", "price": 253.9}, {"date": "2026-12-03", "price": 261.06}, {"date": "2026-12-04", "price": 262.25}, {"date": "2026-12-05", "price": 264.61}, {"date": "2026-12-06", "price": 263.17}, {"date": "2026-12-07", "price": 268.0}, {"date": "2026-12-08", "price": 268.15}, {"date": "2026-12-09", "price": 259.97}, {"date": "2026-12-10", "price": 251.46}, {"date": "2026-12-11", "price": 252.72}, {"date": "2026-12-12", "price": 221.27}, {"date": "2026-12-13", "price": 241.62}, {"date": "2026-12-14", "price": 250.69}, {"date": "2026-12-15", "price": 248.61}, {"date": "2026-12-16", "price": 252.99}, {"date": "2026-12-17", "price": 252.09}, {"date": "2026-12-18", "price": 228.25}, {"date": "2026-12-19", "price": 238.24}, {"date": "2026-12-20", "price": 246.44}, {"date": "2026-12-21", "price": 240.27}, {"date": "2026-12-22", "price": 233.36}, {"date": "2026-12-23", "price": 241.67}, {"date": "2026-12-24", "price": 243.89}, {"date": "2026-12-25", "price": 240.66}, {"date": "2026-12-26", "price": 246.37}, {"date": "2026-12-27", "price": 246.7}, {"date": "2026-12-28", "price": 252.0}, {"date": "2026-12-29", "price": 231.26}, {"date": "2026-12-30", "price": 226.0}], "normalized_title": "oppoencoair4真无线耳机", "extra": {"brand": "OPPO"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1008505190122", "title": "漫步者 LolliPods Pro 无线降噪耳机", "price": 204.0, "url": "https://item.jd.com/1008505190122.html", "original_price": 263.9, "sales": 13765, "sales_text": "1.4万+人付款", "shop_name": "漫步者京东自营旗舰店", "shop_rating": 4.9, "location": "广东广州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": null, "badges": [], "price_trend": [], "normalized_title": "漫步者lollipodspro无线降噪耳机", "extra": {"brand": "漫步者"}}, {"platform": "jd", "platform_name": "京东", "platform_product_id": "1000351974011", "title": "【官方正品】小米 Redmi Buds 5 入耳式降噪耳机", "price": 217.0, "url": "https://item.jd.com/1000351974011.html", "original_price": 264.0, "sales": 11737, "sales_text": "1.2万+人付款", "shop_name": "小米京东自营旗舰店", "shop_rating": 4.88, "location": "四川成都", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": null, "badges": [], "price_trend": [], "normalized_title": "小米redmibuds5入耳式降噪耳机", "extra": {"brand": "小米"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "66685345504", "title": "漫步者 LolliPods Pro 无线降噪耳机", "price": 217.0, "url": "https://item.taobao.com/item.htm?id=66685345504", "original_price": 292.9, "sales": 1081, "sales_text": "1081+人付款", "shop_name": "漫步者淘宝官方旗舰店", "shop_rating": 4.77, "location": "四川成都", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 52.0, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 264.02}, {"date": "2026-12-02", "price": 258.94}, {"date": "2026-12-03", "price": 261.93}, {"date": "2026-12-04", "price": 257.34}, {"date": "2026-12-05", "price": 257.2}, {"date": "2026-12-06", "price": 259.18}, {"date": "2026-12-07", "price": 256.25}, {"date": "2026-12-08", "price": 264.64}, {"date": "2026-12-09", "price": 260.1}, {"date": "2026-12-10", "price": 252.24}, {"date": "2026-12-11", "price": 249.53}, {"date": "2026-12-12", "price": 254.46}, {"date": "2026-12-13", "price": 260.97}, {"date": "2026-12-14", "price": 260.1}, {"date": "2026-12-15", "price": 263.89}, {"date": "2026-12-16", "price": 264.41}, {"date": "2026-12-17", "price": 263.07}, {"date": "2026-12-18", "price": 242.72}, {"date": "2026-12-19", "price": 263.09}, {"date": "2026-12-20", "price": 277.59}, {"date": "2026-12-21", "price": 272.67}, {"date": "2026-12-22", "price": 273.77}, {"date": "2026-12-23", "price": 265.22}, {"date": "2026-12-24", "price": 262.12}, {"date": "2026-12-25", "price": 267.87}, {"date": "2026-12-26", "price": 261.38}, {"date": "2026-12-27", "price": 268.14}, {"date": "2026-12-28", "price": 265.19}, {"date": "2026-12-29", "price": 220.39}, {"date": "2026-12-30", "price": 217.0}], "normalized_title": "漫步者lollipodspro无线降噪耳机", "extra": {"brand": "漫步者"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "64406083359", "title": "小米 Redmi Buds 5 入耳式降噪耳机", "price": 190.9, "url": "https://item.taobao.com/item.htm?id=64406083359", "original_price": 272.9, "sales": 485, "sales_text": "485+人付款", "shop_name": "小米淘宝官方旗舰店", "shop_rating": 4.76, "location": "江苏苏州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 52.5, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 216.96}, {"date": "2026-12-02", "price": 218.32}, {"date": "2026-12-03", "price": 219.92}, {"date": "2026-12-04", "price": 220.65}, {"date": "2026-12-05", "price": 214.13}, {"date": "2026-12-06", "price": 220.77}, {"date": "2026-12-07", "price": 182.16}, {"date": "2026-12-08", "price": 207.42}, {"date": "2026-12-09", "price": 227.69}, {"date": "2026-12-10", "price": 230.93}, {"date": "2026-12-11", "price": 235.89}, {"date": "2026-12-12", "price": 230.03}, {"date": "2026-12-13", "price": 228.38}, {"date": "2026-12-14", "price": 229.63}, {"date": "2026-12-15", "price": 229.5}, {"date": "2026-12-16", "price": 221.67}, {"date": "2026-12-17", "price": 223.79}, {"date": "2026-12-18", "price": 223.73}, {"date": "2026-12-19", "price": 218.87}, {"date": "2026-12-20", "price": 219.66}, {"date": "2026-12-21", "price": 220.9}, {"date": "2026-12-22", "price": 226.67}, {"date": "2026-12-23", "price": 227.71}, {"date": "2026-12-24", "price": 232.74}, {"date": "2026-12-25", "price": 228.86}, {"date": "2026-12-26", "price": 227.68}, {"date": "2026-12-27", "price": 226.22}, {"date": "2026-12-28", "price": 220.49}, {"date": "2026-12-29", "price": 188.85}, {"date": "2026-12-30", "price": 190.9}], "normalized_title": "小米redmibuds5入耳式降噪耳机", "extra": {"brand": "小米"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "63759453777", "title": "华为 FreeBuds SE 2 真无线耳机", "price": 157.9, "url": "https://item.taobao.com/item.htm?id=63759453777", "original_price": 194.9, "sales": 420, "sales_text": "420+人付款", "shop_name": "华为淘宝官方旗舰店", "shop_rating": 4.74, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 55.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 178.15}, {"date": "2026-12-02", "price": 176.9}, {"date": "2026-12-03", "price": 180.77}, {"date": "2026-12-04", "price": 180.05}, {"date": "2026-12-05", "price": 181.34}, {"date": "2026-12-06", "price": 175.47}, {"date": "2026-12-07", "price": 172.15}, {"date": "2026-12-08", "price": 171.19}, {"date": "2026-12-09", "price": 167.01}, {"date": "2026-12-10", "price": 166.44}, {"date": "2026-12-11", "price": 165.86}, {"date": "2026-12-12", "price": 162.58}, {"date": "2026-12-13", "price": 159.35}, {"date": "2026-12-14", "price": 162.48}, {"date": "2026-12-15", "price": 162.75}, {"date": "2026-12-16", "price": 168.64}, {"date": "2026-12-17", "price": 166.65}, {"date": "2026-12-18", "price": 138.5}, {"date": "2026-12-19", "price": 162.15}, {"date": "2026-12-20", "price": 179.16}, {"date": "2026-12-21", "price": 180.2}, {"date": "2026-12-22", "price": 183.32}, {"date": "2026-12-23", "price": 188.37}, {"date": "2026-12-24", "price": 191.28}, {"date": "2026-12-25", "price": 185.0}, {"date": "2026-12-26", "price": 181.72}, {"date": "2026-12-27", "price": 182.65}, {"date": "2026-12-28", "price": 179.9}, {"date": "2026-12-29", "price": 161.98}, {"date": "2026-12-30", "price": 157.9}], "normalized_title": "华为freebudsse2真无线耳机", "extra": {"brand": "华为"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "69208605345", "title": "QCY ArcBuds Lite 主动降噪耳机", "price": 126.0, "url": "https://item.taobao.com/item.htm?id=69208605345", "original_price": 154.0, "sales": 1257, "sales_text": "1257+人付款", "shop_name": "QCY淘宝官方旗舰店", "shop_rating": 4.6, "location": "广东广州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 60.9, "badges": ["淘宝低价"], "price_trend": [{"date": "2026-12-01", "price": 137.42}, {"date": "2026-12-02", "price": 134.31}, {"date": "2026-12-03", "price": 132.94}, {"date": "2026-12-04", "price": 130.86}, {"date": "2026-12-05", "price": 133.04}, {"date": "2026-12-06", "price": 134.07}, {"date": "2026-12-07", "price": 134.89}, {"date": "2026-12-08", "price": 133.73}, {"date": "2026-12-09", "price": 133.88}, {"date": "2026-12-10", "price": 138.0}, {"date": "2026-12-11", "price": 141.43}, {"date": "2026-12-12", "price": 139.33}, {"date": "2026-12-13", "price": 141.03}, {"date": "2026-12-14", "price": 141.91}, {"date": "2026-12-15", "price": 136.86}, {"date": "2026-12-16", "price": 134.87}, {"date": "2026-12-17", "price": 130.88}, {"date": "2026-12-18", "price": 126.7}, {"date": "2026-12-19", "price": 109.58}, {"date": "2026-12-20", "price": 118.14}, {"date": "2026-12-21", "price": 127.64}, {"date": "2026-12-22", "price": 127.14}, {"date": "2026-12-23", "price": 125.96}, {"date": "2026-12-24", "price": 122.67}, {"date": "2026-12-25", "price": 119.88}, {"date": "2026-12-26", "price": 122.72}, {"date": "2026-12-27", "price": 125.08}, {"date": "2026-12-28", "price": 123.28}, {"date": "2026-12-29", "price": 128.55}, {"date": "2026-12-30", "price": 126.0}], "normalized_title": "qcyarcbudslite主动降噪耳机", "extra": {"brand": "QCY"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "61133213557", "title": "苹果 AirPods 4 无线蓝牙耳机", "price": 832.9, "url": "https://item.taobao.com/item.htm?id=61133213557", "original_price": 1302.9, "sales": 9820, "sales_text": "9820+人付款", "shop_name": "苹果淘宝官方旗舰店", "shop_rating": 4.75, "location": "广东深圳", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 43.2, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 975.19}, {"date": "2026-12-02", "price": 1004.19}, {"date": "2026-12-03", "price": 1004.93}, {"date": "2026-12-04", "price": 991.66}, {"date": "2026-12-05", "price": 1010.6}, {"date": "2026-12-06", "price": 982.26}, {"date": "2026-12-07", "price": 990.57}, {"date": "2026-12-08", "price": 960.66}, {"date": "2026-12-09", "price": 971.18}, {"date": "2026-12-10", "price": 956.03}, {"date": "2026-12-11", "price": 951.73}, {"date": "2026-12-12", "price": 954.83}, {"date": "2026-12-13", "price": 928.58}, {"date": "2026-12-14", "price": 942.66}, {"date": "2026-12-15", "price": 963.83}, {"date": "2026-12-16", "price": 938.87}, {"date": "2026-12-17", "price": 947.01}, {"date": "2026-12-18", "price": 832.77}, {"date": "2026-12-19", "price": 913.21}, {"date": "2026-12-20", "price": 945.98}, {"date": "2026-12-21", "price": 847.55}, {"date": "2026-12-22", "price": 922.39}, {"date": "2026-12-23", "price": 955.88}, {"date": "2026-12-24", "price": 968.1}, {"date": "2026-12-25", "price": 955.15}, {"date": "2026-12-26", "price": 974.41}, {"date": "2026-12-27", "price": 973.85}, {"date": "2026-12-28", "price": 957.62}, {"date": "2026-12-29", "price": 827.41}, {"date": "2026-12-30", "price": 832.9}], "normalized_title": "苹果airpods4无线蓝牙耳机", "extra": {"brand": "苹果"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "69603681771", "title": "索尼 WF-1000XM5 旗舰降噪豆", "price": 1688.9, "url": "https://item.taobao.com/item.htm?id=69603681771", "original_price": 2450.0, "sales": 21506, "sales_text": "2.2万+人付款", "shop_name": "索尼淘宝官方旗舰店", "shop_rating": 4.83, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 44.6, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 1863.71}, {"date": "2026-12-02", "price": 1856.69}, {"date": "2026-12-03", "price": 1847.96}, {"date": "2026-12-04", "price": 1797.29}, {"date": "2026-12-05", "price": 1784.87}, {"date": "2026-12-06", "price": 1789.7}, {"date": "2026-12-07", "price": 1829.83}, {"date": "2026-12-08", "price": 1830.93}, {"date": "2026-12-09", "price": 1792.65}, {"date": "2026-12-10", "price": 1830.76}, {"date": "2026-12-11", "price": 1851.12}, {"date": "2026-12-12", "price": 1726.75}, {"date": "2026-12-13", "price": 1868.98}, {"date": "2026-12-14", "price": 1962.19}, {"date": "2026-12-15", "price": 1915.81}, {"date": "2026-12-16", "price": 1961.08}, {"date": "2026-12-17", "price": 1909.23}, {"date": "2026-12-18", "price": 1947.12}, {"date": "2026-12-19", "price": 1982.81}, {"date": "2026-12-20", "price": 1999.07}, {"date": "2026-12-21", "price": 1978.45}, {"date": "2026-12-22", "price": 1982.62}, {"date": "2026-12-23", "price": 1974.29}, {"date": "2026-12-24", "price": 1961.27}, {"date": "2026-12-25", "price": 1994.77}, {"date": "2026-12-26", "price": 1993.7}, {"date": "2026-12-27", "price": 1976.43}, {"date": "2026-12-28", "price": 2026.31}, {"date": "2026-12-29", "price": 1669.55}, {"date": "2026-12-30", "price": 1688.9}], "normalized_title": "索尼wf1000m5旗舰降噪豆", "extra": {"brand": "索尼"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "64057702852", "title": "倍思 M2s Pro 降噪蓝牙耳机", "price": 180.9, "url": "https://item.taobao.com/item.htm?id=64057702852", "original_price": 259.9, "sales": 20137, "sales_text": "2.0万+人付款", "shop_name": "倍思淘宝官方旗舰店", "shop_rating": 4.8, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 62.6, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 216.82}, {"date": "2026-12-02", "price": 213.15}, {"date": "2026-12-03", "price": 206.75}, {"date": "2026-12-04", "price": 204.36}, {"date": "2026-12-05", "price": 209.91}, {"date": "2026-12-06", "price": 186.79}, {"date": "2026-12-07", "price": 202.44}, {"date": "2026-12-08", "price": 207.34}, {"date": "2026-12-09", "price": 205.57}, {"date": "2026-12-10", "price": 203.02}, {"date": "2026-12-11", "price": 197.14}, {"date": "2026-12-12", "price": 159.9}, {"date": "2026-12-13", "price": 183.7}, {"date": "2026-12-14", "price": 193.28}, {"date": "2026-12-15", "price": 188.86}, {"date": "2026-12-16", "price": 185.47}, {"date": "2026-12-17", "price": 193.53}, {"date": "2026-12-18", "price": 197.32}, {"date": "2026-12-19", "price": 201.95}, {"date": "2026-12-20", "price": 199.21}, {"date": "2026-12-21", "price": 204.14}, {"date": "2026-12-22", "price": 204.32}, {"date": "2026-12-23", "price": 199.64}, {"date": "2026-12-24", "price": 203.94}, {"date": "2026-12-25", "price": 204.17}, {"date": "2026-12-26", "price": 202.49}, {"date": "2026-12-27", "price": 207.93}, {"date": "2026-12-28", "price": 210.68}, {"date": "2026-12-29", "price": 183.61}, {"date": "2026-12-30", "price": 180.9}], "normalized_title": "倍思m2spro降噪蓝牙耳机", "extra": {"brand": "倍思"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "67608750455", "title": "OPPO Enco Air4 真无线耳机", "price": 187.9, "url": "https://item.taobao.com/item.htm?id=67608750455", "original_price": 252.0, "sales": 1620, "sales_text": "1620+人付款", "shop_name": "OPPO淘宝官方旗舰店", "shop_rating": 4.7, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 53.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 208.34}, {"date": "2026-12-02", "price": 201.65}, {"date": "2026-12-03", "price": 199.61}, {"date": "2026-12-04", "price": 193.34}, {"date": "2026-12-05", "price": 197.14}, {"date": "2026-12-06", "price": 195.6}, {"date": "2026-12-07", "price": 197.45}, {"date": "2026-12-08", "price": 192.46}, {"date": "2026-12-09", "price": 197.88}, {"date": "2026-12-10", "price": 196.09}, {"date": "2026-12-11", "price": 200.74}, {"date": "2026-12-12", "price": 195.74}, {"date": "2026-12-13", "price": 203.59}, {"date": "2026-12-14", "price": 209.51}, {"date": "2026-12-15", "price": 177.82}, {"date": "2026-12-16", "price": 201.9}, {"date": "2026-12-17", "price": 215.39}, {"date": "2026-12-18", "price": 211.53}, {"date": "2026-12-19", "price": 217.19}, {"date": "2026-12-20", "price": 212.03}, {"date": "2026-12-21", "price": 204.53}, {"date": "2026-12-22", "price": 209.91}, {"date": "2026-12-23", "price": 208.07}, {"date": "2026-12-24", "price": 208.07}, {"date": "2026-12-25", "price": 208.39}, {"date": "2026-12-26", "price": 211.38}, {"date": "2026-12-27", "price": 208.86}, {"date": "2026-12-28", "price": 209.5}, {"date": "2026-12-29", "price": 189.49}, {"date": "2026-12-30", "price": 187.9}], "normalized_title": "oppoencoair4真无线耳机", "extra": {"brand": "OPPO"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "66685345504", "title": "漫步者 LolliPods Pro 无线降噪耳机", "price": 217.0, "url": "https://item.taobao.com/item.htm?id=66685345504", "original_price": 292.9, "sales": 1081, "sales_text": "1081+人付款", "shop_name": "漫步者淘宝官方旗舰店", "shop_rating": 4.77, "location": "四川成都", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": null, "badges": [], "price_trend": [], "normalized_title": "漫步者lollipodspro无线降噪耳机", "extra": {"brand": "漫步者"}}, {"platform": "taobao", "platform_name": "淘宝", "platform_product_id": "69280867995", "title": "【新品冲量】小米 Redmi Buds 5 入耳式降噪耳机", "price": 190.9, "url": "https://item.taobao.com/item.htm?id=69280867995", "original_price": 272.9, "sales": 485, "sales_text": "485+人付款", "shop_name": "小米淘宝官方旗舰店", "shop_rating": 4.76, "location": "江苏苏州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": null, "badges": [], "price_trend": [], "normalized_title": "小米redmibuds5入耳式降噪耳机", "extra": {"brand": "小米"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "94245937320", "title": "漫步者 LolliPods Pro 无线降噪耳机", "price": 200.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=94245937320", "original_price": 311.9, "sales": 27514, "sales_text": "2.8万+人付款", "shop_name": "漫步者拼多多品牌专营店", "shop_rating": 4.61, "location": "浙江杭州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 56.5, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 229.28}, {"date": "2026-12-02", "price": 237.17}, {"date": "2026-12-03", "price": 241.22}, {"date": "2026-12-04", "price": 245.51}, {"date": "2026-12-05", "price": 197.29}, {"date": "2026-12-06", "price": 228.97}, {"date": "2026-12-07", "price": 255.58}, {"date": "2026-12-08", "price": 247.95}, {"date": "2026-12-09", "price": 248.89}, {"date": "2026-12-10", "price": 244.68}, {"date": "2026-12-11", "price": 244.74}, {"date": "2026-12-12", "price": 236.34}, {"date": "2026-12-13", "price": 233.21}, {"date": "2026-12-14", "price": 227.49}, {"date": "2026-12-15", "price": 235.49}, {"date": "2026-12-16", "price": 232.72}, {"date": "2026-12-17", "price": 238.93}, {"date": "2026-12-18", "price": 236.61}, {"date": "2026-12-19", "price": 244.18}, {"date": "2026-12-20", "price": 244.12}, {"date": "2026-12-21", "price": 248.28}, {"date": "2026-12-22", "price": 251.79}, {"date": "2026-12-23", "price": 254.95}, {"date": "2026-12-24", "price": 248.91}, {"date": "2026-12-25", "price": 240.19}, {"date": "2026-12-26", "price": 234.11}, {"date": "2026-12-27", "price": 238.85}, {"date": "2026-12-28", "price": 240.4}, {"date": "2026-12-29", "price": 198.19}, {"date": "2026-12-30", "price": 200.9}], "normalized_title": "漫步者lollipodspro无线降噪耳机", "extra": {"brand": "漫步者"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "92119037395", "title": "小米 Redmi Buds 5 入耳式降噪耳机", "price": 115.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=92119037395", "original_price": 151.0, "sales": 15413, "sales_text": "1.5万+人付款", "shop_name": "小米拼多多品牌专营店", "shop_rating": 4.54, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 67.5, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 126.0}, {"date": "2026-12-02", "price": 121.64}, {"date": "2026-12-03", "price": 123.28}, {"date": "2026-12-04", "price": 102.9}, {"date": "2026-12-05", "price": 114.48}, {"date": "2026-12-06", "price": 108.93}, {"date": "2026-12-07", "price": 113.51}, {"date": "2026-12-08", "price": 119.7}, {"date": "2026-12-09", "price": 121.37}, {"date": "2026-12-10", "price": 123.06}, {"date": "2026-12-11", "price": 120.66}, {"date": "2026-12-12", "price": 125.29}, {"date": "2026-12-13", "price": 129.15}, {"date": "2026-12-14", "price": 127.49}, {"date": "2026-12-15", "price": 125.38}, {"date": "2026-12-16", "price": 121.52}, {"date": "2026-12-17", "price": 119.49}, {"date": "2026-12-18", "price": 119.31}, {"date": "2026-12-19", "price": 124.04}, {"date": "2026-12-20", "price": 122.91}, {"date": "2026-12-21", "price": 127.5}, {"date": "2026-12-22", "price": 131.62}, {"date": "2026-12-23", "price": 126.9}, {"date": "2026-12-24", "price": 123.59}, {"date": "2026-12-25", "price": 126.78}, {"date": "2026-12-26", "price": 124.28}, {"date": "2026-12-27", "price": 127.23}, {"date": "2026-12-28", "price": 129.86}, {"date": "2026-12-29", "price": 119.23}, {"date": "2026-12-30", "price": 115.9}], "normalized_title": "小米redmibuds5入耳式降噪耳机", "extra": {"brand": "小米"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "90496283854", "title": "华为 FreeBuds SE 2 真无线耳机", "price": 130.0, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=90496283854", "original_price": 176.0, "sales": 107237, "sales_text": "10.7万+人付款", "shop_name": "华为拼多多品牌专营店", "shop_rating": 4.6, "location": "广东深圳", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 69.6, "badges": ["销量爆款"], "price_trend": [{"date": "2026-12-01", "price": 135.79}, {"date": "2026-12-02", "price": 136.65}, {"date": "2026-12-03", "price": 132.85}, {"date": "2026-12-04", "price": 135.2}, {"date": "2026-12-05", "price": 132.46}, {"date": "2026-12-06", "price": 129.65}, {"date": "2026-12-07", "price": 128.64}, {"date": "2026-12-08", "price": 128.17}, {"date": "2026-12-09", "price": 126.56}, {"date": "2026-12-10", "price": 126.89}, {"date": "2026-12-11", "price": 124.94}, {"date": "2026-12-12", "price": 126.56}, {"date": "2026-12-13", "price": 81.84}, {"date": "2026-12-14", "price": 107.66}, {"date": "2026-12-15", "price": 131.95}, {"date": "2026-12-16", "price": 136.44}, {"date": "2026-12-17", "price": 139.81}, {"date": "2026-12-18", "price": 144.22}, {"date": "2026-12-19", "price": 147.07}, {"date": "2026-12-20", "price": 144.94}, {"date": "2026-12-21", "price": 140.04}, {"date": "2026-12-22", "price": 142.27}, {"date": "2026-12-23", "price": 144.23}, {"date": "2026-12-24", "price": 139.64}, {"date": "2026-12-25", "price": 137.7}, {"date": "2026-12-26", "price": 133.1}, {"date": "2026-12-27", "price": 133.3}, {"date": "2026-12-28", "price": 132.81}, {"date": "2026-12-29", "price": 132.13}, {"date": "2026-12-30", "price": 130.0}], "normalized_title": "华为freebudsse2真无线耳机", "extra": {"brand": "华为"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "99779345763", "title": "QCY ArcBuds Lite 主动降噪耳机", "price": 76.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=99779345763", "original_price": 115.0, "sales": 1840, "sales_text": "1840+人付款", "shop_name": "QCY拼多多品牌专营店", "shop_rating": 4.58, "location": "江苏苏州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 80.7, "badges": ["全网最低价", "性价比之选"], "price_trend": [{"date": "2026-12-01", "price": 87.88}, {"date": "2026-12-02", "price": 87.04}, {"date": "2026-12-03", "price": 84.19}, {"date": "2026-12-04", "price": 86.5}, {"date": "2026-12-05", "price": 86.19}, {"date": "2026-12-06", "price": 88.55}, {"date": "2026-12-07", "price": 88.2}, {"date": "2026-12-08", "price": 88.15}, {"date": "2026-12-09", "price": 89.34}, {"date": "2026-12-10", "price": 88.72}, {"date": "2026-12-11", "price": 87.74}, {"date": "2026-12-12", "price": 90.07}, {"date": "2026-12-13", "price": 88.73}, {"date": "2026-12-14", "price": 87.75}, {"date": "2026-12-15", "price": 88.09}, {"date": "2026-12-16", "price": 85.43}, {"date": "2026-12-17", "price": 86.2}, {"date": "2026-12-18", "price": 87.6}, {"date": "2026-12-19", "price": 74.06}, {"date": "2026-12-20", "price": 82.68}, {"date": "2026-12-21", "price": 91.3}, {"date": "2026-12-22", "price": 90.52}, {"date": "2026-12-23", "price": 91.46}, {"date": "2026-12-24", "price": 92.88}, {"date": "2026-12-25", "price": 91.06}, {"date": "2026-12-26", "price": 89.07}, {"date": "2026-12-27", "price": 86.28}, {"date": "2026-12-28", "price": 87.19}, {"date": "2026-12-29", "price": 77.79}, {"date": "2026-12-30", "price": 76.9}], "normalized_title": "qcyarcbudslite主动降噪耳机", "extra": {"brand": "QCY"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "92802610891", "title": "苹果 AirPods 4 无线蓝牙耳机", "price": 613.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=92802610891", "original_price": 808.9, "sales": 7907, "sales_text": "7907+人付款", "shop_name": "苹果拼多多品牌专营店", "shop_rating": 4.74, "location": "广东深圳", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 44.1, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 656.01}, {"date": "2026-12-02", "price": 660.32}, {"date": "2026-12-03", "price": 663.51}, {"date": "2026-12-04", "price": 642.82}, {"date": "2026-12-05", "price": 655.18}, {"date": "2026-12-06", "price": 666.86}, {"date": "2026-12-07", "price": 648.82}, {"date": "2026-12-08", "price": 663.16}, {"date": "2026-12-09", "price": 673.41}, {"date": "2026-12-10", "price": 692.33}, {"date": "2026-12-11", "price": 704.02}, {"date": "2026-12-12", "price": 718.33}, {"date": "2026-12-13", "price": 730.72}, {"date": "2026-12-14", "price": 746.55}, {"date": "2026-12-15", "price": 723.89}, {"date": "2026-12-16", "price": 733.12}, {"date": "2026-12-17", "price": 591.68}, {"date": "2026-12-18", "price": 643.05}, {"date": "2026-12-19", "price": 680.18}, {"date": "2026-12-20", "price": 696.53}, {"date": "2026-12-21", "price": 692.43}, {"date": "2026-12-22", "price": 692.14}, {"date": "2026-12-23", "price": 673.91}, {"date": "2026-12-24", "price": 651.42}, {"date": "2026-12-25", "price": 636.86}, {"date": "2026-12-26", "price": 633.24}, {"date": "2026-12-27", "price": 642.33}, {"date": "2026-12-28", "price": 643.4}, {"date": "2026-12-29", "price": 608.81}, {"date": "2026-12-30", "price": 613.9}], "normalized_title": "苹果airpods4无线蓝牙耳机", "extra": {"brand": "苹果"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "90854058744", "title": "索尼 WF-1000XM5 旗舰降噪豆", "price": 1149.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=90854058744", "original_price": 1557.0, "sales": 3452, "sales_text": "3452+人付款", "shop_name": "索尼拼多多品牌专营店", "shop_rating": 4.56, "location": "北京", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 34.9, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 1294.76}, {"date": "2026-12-02", "price": 1297.02}, {"date": "2026-12-03", "price": 1283.54}, {"date": "2026-12-04", "price": 1259.24}, {"date": "2026-12-05", "price": 1308.44}, {"date": "2026-12-06", "price": 1122.55}, {"date": "2026-12-07", "price": 1245.88}, {"date": "2026-12-08", "price": 1277.03}, {"date": "2026-12-09", "price": 1253.26}, {"date": "2026-12-10", "price": 1289.37}, {"date": "2026-12-11", "price": 1280.51}, {"date": "2026-12-12", "price": 1285.95}, {"date": "2026-12-13", "price": 1317.75}, {"date": "2026-12-14", "price": 1303.47}, {"date": "2026-12-15", "price": 1330.32}, {"date": "2026-12-16", "price": 1304.45}, {"date": "2026-12-17", "price": 1317.49}, {"date": "2026-12-18", "price": 1346.86}, {"date": "2026-12-19", "price": 1353.45}, {"date": "2026-12-20", "price": 1345.62}, {"date": "2026-12-21", "price": 1387.82}, {"date": "2026-12-22", "price": 1372.43}, {"date": "2026-12-23", "price": 1343.52}, {"date": "2026-12-24", "price": 1308.89}, {"date": "2026-12-25", "price": 1266.93}, {"date": "2026-12-26", "price": 1247.24}, {"date": "2026-12-27", "price": 1216.56}, {"date": "2026-12-28", "price": 1270.44}, {"date": "2026-12-29", "price": 1173.49}, {"date": "2026-12-30", "price": 1149.9}], "normalized_title": "索尼wf1000m5旗舰降噪豆", "extra": {"brand": "索尼"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "95060934296", "title": "倍思 M2s Pro 降噪蓝牙耳机", "price": 177.0, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=95060934296", "original_price": 226.9, "sales": 29689, "sales_text": "3.0万+人付款", "shop_name": "倍思拼多多品牌专营店", "shop_rating": 4.72, "location": "上海", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 62.0, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 200.45}, {"date": "2026-12-02", "price": 202.19}, {"date": "2026-12-03", "price": 201.91}, {"date": "2026-12-04", "price": 197.12}, {"date": "2026-12-05", "price": 196.26}, {"date": "2026-12-06", "price": 193.67}, {"date": "2026-12-07", "price": 167.62}, {"date": "2026-12-08", "price": 188.25}, {"date": "2026-12-09", "price": 192.56}, {"date": "2026-12-10", "price": 156.51}, {"date": "2026-12-11", "price": 171.89}, {"date": "2026-12-12", "price": 186.04}, {"date": "2026-12-13", "price": 186.24}, {"date": "2026-12-14", "price": 189.38}, {"date": "2026-12-15", "price": 188.12}, {"date": "2026-12-16", "price": 184.68}, {"date": "2026-12-17", "price": 181.43}, {"date": "2026-12-18", "price": 177.65}, {"date": "2026-12-19", "price": 182.01}, {"date": "2026-12-20", "price": 177.79}, {"date": "2026-12-21", "price": 174.89}, {"date": "2026-12-22", "price": 177.66}, {"date": "2026-12-23", "price": 182.32}, {"date": "2026-12-24", "price": 187.61}, {"date": "2026-12-25", "price": 182.28}, {"date": "2026-12-26", "price": 188.37}, {"date": "2026-12-27", "price": 193.94}, {"date": "2026-12-28", "price": 189.33}, {"date": "2026-12-29", "price": 179.53}, {"date": "2026-12-30", "price": 177.0}], "normalized_title": "倍思m2spro降噪蓝牙耳机", "extra": {"brand": "倍思"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "93884370220", "title": "OPPO Enco Air4 真无线耳机", "price": 139.0, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=93884370220", "original_price": 183.0, "sales": 3088, "sales_text": "3088+人付款", "shop_name": "OPPO拼多多品牌专营店", "shop_rating": 4.7, "location": "广东广州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": 62.5, "badges": [], "price_trend": [{"date": "2026-12-01", "price": 151.6}, {"date": "2026-12-02", "price": 154.5}, {"date": "2026-12-03", "price": 149.95}, {"date": "2026-12-04", "price": 145.89}, {"date": "2026-12-05", "price": 145.18}, {"date": "2026-12-06", "price": 147.02}, {"date": "2026-12-07", "price": 147.18}, {"date": "2026-12-08", "price": 142.38}, {"date": "2026-12-09", "price": 142.31}, {"date": "2026-12-10", "price": 147.41}, {"date": "2026-12-11", "price": 144.92}, {"date": "2026-12-12", "price": 148.22}, {"date": "2026-12-13", "price": 147.21}, {"date": "2026-12-14", "price": 143.95}, {"date": "2026-12-15", "price": 133.78}, {"date": "2026-12-16", "price": 146.31}, {"date": "2026-12-17", "price": 148.64}, {"date": "2026-12-18", "price": 150.49}, {"date": "2026-12-19", "price": 120.49}, {"date": "2026-12-20", "price": 135.33}, {"date": "2026-12-21", "price": 143.49}, {"date": "2026-12-22", "price": 140.21}, {"date": "2026-12-23", "price": 143.69}, {"date": "2026-12-24", "price": 146.92}, {"date": "2026-12-25", "price": 152.24}, {"date": "2026-12-26", "price": 148.91}, {"date": "2026-12-27", "price": 145.96}, {"date": "2026-12-28", "price": 149.38}, {"date": "2026-12-29", "price": 137.23}, {"date": "2026-12-30", "price": 139.0}], "normalized_title": "oppoencoair4真无线耳机", "extra": {"brand": "OPPO"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "94245937320", "title": "漫步者 LolliPods Pro 无线降噪耳机", "price": 200.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=94245937320", "original_price": 311.9, "sales": 27514, "sales_text": "2.8万+人付款", "shop_name": "漫步者拼多多品牌专营店", "shop_rating": 4.61, "location": "浙江杭州", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": null, "badges": [], "price_trend": [], "normalized_title": "漫步者lollipodspro无线降噪耳机", "extra": {"brand": "漫步者"}}, {"platform": "pdd", "platform_name": "拼多多", "platform_product_id": "94521281732", "title": "【新品冲量】小米 Redmi Buds 5 入耳式降噪耳机", "price": 115.9, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=94521281732", "original_price": 151.0, "sales": 15413, "sales_text": "1.5万+人付款", "shop_name": "小米拼多多品牌专营店", "shop_rating": 4.54, "location": "福建厦门", "collected_at": "2026-12-30T16:28:17+08:00", "source_mode": "simulated", "value_score": null, "badges": [], "price_trend": [], "normalized_title": "小米redmibuds5入耳式降噪耳机", "extra": {"brand": "小米"}}]};
+window.__STANDALONE_REPORT__ = true;
+</script>
+<script>
+/* ============================================================
+ * PriceRadar 演示网页前端逻辑（原生 JS，无任何外部依赖）
+ * 职责：调用后端 API（后端以子进程现场运行 CLI）→ 渲染 KPI、
+ *       推荐卡片、内联 SVG 图表、对比表格与横向对比弹窗。
+ * ============================================================ */
+"use strict";
+
+/* ---------------- 工具函数 ---------------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function fmtPrice(v) { return "¥" + Number(v || 0).toFixed(2); }
+function fmtSales(n) {
+  n = Number(n || 0);
+  if (n >= 10000) return (n / 10000).toFixed(1) + "万+";
+  return n + "+";
+}
+function niceMax(v) {
+  if (v <= 0) return 10;
+  const pow = Math.pow(10, Math.floor(Math.log10(v)));
+  const n = v / pow;
+  const step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+  return step * pow;
+}
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+function badgeClass(text) {
+  if (text.includes("最低")) return "mb-cheapest";
+  if (text.includes("性价比")) return "mb-value";
+  if (text.includes("销量") || text.includes("爆款")) return "mb-sales";
+  if (text.includes("口碑") || text.includes("评分")) return "mb-rating";
+  return "mb-platform";
+}
+
+const PLATFORM_COLORS = { jd: "#e1251b", taobao: "#ff6a00", pdd: "#d63384" };
+const LINE_PALETTE = ["#2f6bff", "#e1251b", "#12a150", "#f5a623", "#d63384", "#0ea5e9", "#7c3aed"];
+
+/* ---------------- 全局状态 ---------------- */
+const state = {
+  data: null,
+  selected: new Set(),     // 加入横向对比的 platform_product_id（最多 3）
+  hiddenLines: new Set(),  // 被图例隐藏的趋势线 id
+  loadingTimer: null,
+};
+
+/* ============================================================
+ * 初始化 & 数据加载
+ * ============================================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  bindStaticEvents();
+  if (window.__INITIAL_DATA__) {
+    document.body.classList.add("standalone");
+    renderAll(window.__INITIAL_DATA__);
+  } else {
+    loadExample();
+  }
+});
+
+function bindStaticEvents() {
+  $("#searchBtn").addEventListener("click", runSearch);
+  $("#keywordInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
+  $("#toggleRawBtn").addEventListener("click", () => {
+    const wrap = $("#rawTableWrap");
+    wrap.classList.toggle("hidden");
+    $("#toggleRawBtn").textContent = wrap.classList.contains("hidden") ? "展开原始数据表 ▾" : "收起原始数据表 ▴";
+  });
+  $("#copyCmdBtn").addEventListener("click", copyCommand);
+  $("#tableFilter").addEventListener("input", (e) => renderProductTableBody(e.target.value.trim().toLowerCase()));
+  $("#openCompareBtn").addEventListener("click", openCompareModal);
+  $("#clearCompareBtn").addEventListener("click", () => { state.selected.clear(); refreshCompareUI(); });
+  $("#closeCompareBtn").addEventListener("click", closeCompareModal);
+  $("#compareModal").addEventListener("click", (e) => { if (e.target.id === "compareModal") closeCompareModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCompareModal(); });
+}
+
+async function loadExample() {
+  setLoading(true, "正在运行内置示例脚本…");
+  try {
+    const resp = await fetch("/api/example");
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || "示例加载失败");
+    renderAll(data);
+  } catch (err) {
+    showError("初始化示例加载失败", err.message);
+  } finally {
+    setLoading(false);
+  }
+}
+
+async function runSearch() {
+  const keyword = $("#keywordInput").value.trim();
+  if (!keyword) { showError("请输入关键词", "关键词不能为空"); return; }
+  const platforms = $$("#platformChecks input:checked").map((i) => i.value);
+  if (platforms.length === 0) { showError("请至少选择一个电商平台", ""); return; }
+  const limit = $("#limitSelect").value;
+  const mode = $("#modeSelect").value;
+
+  clearError();
+  setLoading(true);
+  const qs = new URLSearchParams({ keyword, platforms: platforms.join(","), limit, mode });
+  try {
+    const resp = await fetch("/api/search?" + qs.toString());
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || "采集失败");
+    state.selected.clear();
+    state.hiddenLines.clear();
+    renderAll(data);
+  } catch (err) {
+    showError("采集脚本执行失败", err.message + (mode === "live" ? "\n\n提示：在线模式受平台登录墙/风控限制，可切换回「离线模拟」体验完整流程。" : ""));
+  } finally {
+    setLoading(false);
+  }
+}
+
+function copyCommand() {
+  const text = $("#commandText").textContent;
+  if (!text) return;
+  navigator.clipboard?.writeText(text).then(
+    () => { const btn = $("#copyCmdBtn"); const old = btn.textContent; btn.textContent = "已复制 ✓"; setTimeout(() => (btn.textContent = old), 1400); },
+    () => {}
+  );
+}
+
+/* ---------------- 加载动效 ---------------- */
+function setLoading(on, hint) {
+  const box = $("#loadingBox");
+  const btn = $("#searchBtn");
+  const steps = $$(".step");
+  if (on) {
+    box.classList.remove("hidden");
+    btn.disabled = true;
+    $(".btn-label", btn).textContent = "采集分析中…";
+    $(".btn-spinner", btn).classList.remove("hidden");
+    steps.forEach((s) => s.classList.remove("active", "done"));
+    if (hint) { /* 保留默认步骤动画 */ }
+    let i = 0;
+    steps[0].classList.add("active");
+    state.loadingTimer = setInterval(() => {
+      steps[i].classList.remove("active");
+      steps[i].classList.add("done");
+      i = (i + 1) % steps.length;
+      steps[i].classList.add("active");
+      if (i === 0) { // 循环时重置
+        steps.forEach((s) => s.classList.remove("done"));
+        steps[0].classList.add("active");
+      }
+    }, 650);
+  } else {
+    box.classList.add("hidden");
+    btn.disabled = false;
+    $(".btn-label", btn).textContent = "开始采集对比";
+    $(".btn-spinner", btn).classList.add("hidden");
+    if (state.loadingTimer) clearInterval(state.loadingTimer);
+    steps.forEach((s) => { s.classList.remove("active"); s.classList.add("done"); });
+  }
+}
+
+function showError(title, detail) {
+  const box = $("#errorBox");
+  box.classList.remove("hidden");
+  box.innerHTML = `<div class="err-title">⚠️ ${esc(title)}</div>${detail ? `<pre>${esc(detail)}</pre>` : ""}`;
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function clearError() { const box = $("#errorBox"); box.classList.add("hidden"); box.innerHTML = ""; }
+
+/* ============================================================
+ * 总渲染
+ * ============================================================ */
+function renderAll(data) {
+  state.data = data;
+  $("#resultArea").classList.remove("hidden");
+
+  $("#commandText").textContent = data.command || "";
+  const modePill = $("#dataModePill");
+  if (data.data_mode === "live") {
+    modePill.textContent = "数据源：在线实时抓取（best-effort）";
+    modePill.style.background = "rgba(225,37,27,.35)";
+  } else {
+    modePill.textContent = "数据源：确定性模拟（结果可复现）";
+  }
+
+  renderRawCard(data);
+  renderKpis(data);
+  renderRecCards(data);
+  renderCleanStrip(data);
+  renderBarChart(data.platform_summary || []);
+  renderLineChart(data.products || []);
+  renderScatter(data.products || []);
+  renderProductTable();
+  refreshCompareUI();
+
+  if ((data.errors || []).length) {
+    const msg = data.errors.map((e) => `· ${e.platform_name}：${e.error}`).join("\n");
+    showError("部分平台在线采集失败（已使用其余平台结果）", msg);
+  }
+}
+
+/* ---------------- 原始数据示例表 ---------------- */
+function renderRawCard(data) {
+  const raws = data.raw_products || [];
+  $("#rawTitle").textContent = `📦 原始采集数据示例：${data.query.keyword}（未清洗，共 ${raws.length} 条）`;
+  $("#rawSub").textContent =
+    "以下为采集脚本输出的原始记录，包含营销标题、重复商品 ID、近似重复铺货等脏数据；展开可查看每条记录在清洗管道中的判定。";
+  const droppedTitles = new Set((data.clean_report?.dropped_details || []).map((d) => d.title));
+
+  $("#rawTableBody").innerHTML = raws.map((p) => {
+    const dropped = droppedTitles.has(p.title);
+    return `<tr>
+      <td><span class="plat-tag" style="background:${PLATFORM_COLORS[p.platform] || "#64748b"}">${esc(p.platform_name)}</span></td>
+      <td style="max-width:340px">${esc(p.title)}</td>
+      <td class="num" style="color:var(--red);font-weight:700">${fmtPrice(p.price)}</td>
+      <td class="num" style="color:var(--ink-3)">${p.original_price ? fmtPrice(p.original_price) : "—"}</td>
+      <td class="num">${esc(p.sales_text || fmtSales(p.sales))}</td>
+      <td style="max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.shop_name || "—")}</td>
+      <td class="num">${p.shop_rating ? "★ " + Number(p.shop_rating).toFixed(2) : "—"}</td>
+      <td><a class="row-link" href="${esc(p.url)}" target="_blank" rel="noopener">打开 ↗</a></td>
+      <td>${dropped ? '<span class="remove-flag">✗ 清洗剔除</span>' : '<span class="keep-flag">✓ 保留</span>'}</td>
+    </tr>`;
+  }).join("");
+}
+
+/* ---------------- KPI ---------------- */
+function renderKpis(data) {
+  const ps = data.products || [];
+  if (!ps.length) { $("#kpiRow").innerHTML = ""; return; }
+  const cheapest = ps[0];
+  const avg = ps.reduce((s, p) => s + p.price, 0) / ps.length;
+  const bestValue = ps.reduce((a, b) => ((a.value_score || 0) >= (b.value_score || 0) ? a : b));
+  const rawCount = data.clean_report?.raw_count ?? ps.length;
+
+  $("#kpiRow").innerHTML = `
+    <div class="kpi-card k-green">
+      <div class="kpi-label">有效对比商品（原始 ${rawCount} 条）</div>
+      <div class="kpi-value">${ps.length}<span class="unit">件</span></div>
+      <div class="kpi-foot">已完成清洗去重并按价格升序</div>
+    </div>
+    <div class="kpi-card k-red">
+      <div class="kpi-label">全网最低价</div>
+      <div class="kpi-value">${fmtPrice(cheapest.price)}</div>
+      <div class="kpi-foot">${esc(cheapest.platform_name)} · ${esc(cheapest.title)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">市场平均价</div>
+      <div class="kpi-value">${fmtPrice(avg)}</div>
+      <div class="kpi-foot">样本覆盖 ${data.platform_summary?.length || 0} 个主流平台</div>
+    </div>
+    <div class="kpi-card k-gold">
+      <div class="kpi-label">最高性价比评分</div>
+      <div class="kpi-value">${Number(bestValue.value_score || 0).toFixed(1)}<span class="unit">/100</span></div>
+      <div class="kpi-foot">${esc(bestValue.platform_name)} · ${esc(bestValue.title)}</div>
+    </div>`;
+}
+
+/* ---------------- 推荐卡片 ---------------- */
+function renderRecCards(data) {
+  const ps = data.products || [];
+  const byId = Object.fromEntries(ps.map((p) => [p.platform_product_id, p]));
+  const rec = data.recommendations || {};
+  const cards = [
+    { key: "cheapest", cls: "r-cheapest", badge: "🏷 全网最低价", id: rec.cheapest },
+    { key: "best_value", cls: "r-value", badge: "⭐ 性价比之选", id: rec.best_value },
+    { key: "best_sales", cls: "r-sales", badge: "🔥 销量爆款", id: rec.best_sales },
+    { key: "best_rated", cls: "r-rating", badge: "💎 口碑之选", id: rec.best_rated },
+  ];
+  $("#recRow").innerHTML = cards.map((c) => {
+    const p = byId[c.id];
+    if (!p) return "";
+    return `<div class="rec-card ${c.cls}">
+      <span class="rec-badge">${c.badge}</span>
+      <div class="rec-title">${esc(p.title)}</div>
+      <div class="rec-meta">
+        <span class="rec-price">${fmtPrice(p.price)}</span>
+        <span class="rec-score">性价比 ${Number(p.value_score || 0).toFixed(1)} 分</span>
+      </div>
+      <div class="rec-platform"><span class="plat-dot" style="width:9px;height:9px;border-radius:50%;display:inline-block;background:${PLATFORM_COLORS[p.platform]}"></span>${esc(p.platform_name)} · ★ ${p.shop_rating ? Number(p.shop_rating).toFixed(2) : "—"} · ${esc(p.sales_text || fmtSales(p.sales))}</div>
+      <a class="rec-link" href="${esc(p.url)}" target="_blank" rel="noopener">前往平台查看 / 购买 →</a>
+    </div>`;
+  }).join("");
+}
+
+/* ---------------- 清洗报告条 ---------------- */
+function renderCleanStrip(data) {
+  const r = data.clean_report || {};
+  $("#cleanStrip").innerHTML = `
+    <span class="cs-title">🧹 数据清洗管道</span>
+    <span class="cs-stat">原始采集 <b>${r.raw_count ?? 0}</b> 条</span>
+    <span class="cs-arrow">→</span>
+    <span class="cs-stat">精确去重 <b>${r.removed_exact_dup ?? 0}</b> 条</span>
+    <span class="cs-stat">近似重复去除 <b>${r.removed_near_dup ?? 0}</b> 条</span>
+    <span class="cs-stat">非法剔除 <b>${r.dropped_invalid ?? 0}</b> 条</span>
+    <span class="cs-arrow">→</span>
+    <span class="cs-pill">✓ 最终有效 ${r.clean_count ?? 0} 条，已按价格从低到高排序</span>`;
+}
+
+/* ============================================================
+ * 图表 1：平台价格对比柱状图（纯 SVG 字符串）
+ * ============================================================ */
+function renderBarChart(summary) {
+  const host = $("#barChart");
+  if (!summary.length) { host.innerHTML = "<p class='chart-note'>暂无数据</p>"; return; }
+  const W = 720, H = 300, ML = 54, MR = 16, MT = 26, MB = 52;
+  const pw = W - ML - MR, ph = H - MT - MB;
+  const maxV = niceMax(Math.max(...summary.map((s) => s.avg_price)) * 1.12);
+  const y = (v) => MT + ph - (v / maxV) * ph;
+  const ticks = 4;
+
+  let grid = "";
+  for (let i = 0; i <= ticks; i++) {
+    const v = (maxV / ticks) * i;
+    const yy = y(v);
+    grid += `<line x1="${ML}" y1="${yy}" x2="${W - MR}" y2="${yy}" stroke="#edf0f7" stroke-width="1"/>
+             <text x="${ML - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#8a94a6">${Math.round(v)}</text>`;
+  }
+
+  const groupW = pw / summary.length;
+  const barW = Math.min(26, groupW / 3.4);
+  let bars = "";
+  summary.forEach((s, i) => {
+    const cx = ML + groupW * i + groupW / 2;
+    const x1 = cx - barW - 3, x2 = cx + 3;
+    const yMin = y(s.min_price), yAvg = y(s.avg_price);
+    bars += `
+      <rect x="${x1}" y="${yMin}" width="${barW}" height="${MT + ph - yMin}" rx="5" fill="${s.color}" opacity="0.45">
+        <title>${esc(s.platform_name)} 最低价 ${fmtPrice(s.min_price)}</title>
+      </rect>
+      <rect x="${x2}" y="${yAvg}" width="${barW}" height="${MT + ph - yAvg}" rx="5" fill="${s.color}">
+        <title>${esc(s.platform_name)} 平均价 ${fmtPrice(s.avg_price)}（${s.count} 件，均分 ${s.avg_rating ?? "—"}）</title>
+      </rect>
+      <text x="${x1 + barW / 2}" y="${yMin - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${s.color}">${Math.round(s.min_price)}</text>
+      <text x="${x2 + barW / 2}" y="${yAvg - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${s.color}">${Math.round(s.avg_price)}</text>
+      <text x="${cx}" y="${MT + ph + 20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2433">${esc(s.platform_name)}</text>
+      <text x="${cx}" y="${MT + ph + 37}" text-anchor="middle" font-size="10.5" fill="#8a94a6">${s.count} 件样本 · ★${s.avg_rating ?? "—"}</text>`;
+  });
+
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="平台价格对比柱状图">
+    ${grid}${bars}
+    <rect x="${ML}" y="6" width="10" height="10" rx="2" fill="#9aa7c7" opacity="0.45"/><text x="${ML + 15}" y="15" font-size="11" fill="#556070">最低价</text>
+    <rect x="${ML + 70}" y="6" width="10" height="10" rx="2" fill="#5b6b94"/><text x="${ML + 85}" y="15" font-size="11" fill="#556070">平均价</text>
+    <line x1="${ML}" y1="${MT + ph}" x2="${W - MR}" y2="${MT + ph}" stroke="#d7deee"/>
+  </svg>`;
+}
+
+/* ============================================================
+ * 图表 2：30 天价格趋势（多折线 + 可点击图例）
+ * ============================================================ */
+function pickTrendProducts(products) {
+  const chosen = [];
+  const seen = new Set();
+  const add = (p) => {
+    if (p && !seen.has(p.platform_product_id) && chosen.length < 6) {
+      seen.add(p.platform_product_id);
+      chosen.push(p);
+    }
+  };
+  const rec = state.data?.recommendations || {};
+  const byId = Object.fromEntries(products.map((p) => [p.platform_product_id, p]));
+  add(byId[rec.cheapest]);
+  add(byId[rec.best_value]);
+  add(byId[rec.best_sales]);
+  // 各平台最低价
+  const platformCheapest = {};
+  for (const p of products) (platformCheapest[p.platform] ||= []).push(p);
+  Object.values(platformCheapest).forEach((list) => add(list[0]));
+  for (const p of products) add(p);
+  return chosen.slice(0, 6);
+}
+
+function renderLineChart(products) {
+  const legend = $("#lineLegend");
+  const host = $("#lineChart");
+  const chosen = pickTrendProducts(products);
+  if (!chosen.length) { legend.innerHTML = ""; host.innerHTML = "<p class='chart-note'>暂无趋势数据</p>"; return; }
+
+  legend.innerHTML = chosen.map((p, i) => {
+    const off = state.hiddenLines.has(p.platform_product_id);
+    const short = p.title.length > 22 ? p.title.slice(0, 22) + "…" : p.title;
+    return `<span class="legend-item ${off ? "off" : ""}" data-pid="${esc(p.platform_product_id)}">
+      <span class="legend-chip" style="background:${LINE_PALETTE[i % LINE_PALETTE.length]}"></span>
+      ${esc(p.platform_name)} · ${esc(short)} · ${fmtPrice(p.price)}
+    </span>`;
+  }).join("");
+  $$(".legend-item", legend).forEach((item) => {
+    item.addEventListener("click", () => {
+      const pid = item.dataset.pid;
+      state.hiddenLines.has(pid) ? state.hiddenLines.delete(pid) : state.hiddenLines.add(pid);
+      renderLineChart(products);
+    });
+  });
+
+  const visible = chosen.filter((p) => !state.hiddenLines.has(p.platform_product_id));
+  if (!visible.length) { host.innerHTML = "<p class='chart-note'>所有趋势线均已隐藏，点击上方图例恢复。</p>"; return; }
+
+  const W = 1120, H = 360, ML = 58, MR = 20, MT = 18, MB = 44;
+  const pw = W - ML - MR, ph = H - MT - MB;
+  const allPrices = visible.flatMap((p) => (p.price_trend || []).map((q) => q.price));
+  const minV = Math.min(...allPrices), maxV = Math.max(...allPrices);
+  const pad = (maxV - minV) * 0.12 || maxV * 0.05 || 10;
+  const lo = Math.max(0, minV - pad), hi = maxV + pad;
+  const n = visible[0].price_trend.length;
+  const x = (i) => ML + (n <= 1 ? 0 : (i / (n - 1)) * pw);
+  const y = (v) => MT + ph - ((v - lo) / (hi - lo)) * ph;
+  const ticks = 5;
+
+  let grid = "";
+  for (let i = 0; i <= ticks; i++) {
+    const v = lo + ((hi - lo) / ticks) * i;
+    const yy = y(v);
+    grid += `<line x1="${ML}" y1="${yy}" x2="${W - MR}" y2="${yy}" stroke="#edf0f7"/>
+             <text x="${ML - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#8a94a6">¥${v.toFixed(0)}</text>`;
+  }
+  // x 轴日期刻度（每 5 天）
+  let xlabels = "";
+  const dates = visible[0].price_trend.map((q) => q.date);
+  for (let i = 0; i < n; i += 5) {
+    const d = dates[i].slice(5).replace("-", "/");
+    xlabels += `<text x="${x(i)}" y="${MT + ph + 22}" text-anchor="middle" font-size="11" fill="#8a94a6">${d}</text>`;
+  }
+  xlabels += `<text x="${x(n - 1)}" y="${MT + ph + 22}" text-anchor="middle" font-size="11" fill="#8a94a6">${dates[n - 1].slice(5).replace("-", "/")}</text>`;
+
+  let lines = "";
+  visible.forEach((p, idx) => {
+    const color = LINE_PALETTE[chosen.indexOf(p) % LINE_PALETTE.length];
+    const pts = p.price_trend.map((q, i) => `${x(i).toFixed(1)},${y(q.price).toFixed(1)}`);
+    const d = "M" + pts.join(" L");
+    const last = p.price_trend[n - 1];
+    lines += `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    p.price_trend.forEach((q, i) => {
+      if (i === n - 1 || i % 5 === 0) {
+        lines += `<circle cx="${x(i)}" cy="${y(q.price)}" r="3" fill="#fff" stroke="${color}" stroke-width="2">
+          <title>${esc(p.title)}（${q.date}）\n价格：${fmtPrice(q.price)}</title></circle>`;
+      }
+    });
+    lines += `<circle cx="${x(n - 1)}" cy="${y(last.price)}" r="4.5" fill="${color}">
+      <title>${esc(p.title)} 当前价 ${fmtPrice(last.price)}</title></circle>`;
+  });
+
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="近30天价格趋势折线图">
+    ${grid}
+    <line x1="${ML}" y1="${MT + ph}" x2="${W - MR}" y2="${MT + ph}" stroke="#d7deee"/>
+    ${xlabels}${lines}
+  </svg>`;
+}
+
+/* ============================================================
+ * 图表 3：价格-评分-销量 气泡图
+ * ============================================================ */
+function renderScatter(products) {
+  const host = $("#scatterChart");
+  if (!products.length) { host.innerHTML = "<p class='chart-note'>暂无数据</p>"; return; }
+  const W = 1120, H = 340, ML = 58, MR = 24, MT = 20, MB = 48;
+  const pw = W - ML - MR, ph = H - MT - MB;
+
+  const prices = products.map((p) => p.price);
+  const ratings = products.map((p) => p.shop_rating || 4.6);
+  const minP = Math.min(...prices), maxP = Math.max(...prices);
+  const xLo = minP * 0.92, xHi = maxP * 1.05;
+  const yLo = Math.floor((Math.min(...ratings) - 0.08) * 20) / 20;
+  const yHi = 5.0;
+  const maxSales = Math.max(...products.map((p) => p.sales), 1);
+
+  const x = (v) => ML + ((v - xLo) / (xHi - xLo)) * pw;
+  const y = (v) => MT + ph - ((v - yLo) / (yHi - yLo)) * ph;
+  const r = (s) => 5 + Math.sqrt(s / maxSales) * 17;
+
+  let grid = "";
+  for (let i = 0; i <= 5; i++) {
+    const v = xLo + ((xHi - xLo) / 5) * i;
+    grid += `<line x1="${x(v)}" y1="${MT}" x2="${x(v)}" y2="${MT + ph}" stroke="#f2f4fa"/>
+             <text x="${x(v)}" y="${MT + ph + 20}" text-anchor="middle" font-size="11" fill="#8a94a6">¥${v.toFixed(0)}</text>`;
+  }
+  for (let i = 0; i <= 4; i++) {
+    const v = yLo + ((yHi - yLo) / 4) * i;
+    grid += `<line x1="${ML}" y1="${y(v)}" x2="${W - MR}" y2="${y(v)}" stroke="#edf0f7"/>
+             <text x="${ML - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#8a94a6">${v.toFixed(2)}</text>`;
+  }
+
+  let bubbles = products.map((p) => {
+    const color = PLATFORM_COLORS[p.platform] || "#64748b";
+    const rr = r(p.sales);
+    return `<circle cx="${x(p.price)}" cy="${y(p.shop_rating || 4.6)}" r="${rr}"
+      fill="${color}" fill-opacity="0.42" stroke="${color}" stroke-width="1.6">
+      <title>${esc(p.title)}
+平台：${esc(p.platform_name)}
+价格：${fmtPrice(p.price)}
+评分：${p.shop_rating ? p.shop_rating.toFixed(2) : "—"}
+销量：${esc(p.sales_text || fmtSales(p.sales))}
+性价比：${Number(p.value_score || 0).toFixed(1)} 分</title></circle>`;
+  }).join("");
+
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="价格评分散点气泡图">
+    ${grid}
+    <line x1="${ML}" y1="${MT + ph}" x2="${W - MR}" y2="${MT + ph}" stroke="#d7deee"/>
+    <line x1="${ML}" y1="${MT}" x2="${ML}" y2="${MT + ph}" stroke="#d7deee"/>
+    <text x="${ML + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="#556070">商品价格（元，越靠左价格越低）</text>
+    <text x="16" y="${MT + ph / 2}" text-anchor="middle" font-size="11.5" fill="#556070" transform="rotate(-90 16 ${MT + ph / 2})">店铺评分</text>
+    ${bubbles}
+  </svg>`;
+}
+
+/* ============================================================
+ * 商品对比表
+ * ============================================================ */
+function renderProductTable() {
+  renderProductTableBody($("#tableFilter").value.trim().toLowerCase());
+}
+
+function renderProductTableBody(filter = "") {
+  const products = state.data?.products || [];
+  const rows = products.filter((p) => {
+    if (!filter) return true;
+    return (p.title + " " + (p.shop_name || "") + " " + p.platform_name).toLowerCase().includes(filter);
+  });
+
+  $("#productTableBody").innerHTML = rows.map((p) => {
+    const checked = state.selected.has(p.platform_product_id) ? "checked" : "";
+    const selectedCls = state.selected.has(p.platform_product_id) ? "row-selected" : "";
+    const badges = (p.badges || []).map((b) => `<span class="mini-badge ${badgeClass(b)}">${esc(b)}</span>`).join("");
+    const discount = p.original_price ? Math.round((p.price / p.original_price) * 100) / 10 : null;
+    const trendMin = p.price_trend?.length ? Math.min(...p.price_trend.map((q) => q.price)) : p.price;
+    const score = Number(p.value_score || 0);
+    return `<tr class="${selectedCls}" data-pid="${esc(p.platform_product_id)}">
+      <td class="col-check"><input type="checkbox" class="compare-check" data-pid="${esc(p.platform_product_id)}" ${checked} title="加入横向对比（最多3件）"/></td>
+      <td><span class="plat-tag" style="background:${PLATFORM_COLORS[p.platform] || "#64748b"}">${esc(p.platform_name)}</span></td>
+      <td>
+        <div class="prod-title"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></div>
+        <div class="badge-list">${badges}</div>
+      </td>
+      <td class="num"><span class="price-now">${fmtPrice(p.price)}</span>${p.original_price ? `<span class="price-origin">${fmtPrice(p.original_price)}</span>` : ""}</td>
+      <td class="num">${discount ? `<span class="discount-tag">${discount.toFixed(1)}折</span>` : "—"}</td>
+      <td class="num sales-cell">${esc(p.sales_text || fmtSales(p.sales))}</td>
+      <td class="shop-cell" title="${esc(p.shop_name || "")}">${esc(p.shop_name || "—")}</td>
+      <td class="num">${p.shop_rating ? `<span class="rating-star">★</span> ${Number(p.shop_rating).toFixed(2)}` : "—"}</td>
+      <td class="num score-cell">
+        <span class="score-num">${score.toFixed(1)}</span>
+        <div class="score-bar"><i style="width:${Math.min(100, score)}%"></i></div>
+      </td>
+      <td class="num" style="color:var(--ink-2)">${fmtPrice(trendMin)}</td>
+      <td><a class="row-link" href="${esc(p.url)}" target="_blank" rel="noopener">购买 ↗</a></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="11" style="text-align:center;padding:30px;color:var(--ink-3)">没有匹配「${esc(filter)}」的商品</td></tr>`;
+
+  $$(".compare-check", $("#productTableBody")).forEach((cb) => {
+    cb.addEventListener("change", () => toggleSelect(cb.dataset.pid, cb.checked));
+  });
+}
+
+function toggleSelect(pid, checked) {
+  if (checked) {
+    if (state.selected.size >= 3) {
+      alert("横向对比最多选择 3 件商品");
+      renderProductTable();
+      return;
+    }
+    state.selected.add(pid);
+  } else {
+    state.selected.delete(pid);
+  }
+  renderProductTable();
+  refreshCompareUI();
+}
+
+/* ---------------- 对比悬浮栏 ---------------- */
+function refreshCompareUI() {
+  const tray = $("#compareTray");
+  const products = state.data?.products || [];
+  const byId = Object.fromEntries(products.map((p) => [p.platform_product_id, p]));
+  const ids = Array.from(state.selected);
+  if (!ids.length) { tray.classList.add("hidden"); return; }
+  tray.classList.remove("hidden");
+  $("#trayItems").innerHTML = ids.map((id) => {
+    const p = byId[id];
+    if (!p) return "";
+    return `<span class="tray-chip">
+      <span class="plat-dot" style="width:9px;height:9px;border-radius:50%;background:${PLATFORM_COLORS[p.platform]}"></span>
+      <span class="t-title">${esc(p.title)}</span>
+      <button data-remove="${esc(id)}" title="移除">✕</button>
+    </span>`;
+  }).join("") + `<span class="tray-empty">${ids.length}/3</span>`;
+  $$("[data-remove]", $("#trayItems")).forEach((b) =>
+    b.addEventListener("click", () => { state.selected.delete(b.dataset.remove); renderProductTable(); refreshCompareUI(); }));
+}
+
+/* ---------------- 横向对比弹窗 ---------------- */
+function sparklineSvg(prices) {
+  const W = 150, H = 44, pad = 4;
+  const lo = Math.min(...prices), hi = Math.max(...prices);
+  const span = hi - lo || 1;
+  const pts = prices.map((v, i) => {
+    const x = pad + (i / (prices.length - 1)) * (W - pad * 2);
+    const y = pad + (1 - (v - lo) / span) * (H - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const color = "#2f6bff";
+  return `<svg viewBox="0 0 ${W} ${H}"><polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="${pts[pts.length - 1].split(",")[0]}" cy="${pts[pts.length - 1].split(",")[1]}" r="2.6" fill="${color}"/></svg>`;
+}
+
+function openCompareModal() {
+  const products = state.data?.products || [];
+  const selected = products.filter((p) => state.selected.has(p.platform_product_id));
+  if (selected.length < 2) { alert("请至少勾选 2 件商品进行横向对比（最多 3 件）"); return; }
+
+  // 计算每行最优值（用于标记 ★）
+  const winner = {
+    price: Math.min(...selected.map((p) => p.price)),
+    rating: Math.max(...selected.map((p) => p.shop_rating || 0)),
+    sales: Math.max(...selected.map((p) => p.sales)),
+    score: Math.max(...selected.map((p) => p.value_score || 0)),
+    trendMin: Math.min(...selected.map((p) => Math.min(...(p.price_trend || [{ price: p.price }]).map((q) => q.price)))),
+  };
+  const star = (cond) => cond ? ' <span class="winner-dot" title="该项最优">★</span>' : "";
+
+  const head = `<tr><th>对比维度</th>${selected.map((p) => `
+    <th>
+      <span class="plat-tag" style="background:${PLATFORM_COLORS[p.platform]};margin-bottom:8px">${esc(p.platform_name)}</span>
+      <div class="cg-prod-title">${esc(p.title)}</div>
+    </th>`).join("")}</tr>`;
+
+  const row = (label, cells) => `<tr><td>${label}</td>${cells}</tr>`;
+  const bodyRows = [
+    row("当前价格", selected.map((p) =>
+      `<td><span class="cg-price">${fmtPrice(p.price)}</span>${star(p.price === winner.price)}</td>`).join("")),
+    row("原价 / 折扣", selected.map((p) =>
+      `<td>${p.original_price ? `${fmtPrice(p.original_price)}<br/><span class="discount-tag">${(p.price / p.original_price * 10).toFixed(1)} 折</span>` : "—"}</td>`).join("")),
+    row("月销量", selected.map((p) =>
+      `<td>${esc(p.sales_text || fmtSales(p.sales))}${star(p.sales === winner.sales)}</td>`).join("")),
+    row("店铺", selected.map((p) => `<td>${esc(p.shop_name || "—")}</td>`).join("")),
+    row("店铺评分", selected.map((p) =>
+      `<td>${p.shop_rating ? `★ ${Number(p.shop_rating).toFixed(2)}` : "—"}${star((p.shop_rating || 0) === winner.rating && p.shop_rating)}</td>`).join("")),
+    row("性价比评分", selected.map((p) =>
+      `<td><b>${Number(p.value_score || 0).toFixed(1)}</b> / 100${star((p.value_score || 0) === winner.score)}</td>`).join("")),
+    row("近30天最低价", selected.map((p) => {
+      const mn = Math.min(...(p.price_trend || [{ price: p.price }]).map((q) => q.price));
+      return `<td>${fmtPrice(mn)}${star(mn === winner.trendMin)}</td>`;
+    }).join("")),
+    row("30天价格走势", selected.map((p) =>
+      `<td class="spark-cell">${sparklineSvg((p.price_trend || []).map((q) => q.price))}</td>`).join("")),
+    row("推荐标注", selected.map((p) =>
+      `<td><div class="badge-list">${(p.badges || []).map((b) => `<span class="mini-badge ${badgeClass(b)}">${esc(b)}</span>`).join("") || "—"}</div></td>`).join("")),
+    row("商品链接", selected.map((p) =>
+      `<td><a class="cg-link" href="${esc(p.url)}" target="_blank" rel="noopener">前往 ${esc(p.platform_name)} 购买 ↗</a></td>`).join("")),
+  ].join("");
+
+  $("#compareModalBody").innerHTML = `<table class="compare-grid"><thead>${head}</thead><tbody>${bodyRows}</tbody></table>`;
+  $("#compareModal").classList.remove("hidden");
+}
+
+function closeCompareModal() { $("#compareModal").classList.add("hidden"); }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PriceRadar · 电商商品价格采集与对比工具</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">PR</div>
+        <div class="brand-text">
+          <h1>PriceRadar 比价雷达</h1>
+          <p>京东 · 淘宝 · 拼多多 ｜ 关键词采集 → 清洗去重 → 价格排序 → 横向对比 → 趋势图表 → 性价比推荐</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="mode-pill" id="dataModePill" title="当前数据源模式">数据源：初始化中…</span>
+        <span class="version-pill">v1.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 搜索控制台 -->
+    <section class="card search-card" id="searchCard">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="keywordInput" type="text" value="无线蓝牙耳机" placeholder="输入商品关键词，如：无线蓝牙耳机 / 机械键盘 / 跑步鞋" maxlength="40" />
+        </div>
+        <button id="searchBtn" class="btn-primary">
+          <span class="btn-label">开始采集对比</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </div>
+      <div class="options-row">
+        <div class="platform-checks" id="platformChecks">
+          <label class="plat-check"><input type="checkbox" value="jd" checked /><span class="plat-dot" style="background:#e1251b"></span>京东</label>
+          <label class="plat-check"><input type="checkbox" value="taobao" checked /><span class="plat-dot" style="background:#ff6a00"></span>淘宝</label>
+          <label class="plat-check"><input type="checkbox" value="pdd" checked /><span class="plat-dot" style="background:#d63384"></span>拼多多</label>
+        </div>
+        <label class="opt">每平台
+          <select id="limitSelect">
+            <option value="6">6</option>
+            <option value="8" selected>8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+          </select> 条
+        </label>
+        <label class="opt">数据源
+          <select id="modeSelect">
+            <option value="simulated" selected>离线模拟（演示推荐，结果可复现）</option>
+            <option value="live">在线实时抓取（最佳努力，可能被风控）</option>
+          </select>
+        </label>
+      </div>
+      <div class="command-line">
+        <span class="cmd-prefix">$</span>
+        <code id="commandText">正在加载初始化示例…</code>
+        <button class="cmd-copy" id="copyCmdBtn" title="复制命令">复制</button>
+      </div>
+    </section>
+
+    <!-- 加载进度 -->
+    <section id="loadingBox" class="card loading-box hidden">
+      <div class="loading-steps" id="loadingSteps">
+        <span class="step active">① 并发采集三平台数据</span>
+        <span class="step">② 清洗 / 去重 / 归一化</span>
+        <span class="step">③ 评分 / 排序 / 趋势计算</span>
+        <span class="step">④ 生成图表与对比结果</span>
+      </div>
+    </section>
+
+    <!-- 错误提示 -->
+    <section id="errorBox" class="card error-box hidden"></section>
+
+    <!-- 初始化数据示例 / 原始采集数据 -->
+    <section class="card raw-card" id="rawCard">
+      <div class="raw-head">
+        <div>
+          <h2 id="rawTitle">📦 初始化数据示例：原始采集结果（未清洗）</h2>
+          <p class="raw-sub" id="rawSub">页面首次打开会自动运行内置示例「无线蓝牙耳机」，下方为脚本采集到的原始记录，其中刻意包含重复与近似重复的脏数据。</p>
+        </div>
+        <button class="btn-ghost" id="toggleRawBtn">展开原始数据表 ▾</button>
+      </div>
+      <div class="table-wrap raw-table-wrap hidden" id="rawTableWrap">
+        <table class="data-table" id="rawTable">
+          <thead>
+            <tr>
+              <th>平台</th><th>商品名称</th><th class="num">价格</th><th class="num">原价</th>
+              <th class="num">销量</th><th>店铺</th><th class="num">评分</th><th>链接</th><th>清洗判定</th>
+            </tr>
+          </thead>
+          <tbody id="rawTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 结果区 -->
+    <div id="resultArea" class="hidden">
+      <!-- KPI -->
+      <section class="kpi-row" id="kpiRow"></section>
+
+      <!-- 推荐 -->
+      <section class="rec-row" id="recRow"></section>
+
+      <!-- 清洗报告条 -->
+      <section class="card clean-strip" id="cleanStrip"></section>
+
+      <!-- 图表 -->
+      <section class="charts-grid">
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3>📊 平台价格横向对比</h3>
+            <span class="chart-note">各平台最低价 / 平均价（元）</span>
+          </div>
+          <div id="barChart" class="chart-body"></div>
+        </div>
+        <div class="card chart-card chart-wide">
+          <div class="chart-head">
+            <h3>📈 近 30 天价格趋势</h3>
+            <span class="chart-note">默认展示低价 / 推荐代表商品，点击图例可显示或隐藏</span>
+          </div>
+          <div id="lineLegend" class="line-legend"></div>
+          <div id="lineChart" class="chart-body"></div>
+        </div>
+        <div class="card chart-card chart-wide">
+          <div class="chart-head">
+            <h3>🫧 价格 · 评分 · 销量 性价比分布</h3>
+            <span class="chart-note">横轴价格（元）｜纵轴店铺评分｜气泡大小为销量</span>
+          </div>
+          <div id="scatterChart" class="chart-body"></div>
+        </div>
+      </section>
+
+      <!-- 商品对比表 -->
+      <section class="card table-card">
+        <div class="chart-head table-head">
+          <div>
+            <h3>🧮 商品横向对比表（已按价格从低到高排序）</h3>
+            <span class="chart-note">勾选最多 3 件商品，加入底部对比栏查看逐项横向对比</span>
+          </div>
+          <div class="table-tools">
+            <input type="text" id="tableFilter" class="table-filter" placeholder="在结果中筛选商品名/店铺…" />
+          </div>
+        </div>
+        <div class="table-wrap main-table-wrap">
+          <table class="data-table main-table" id="productTable">
+            <thead>
+              <tr>
+                <th class="col-check">对比</th>
+                <th class="col-platform">平台</th>
+                <th>商品名称 / 推荐标注</th>
+                <th class="num">当前价</th>
+                <th class="num">折扣</th>
+                <th class="num">月销量</th>
+                <th>店铺</th>
+                <th class="num">评分</th>
+                <th class="num">性价比分</th>
+                <th class="num">30天最低</th>
+                <th>链接</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>PriceRadar 演示工具 ｜ 默认数据为基于真实电商数据形态生成的<strong>确定性模拟数据</strong>（同关键词结果可复现），用于演示完整采集-分析流程。</p>
+      <p>切换「在线实时抓取」将请求平台公开搜索页，受登录墙 / 风控签名 / 异步渲染限制可能失败；生产环境请使用平台开放平台 API 或已授权数据源，并遵守目标平台服务条款与 robots 协议。</p>
+    </footer>
+  </main>
+
+  <!-- 对比悬浮栏 -->
+  <div id="compareTray" class="compare-tray hidden">
+    <div class="tray-items" id="trayItems"></div>
+    <div class="tray-actions">
+      <button class="btn-primary btn-sm" id="openCompareBtn">开始横向对比</button>
+      <button class="btn-ghost btn-sm" id="clearCompareBtn">清空</button>
+    </div>
+  </div>
+
+  <!-- 横向对比弹窗 -->
+  <div id="compareModal" class="modal-mask hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>商品横向对比</h3>
+        <button class="modal-close" id="closeCompareBtn">✕</button>
+      </div>
+      <div class="modal-body table-wrap" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,7166 @@
+{
+  "query": {
+    "keyword": "无线蓝牙耳机",
+    "platforms": [
+      "jd",
+      "taobao",
+      "pdd"
+    ],
+    "limit": 8,
+    "mode": "simulated"
+  },
+  "command": "python -m price_compare search \"无线蓝牙耳机\" --platforms jd,taobao,pdd --limit 8 --mode simulated --format json",
+  "generated_at": "2026-12-30T16:28:17+08:00",
+  "elapsed_ms": 7,
+  "data_mode": "simulated",
+  "errors": [],
+  "clean_report": {
+    "raw_count": 30,
+    "clean_count": 24,
+    "dropped_invalid": 0,
+    "removed_exact_dup": 3,
+    "removed_near_dup": 3,
+    "removed_total": 6,
+    "dropped_details": [
+      {
+        "title": "漫步者 LolliPods Pro 无线降噪耳机",
+        "reason": "京东内商品ID重复"
+      },
+      {
+        "title": "漫步者 LolliPods Pro 无线降噪耳机",
+        "reason": "淘宝内商品ID重复"
+      },
+      {
+        "title": "漫步者 LolliPods Pro 无线降噪耳机",
+        "reason": "拼多多内商品ID重复"
+      },
+      {
+        "title": "【官方正品】小米 Redmi Buds 5 入耳式降噪耳机",
+        "reason": "同平台标题与价格近似重复（保留销量更高链接）"
+      },
+      {
+        "title": "【新品冲量】小米 Redmi Buds 5 入耳式降噪耳机",
+        "reason": "同平台标题与价格近似重复（保留销量更高链接）"
+      },
+      {
+        "title": "【新品冲量】小米 Redmi Buds 5 入耳式降噪耳机",
+        "reason": "同平台标题与价格近似重复（保留销量更高链接）"
+      }
+    ]
+  },
+  "products": [
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "99779345763",
+      "title": "QCY ArcBuds Lite 主动降噪耳机",
+      "price": 76.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=99779345763",
+      "original_price": 115.0,
+      "sales": 1840,
+      "sales_text": "1840+人付款",
+      "shop_name": "QCY拼多多品牌专营店",
+      "shop_rating": 4.58,
+      "location": "江苏苏州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 80.7,
+      "badges": [
+        "全网最低价",
+        "性价比之选"
+      ],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 87.88
+        },
+        {
+          "date": "2026-12-02",
+          "price": 87.04
+        },
+        {
+          "date": "2026-12-03",
+          "price": 84.19
+        },
+        {
+          "date": "2026-12-04",
+          "price": 86.5
+        },
+        {
+          "date": "2026-12-05",
+          "price": 86.19
+        },
+        {
+          "date": "2026-12-06",
+          "price": 88.55
+        },
+        {
+          "date": "2026-12-07",
+          "price": 88.2
+        },
+        {
+          "date": "2026-12-08",
+          "price": 88.15
+        },
+        {
+          "date": "2026-12-09",
+          "price": 89.34
+        },
+        {
+          "date": "2026-12-10",
+          "price": 88.72
+        },
+        {
+          "date": "2026-12-11",
+          "price": 87.74
+        },
+        {
+          "date": "2026-12-12",
+          "price": 90.07
+        },
+        {
+          "date": "2026-12-13",
+          "price": 88.73
+        },
+        {
+          "date": "2026-12-14",
+          "price": 87.75
+        },
+        {
+          "date": "2026-12-15",
+          "price": 88.09
+        },
+        {
+          "date": "2026-12-16",
+          "price": 85.43
+        },
+        {
+          "date": "2026-12-17",
+          "price": 86.2
+        },
+        {
+          "date": "2026-12-18",
+          "price": 87.6
+        },
+        {
+          "date": "2026-12-19",
+          "price": 74.06
+        },
+        {
+          "date": "2026-12-20",
+          "price": 82.68
+        },
+        {
+          "date": "2026-12-21",
+          "price": 91.3
+        },
+        {
+          "date": "2026-12-22",
+          "price": 90.52
+        },
+        {
+          "date": "2026-12-23",
+          "price": 91.46
+        },
+        {
+          "date": "2026-12-24",
+          "price": 92.88
+        },
+        {
+          "date": "2026-12-25",
+          "price": 91.06
+        },
+        {
+          "date": "2026-12-26",
+          "price": 89.07
+        },
+        {
+          "date": "2026-12-27",
+          "price": 86.28
+        },
+        {
+          "date": "2026-12-28",
+          "price": 87.19
+        },
+        {
+          "date": "2026-12-29",
+          "price": 77.79
+        },
+        {
+          "date": "2026-12-30",
+          "price": 76.9
+        }
+      ],
+      "normalized_title": "qcyarcbudslite主动降噪耳机",
+      "extra": {
+        "brand": "QCY"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "92119037395",
+      "title": "小米 Redmi Buds 5 入耳式降噪耳机",
+      "price": 115.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=92119037395",
+      "original_price": 151.0,
+      "sales": 15413,
+      "sales_text": "1.5万+人付款",
+      "shop_name": "小米拼多多品牌专营店",
+      "shop_rating": 4.54,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 67.5,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 126.0
+        },
+        {
+          "date": "2026-12-02",
+          "price": 121.64
+        },
+        {
+          "date": "2026-12-03",
+          "price": 123.28
+        },
+        {
+          "date": "2026-12-04",
+          "price": 102.9
+        },
+        {
+          "date": "2026-12-05",
+          "price": 114.48
+        },
+        {
+          "date": "2026-12-06",
+          "price": 108.93
+        },
+        {
+          "date": "2026-12-07",
+          "price": 113.51
+        },
+        {
+          "date": "2026-12-08",
+          "price": 119.7
+        },
+        {
+          "date": "2026-12-09",
+          "price": 121.37
+        },
+        {
+          "date": "2026-12-10",
+          "price": 123.06
+        },
+        {
+          "date": "2026-12-11",
+          "price": 120.66
+        },
+        {
+          "date": "2026-12-12",
+          "price": 125.29
+        },
+        {
+          "date": "2026-12-13",
+          "price": 129.15
+        },
+        {
+          "date": "2026-12-14",
+          "price": 127.49
+        },
+        {
+          "date": "2026-12-15",
+          "price": 125.38
+        },
+        {
+          "date": "2026-12-16",
+          "price": 121.52
+        },
+        {
+          "date": "2026-12-17",
+          "price": 119.49
+        },
+        {
+          "date": "2026-12-18",
+          "price": 119.31
+        },
+        {
+          "date": "2026-12-19",
+          "price": 124.04
+        },
+        {
+          "date": "2026-12-20",
+          "price": 122.91
+        },
+        {
+          "date": "2026-12-21",
+          "price": 127.5
+        },
+        {
+          "date": "2026-12-22",
+          "price": 131.62
+        },
+        {
+          "date": "2026-12-23",
+          "price": 126.9
+        },
+        {
+          "date": "2026-12-24",
+          "price": 123.59
+        },
+        {
+          "date": "2026-12-25",
+          "price": 126.78
+        },
+        {
+          "date": "2026-12-26",
+          "price": 124.28
+        },
+        {
+          "date": "2026-12-27",
+          "price": 127.23
+        },
+        {
+          "date": "2026-12-28",
+          "price": 129.86
+        },
+        {
+          "date": "2026-12-29",
+          "price": 119.23
+        },
+        {
+          "date": "2026-12-30",
+          "price": 115.9
+        }
+      ],
+      "normalized_title": "小米redmibuds5入耳式降噪耳机",
+      "extra": {
+        "brand": "小米"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "69208605345",
+      "title": "QCY ArcBuds Lite 主动降噪耳机",
+      "price": 126.0,
+      "url": "https://item.taobao.com/item.htm?id=69208605345",
+      "original_price": 154.0,
+      "sales": 1257,
+      "sales_text": "1257+人付款",
+      "shop_name": "QCY淘宝官方旗舰店",
+      "shop_rating": 4.6,
+      "location": "广东广州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 60.9,
+      "badges": [
+        "淘宝低价"
+      ],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 137.42
+        },
+        {
+          "date": "2026-12-02",
+          "price": 134.31
+        },
+        {
+          "date": "2026-12-03",
+          "price": 132.94
+        },
+        {
+          "date": "2026-12-04",
+          "price": 130.86
+        },
+        {
+          "date": "2026-12-05",
+          "price": 133.04
+        },
+        {
+          "date": "2026-12-06",
+          "price": 134.07
+        },
+        {
+          "date": "2026-12-07",
+          "price": 134.89
+        },
+        {
+          "date": "2026-12-08",
+          "price": 133.73
+        },
+        {
+          "date": "2026-12-09",
+          "price": 133.88
+        },
+        {
+          "date": "2026-12-10",
+          "price": 138.0
+        },
+        {
+          "date": "2026-12-11",
+          "price": 141.43
+        },
+        {
+          "date": "2026-12-12",
+          "price": 139.33
+        },
+        {
+          "date": "2026-12-13",
+          "price": 141.03
+        },
+        {
+          "date": "2026-12-14",
+          "price": 141.91
+        },
+        {
+          "date": "2026-12-15",
+          "price": 136.86
+        },
+        {
+          "date": "2026-12-16",
+          "price": 134.87
+        },
+        {
+          "date": "2026-12-17",
+          "price": 130.88
+        },
+        {
+          "date": "2026-12-18",
+          "price": 126.7
+        },
+        {
+          "date": "2026-12-19",
+          "price": 109.58
+        },
+        {
+          "date": "2026-12-20",
+          "price": 118.14
+        },
+        {
+          "date": "2026-12-21",
+          "price": 127.64
+        },
+        {
+          "date": "2026-12-22",
+          "price": 127.14
+        },
+        {
+          "date": "2026-12-23",
+          "price": 125.96
+        },
+        {
+          "date": "2026-12-24",
+          "price": 122.67
+        },
+        {
+          "date": "2026-12-25",
+          "price": 119.88
+        },
+        {
+          "date": "2026-12-26",
+          "price": 122.72
+        },
+        {
+          "date": "2026-12-27",
+          "price": 125.08
+        },
+        {
+          "date": "2026-12-28",
+          "price": 123.28
+        },
+        {
+          "date": "2026-12-29",
+          "price": 128.55
+        },
+        {
+          "date": "2026-12-30",
+          "price": 126.0
+        }
+      ],
+      "normalized_title": "qcyarcbudslite主动降噪耳机",
+      "extra": {
+        "brand": "QCY"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "90496283854",
+      "title": "华为 FreeBuds SE 2 真无线耳机",
+      "price": 130.0,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=90496283854",
+      "original_price": 176.0,
+      "sales": 107237,
+      "sales_text": "10.7万+人付款",
+      "shop_name": "华为拼多多品牌专营店",
+      "shop_rating": 4.6,
+      "location": "广东深圳",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 69.6,
+      "badges": [
+        "销量爆款"
+      ],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 135.79
+        },
+        {
+          "date": "2026-12-02",
+          "price": 136.65
+        },
+        {
+          "date": "2026-12-03",
+          "price": 132.85
+        },
+        {
+          "date": "2026-12-04",
+          "price": 135.2
+        },
+        {
+          "date": "2026-12-05",
+          "price": 132.46
+        },
+        {
+          "date": "2026-12-06",
+          "price": 129.65
+        },
+        {
+          "date": "2026-12-07",
+          "price": 128.64
+        },
+        {
+          "date": "2026-12-08",
+          "price": 128.17
+        },
+        {
+          "date": "2026-12-09",
+          "price": 126.56
+        },
+        {
+          "date": "2026-12-10",
+          "price": 126.89
+        },
+        {
+          "date": "2026-12-11",
+          "price": 124.94
+        },
+        {
+          "date": "2026-12-12",
+          "price": 126.56
+        },
+        {
+          "date": "2026-12-13",
+          "price": 81.84
+        },
+        {
+          "date": "2026-12-14",
+          "price": 107.66
+        },
+        {
+          "date": "2026-12-15",
+          "price": 131.95
+        },
+        {
+          "date": "2026-12-16",
+          "price": 136.44
+        },
+        {
+          "date": "2026-12-17",
+          "price": 139.81
+        },
+        {
+          "date": "2026-12-18",
+          "price": 144.22
+        },
+        {
+          "date": "2026-12-19",
+          "price": 147.07
+        },
+        {
+          "date": "2026-12-20",
+          "price": 144.94
+        },
+        {
+          "date": "2026-12-21",
+          "price": 140.04
+        },
+        {
+          "date": "2026-12-22",
+          "price": 142.27
+        },
+        {
+          "date": "2026-12-23",
+          "price": 144.23
+        },
+        {
+          "date": "2026-12-24",
+          "price": 139.64
+        },
+        {
+          "date": "2026-12-25",
+          "price": 137.7
+        },
+        {
+          "date": "2026-12-26",
+          "price": 133.1
+        },
+        {
+          "date": "2026-12-27",
+          "price": 133.3
+        },
+        {
+          "date": "2026-12-28",
+          "price": 132.81
+        },
+        {
+          "date": "2026-12-29",
+          "price": 132.13
+        },
+        {
+          "date": "2026-12-30",
+          "price": 130.0
+        }
+      ],
+      "normalized_title": "华为freebudsse2真无线耳机",
+      "extra": {
+        "brand": "华为"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "93884370220",
+      "title": "OPPO Enco Air4 真无线耳机",
+      "price": 139.0,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=93884370220",
+      "original_price": 183.0,
+      "sales": 3088,
+      "sales_text": "3088+人付款",
+      "shop_name": "OPPO拼多多品牌专营店",
+      "shop_rating": 4.7,
+      "location": "广东广州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 62.5,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 151.6
+        },
+        {
+          "date": "2026-12-02",
+          "price": 154.5
+        },
+        {
+          "date": "2026-12-03",
+          "price": 149.95
+        },
+        {
+          "date": "2026-12-04",
+          "price": 145.89
+        },
+        {
+          "date": "2026-12-05",
+          "price": 145.18
+        },
+        {
+          "date": "2026-12-06",
+          "price": 147.02
+        },
+        {
+          "date": "2026-12-07",
+          "price": 147.18
+        },
+        {
+          "date": "2026-12-08",
+          "price": 142.38
+        },
+        {
+          "date": "2026-12-09",
+          "price": 142.31
+        },
+        {
+          "date": "2026-12-10",
+          "price": 147.41
+        },
+        {
+          "date": "2026-12-11",
+          "price": 144.92
+        },
+        {
+          "date": "2026-12-12",
+          "price": 148.22
+        },
+        {
+          "date": "2026-12-13",
+          "price": 147.21
+        },
+        {
+          "date": "2026-12-14",
+          "price": 143.95
+        },
+        {
+          "date": "2026-12-15",
+          "price": 133.78
+        },
+        {
+          "date": "2026-12-16",
+          "price": 146.31
+        },
+        {
+          "date": "2026-12-17",
+          "price": 148.64
+        },
+        {
+          "date": "2026-12-18",
+          "price": 150.49
+        },
+        {
+          "date": "2026-12-19",
+          "price": 120.49
+        },
+        {
+          "date": "2026-12-20",
+          "price": 135.33
+        },
+        {
+          "date": "2026-12-21",
+          "price": 143.49
+        },
+        {
+          "date": "2026-12-22",
+          "price": 140.21
+        },
+        {
+          "date": "2026-12-23",
+          "price": 143.69
+        },
+        {
+          "date": "2026-12-24",
+          "price": 146.92
+        },
+        {
+          "date": "2026-12-25",
+          "price": 152.24
+        },
+        {
+          "date": "2026-12-26",
+          "price": 148.91
+        },
+        {
+          "date": "2026-12-27",
+          "price": 145.96
+        },
+        {
+          "date": "2026-12-28",
+          "price": 149.38
+        },
+        {
+          "date": "2026-12-29",
+          "price": 137.23
+        },
+        {
+          "date": "2026-12-30",
+          "price": 139.0
+        }
+      ],
+      "normalized_title": "oppoencoair4真无线耳机",
+      "extra": {
+        "brand": "OPPO"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1008318411258",
+      "title": "QCY ArcBuds Lite 主动降噪耳机",
+      "price": 144.9,
+      "url": "https://item.jd.com/1008318411258.html",
+      "original_price": 216.9,
+      "sales": 5250,
+      "sales_text": "5250+人付款",
+      "shop_name": "QCY京东自营旗舰店",
+      "shop_rating": 4.99,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 69.8,
+      "badges": [
+        "口碑之选",
+        "京东低价"
+      ],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 167.44
+        },
+        {
+          "date": "2026-12-02",
+          "price": 165.39
+        },
+        {
+          "date": "2026-12-03",
+          "price": 169.21
+        },
+        {
+          "date": "2026-12-04",
+          "price": 174.55
+        },
+        {
+          "date": "2026-12-05",
+          "price": 170.71
+        },
+        {
+          "date": "2026-12-06",
+          "price": 167.77
+        },
+        {
+          "date": "2026-12-07",
+          "price": 162.31
+        },
+        {
+          "date": "2026-12-08",
+          "price": 168.16
+        },
+        {
+          "date": "2026-12-09",
+          "price": 164.98
+        },
+        {
+          "date": "2026-12-10",
+          "price": 167.7
+        },
+        {
+          "date": "2026-12-11",
+          "price": 163.22
+        },
+        {
+          "date": "2026-12-12",
+          "price": 136.71
+        },
+        {
+          "date": "2026-12-13",
+          "price": 152.29
+        },
+        {
+          "date": "2026-12-14",
+          "price": 159.75
+        },
+        {
+          "date": "2026-12-15",
+          "price": 158.73
+        },
+        {
+          "date": "2026-12-16",
+          "price": 154.44
+        },
+        {
+          "date": "2026-12-17",
+          "price": 152.69
+        },
+        {
+          "date": "2026-12-18",
+          "price": 149.89
+        },
+        {
+          "date": "2026-12-19",
+          "price": 150.07
+        },
+        {
+          "date": "2026-12-20",
+          "price": 148.79
+        },
+        {
+          "date": "2026-12-21",
+          "price": 144.85
+        },
+        {
+          "date": "2026-12-22",
+          "price": 148.71
+        },
+        {
+          "date": "2026-12-23",
+          "price": 152.53
+        },
+        {
+          "date": "2026-12-24",
+          "price": 156.9
+        },
+        {
+          "date": "2026-12-25",
+          "price": 159.1
+        },
+        {
+          "date": "2026-12-26",
+          "price": 157.46
+        },
+        {
+          "date": "2026-12-27",
+          "price": 155.51
+        },
+        {
+          "date": "2026-12-28",
+          "price": 160.82
+        },
+        {
+          "date": "2026-12-29",
+          "price": 145.0
+        },
+        {
+          "date": "2026-12-30",
+          "price": 144.9
+        }
+      ],
+      "normalized_title": "qcyarcbudslite主动降噪耳机",
+      "extra": {
+        "brand": "QCY"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "63759453777",
+      "title": "华为 FreeBuds SE 2 真无线耳机",
+      "price": 157.9,
+      "url": "https://item.taobao.com/item.htm?id=63759453777",
+      "original_price": 194.9,
+      "sales": 420,
+      "sales_text": "420+人付款",
+      "shop_name": "华为淘宝官方旗舰店",
+      "shop_rating": 4.74,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 55.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 178.15
+        },
+        {
+          "date": "2026-12-02",
+          "price": 176.9
+        },
+        {
+          "date": "2026-12-03",
+          "price": 180.77
+        },
+        {
+          "date": "2026-12-04",
+          "price": 180.05
+        },
+        {
+          "date": "2026-12-05",
+          "price": 181.34
+        },
+        {
+          "date": "2026-12-06",
+          "price": 175.47
+        },
+        {
+          "date": "2026-12-07",
+          "price": 172.15
+        },
+        {
+          "date": "2026-12-08",
+          "price": 171.19
+        },
+        {
+          "date": "2026-12-09",
+          "price": 167.01
+        },
+        {
+          "date": "2026-12-10",
+          "price": 166.44
+        },
+        {
+          "date": "2026-12-11",
+          "price": 165.86
+        },
+        {
+          "date": "2026-12-12",
+          "price": 162.58
+        },
+        {
+          "date": "2026-12-13",
+          "price": 159.35
+        },
+        {
+          "date": "2026-12-14",
+          "price": 162.48
+        },
+        {
+          "date": "2026-12-15",
+          "price": 162.75
+        },
+        {
+          "date": "2026-12-16",
+          "price": 168.64
+        },
+        {
+          "date": "2026-12-17",
+          "price": 166.65
+        },
+        {
+          "date": "2026-12-18",
+          "price": 138.5
+        },
+        {
+          "date": "2026-12-19",
+          "price": 162.15
+        },
+        {
+          "date": "2026-12-20",
+          "price": 179.16
+        },
+        {
+          "date": "2026-12-21",
+          "price": 180.2
+        },
+        {
+          "date": "2026-12-22",
+          "price": 183.32
+        },
+        {
+          "date": "2026-12-23",
+          "price": 188.37
+        },
+        {
+          "date": "2026-12-24",
+          "price": 191.28
+        },
+        {
+          "date": "2026-12-25",
+          "price": 185.0
+        },
+        {
+          "date": "2026-12-26",
+          "price": 181.72
+        },
+        {
+          "date": "2026-12-27",
+          "price": 182.65
+        },
+        {
+          "date": "2026-12-28",
+          "price": 179.9
+        },
+        {
+          "date": "2026-12-29",
+          "price": 161.98
+        },
+        {
+          "date": "2026-12-30",
+          "price": 157.9
+        }
+      ],
+      "normalized_title": "华为freebudsse2真无线耳机",
+      "extra": {
+        "brand": "华为"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "95060934296",
+      "title": "倍思 M2s Pro 降噪蓝牙耳机",
+      "price": 177.0,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=95060934296",
+      "original_price": 226.9,
+      "sales": 29689,
+      "sales_text": "3.0万+人付款",
+      "shop_name": "倍思拼多多品牌专营店",
+      "shop_rating": 4.72,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 62.0,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 200.45
+        },
+        {
+          "date": "2026-12-02",
+          "price": 202.19
+        },
+        {
+          "date": "2026-12-03",
+          "price": 201.91
+        },
+        {
+          "date": "2026-12-04",
+          "price": 197.12
+        },
+        {
+          "date": "2026-12-05",
+          "price": 196.26
+        },
+        {
+          "date": "2026-12-06",
+          "price": 193.67
+        },
+        {
+          "date": "2026-12-07",
+          "price": 167.62
+        },
+        {
+          "date": "2026-12-08",
+          "price": 188.25
+        },
+        {
+          "date": "2026-12-09",
+          "price": 192.56
+        },
+        {
+          "date": "2026-12-10",
+          "price": 156.51
+        },
+        {
+          "date": "2026-12-11",
+          "price": 171.89
+        },
+        {
+          "date": "2026-12-12",
+          "price": 186.04
+        },
+        {
+          "date": "2026-12-13",
+          "price": 186.24
+        },
+        {
+          "date": "2026-12-14",
+          "price": 189.38
+        },
+        {
+          "date": "2026-12-15",
+          "price": 188.12
+        },
+        {
+          "date": "2026-12-16",
+          "price": 184.68
+        },
+        {
+          "date": "2026-12-17",
+          "price": 181.43
+        },
+        {
+          "date": "2026-12-18",
+          "price": 177.65
+        },
+        {
+          "date": "2026-12-19",
+          "price": 182.01
+        },
+        {
+          "date": "2026-12-20",
+          "price": 177.79
+        },
+        {
+          "date": "2026-12-21",
+          "price": 174.89
+        },
+        {
+          "date": "2026-12-22",
+          "price": 177.66
+        },
+        {
+          "date": "2026-12-23",
+          "price": 182.32
+        },
+        {
+          "date": "2026-12-24",
+          "price": 187.61
+        },
+        {
+          "date": "2026-12-25",
+          "price": 182.28
+        },
+        {
+          "date": "2026-12-26",
+          "price": 188.37
+        },
+        {
+          "date": "2026-12-27",
+          "price": 193.94
+        },
+        {
+          "date": "2026-12-28",
+          "price": 189.33
+        },
+        {
+          "date": "2026-12-29",
+          "price": 179.53
+        },
+        {
+          "date": "2026-12-30",
+          "price": 177.0
+        }
+      ],
+      "normalized_title": "倍思m2spro降噪蓝牙耳机",
+      "extra": {
+        "brand": "倍思"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "64057702852",
+      "title": "倍思 M2s Pro 降噪蓝牙耳机",
+      "price": 180.9,
+      "url": "https://item.taobao.com/item.htm?id=64057702852",
+      "original_price": 259.9,
+      "sales": 20137,
+      "sales_text": "2.0万+人付款",
+      "shop_name": "倍思淘宝官方旗舰店",
+      "shop_rating": 4.8,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 62.6,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 216.82
+        },
+        {
+          "date": "2026-12-02",
+          "price": 213.15
+        },
+        {
+          "date": "2026-12-03",
+          "price": 206.75
+        },
+        {
+          "date": "2026-12-04",
+          "price": 204.36
+        },
+        {
+          "date": "2026-12-05",
+          "price": 209.91
+        },
+        {
+          "date": "2026-12-06",
+          "price": 186.79
+        },
+        {
+          "date": "2026-12-07",
+          "price": 202.44
+        },
+        {
+          "date": "2026-12-08",
+          "price": 207.34
+        },
+        {
+          "date": "2026-12-09",
+          "price": 205.57
+        },
+        {
+          "date": "2026-12-10",
+          "price": 203.02
+        },
+        {
+          "date": "2026-12-11",
+          "price": 197.14
+        },
+        {
+          "date": "2026-12-12",
+          "price": 159.9
+        },
+        {
+          "date": "2026-12-13",
+          "price": 183.7
+        },
+        {
+          "date": "2026-12-14",
+          "price": 193.28
+        },
+        {
+          "date": "2026-12-15",
+          "price": 188.86
+        },
+        {
+          "date": "2026-12-16",
+          "price": 185.47
+        },
+        {
+          "date": "2026-12-17",
+          "price": 193.53
+        },
+        {
+          "date": "2026-12-18",
+          "price": 197.32
+        },
+        {
+          "date": "2026-12-19",
+          "price": 201.95
+        },
+        {
+          "date": "2026-12-20",
+          "price": 199.21
+        },
+        {
+          "date": "2026-12-21",
+          "price": 204.14
+        },
+        {
+          "date": "2026-12-22",
+          "price": 204.32
+        },
+        {
+          "date": "2026-12-23",
+          "price": 199.64
+        },
+        {
+          "date": "2026-12-24",
+          "price": 203.94
+        },
+        {
+          "date": "2026-12-25",
+          "price": 204.17
+        },
+        {
+          "date": "2026-12-26",
+          "price": 202.49
+        },
+        {
+          "date": "2026-12-27",
+          "price": 207.93
+        },
+        {
+          "date": "2026-12-28",
+          "price": 210.68
+        },
+        {
+          "date": "2026-12-29",
+          "price": 183.61
+        },
+        {
+          "date": "2026-12-30",
+          "price": 180.9
+        }
+      ],
+      "normalized_title": "倍思m2spro降噪蓝牙耳机",
+      "extra": {
+        "brand": "倍思"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "67608750455",
+      "title": "OPPO Enco Air4 真无线耳机",
+      "price": 187.9,
+      "url": "https://item.taobao.com/item.htm?id=67608750455",
+      "original_price": 252.0,
+      "sales": 1620,
+      "sales_text": "1620+人付款",
+      "shop_name": "OPPO淘宝官方旗舰店",
+      "shop_rating": 4.7,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 53.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 208.34
+        },
+        {
+          "date": "2026-12-02",
+          "price": 201.65
+        },
+        {
+          "date": "2026-12-03",
+          "price": 199.61
+        },
+        {
+          "date": "2026-12-04",
+          "price": 193.34
+        },
+        {
+          "date": "2026-12-05",
+          "price": 197.14
+        },
+        {
+          "date": "2026-12-06",
+          "price": 195.6
+        },
+        {
+          "date": "2026-12-07",
+          "price": 197.45
+        },
+        {
+          "date": "2026-12-08",
+          "price": 192.46
+        },
+        {
+          "date": "2026-12-09",
+          "price": 197.88
+        },
+        {
+          "date": "2026-12-10",
+          "price": 196.09
+        },
+        {
+          "date": "2026-12-11",
+          "price": 200.74
+        },
+        {
+          "date": "2026-12-12",
+          "price": 195.74
+        },
+        {
+          "date": "2026-12-13",
+          "price": 203.59
+        },
+        {
+          "date": "2026-12-14",
+          "price": 209.51
+        },
+        {
+          "date": "2026-12-15",
+          "price": 177.82
+        },
+        {
+          "date": "2026-12-16",
+          "price": 201.9
+        },
+        {
+          "date": "2026-12-17",
+          "price": 215.39
+        },
+        {
+          "date": "2026-12-18",
+          "price": 211.53
+        },
+        {
+          "date": "2026-12-19",
+          "price": 217.19
+        },
+        {
+          "date": "2026-12-20",
+          "price": 212.03
+        },
+        {
+          "date": "2026-12-21",
+          "price": 204.53
+        },
+        {
+          "date": "2026-12-22",
+          "price": 209.91
+        },
+        {
+          "date": "2026-12-23",
+          "price": 208.07
+        },
+        {
+          "date": "2026-12-24",
+          "price": 208.07
+        },
+        {
+          "date": "2026-12-25",
+          "price": 208.39
+        },
+        {
+          "date": "2026-12-26",
+          "price": 211.38
+        },
+        {
+          "date": "2026-12-27",
+          "price": 208.86
+        },
+        {
+          "date": "2026-12-28",
+          "price": 209.5
+        },
+        {
+          "date": "2026-12-29",
+          "price": 189.49
+        },
+        {
+          "date": "2026-12-30",
+          "price": 187.9
+        }
+      ],
+      "normalized_title": "oppoencoair4真无线耳机",
+      "extra": {
+        "brand": "OPPO"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "64406083359",
+      "title": "小米 Redmi Buds 5 入耳式降噪耳机",
+      "price": 190.9,
+      "url": "https://item.taobao.com/item.htm?id=64406083359",
+      "original_price": 272.9,
+      "sales": 485,
+      "sales_text": "485+人付款",
+      "shop_name": "小米淘宝官方旗舰店",
+      "shop_rating": 4.76,
+      "location": "江苏苏州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 52.5,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 216.96
+        },
+        {
+          "date": "2026-12-02",
+          "price": 218.32
+        },
+        {
+          "date": "2026-12-03",
+          "price": 219.92
+        },
+        {
+          "date": "2026-12-04",
+          "price": 220.65
+        },
+        {
+          "date": "2026-12-05",
+          "price": 214.13
+        },
+        {
+          "date": "2026-12-06",
+          "price": 220.77
+        },
+        {
+          "date": "2026-12-07",
+          "price": 182.16
+        },
+        {
+          "date": "2026-12-08",
+          "price": 207.42
+        },
+        {
+          "date": "2026-12-09",
+          "price": 227.69
+        },
+        {
+          "date": "2026-12-10",
+          "price": 230.93
+        },
+        {
+          "date": "2026-12-11",
+          "price": 235.89
+        },
+        {
+          "date": "2026-12-12",
+          "price": 230.03
+        },
+        {
+          "date": "2026-12-13",
+          "price": 228.38
+        },
+        {
+          "date": "2026-12-14",
+          "price": 229.63
+        },
+        {
+          "date": "2026-12-15",
+          "price": 229.5
+        },
+        {
+          "date": "2026-12-16",
+          "price": 221.67
+        },
+        {
+          "date": "2026-12-17",
+          "price": 223.79
+        },
+        {
+          "date": "2026-12-18",
+          "price": 223.73
+        },
+        {
+          "date": "2026-12-19",
+          "price": 218.87
+        },
+        {
+          "date": "2026-12-20",
+          "price": 219.66
+        },
+        {
+          "date": "2026-12-21",
+          "price": 220.9
+        },
+        {
+          "date": "2026-12-22",
+          "price": 226.67
+        },
+        {
+          "date": "2026-12-23",
+          "price": 227.71
+        },
+        {
+          "date": "2026-12-24",
+          "price": 232.74
+        },
+        {
+          "date": "2026-12-25",
+          "price": 228.86
+        },
+        {
+          "date": "2026-12-26",
+          "price": 227.68
+        },
+        {
+          "date": "2026-12-27",
+          "price": 226.22
+        },
+        {
+          "date": "2026-12-28",
+          "price": 220.49
+        },
+        {
+          "date": "2026-12-29",
+          "price": 188.85
+        },
+        {
+          "date": "2026-12-30",
+          "price": 190.9
+        }
+      ],
+      "normalized_title": "小米redmibuds5入耳式降噪耳机",
+      "extra": {
+        "brand": "小米"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1007809756386",
+      "title": "华为 FreeBuds SE 2 真无线耳机",
+      "price": 192.9,
+      "url": "https://item.jd.com/1007809756386.html",
+      "original_price": 255.0,
+      "sales": 6974,
+      "sales_text": "6974+人付款",
+      "shop_name": "华为京东自营旗舰店",
+      "shop_rating": 4.92,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 62.0,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 213.23
+        },
+        {
+          "date": "2026-12-02",
+          "price": 220.05
+        },
+        {
+          "date": "2026-12-03",
+          "price": 219.63
+        },
+        {
+          "date": "2026-12-04",
+          "price": 214.24
+        },
+        {
+          "date": "2026-12-05",
+          "price": 220.23
+        },
+        {
+          "date": "2026-12-06",
+          "price": 220.81
+        },
+        {
+          "date": "2026-12-07",
+          "price": 223.54
+        },
+        {
+          "date": "2026-12-08",
+          "price": 226.22
+        },
+        {
+          "date": "2026-12-09",
+          "price": 229.95
+        },
+        {
+          "date": "2026-12-10",
+          "price": 225.47
+        },
+        {
+          "date": "2026-12-11",
+          "price": 228.65
+        },
+        {
+          "date": "2026-12-12",
+          "price": 229.25
+        },
+        {
+          "date": "2026-12-13",
+          "price": 229.53
+        },
+        {
+          "date": "2026-12-14",
+          "price": 221.06
+        },
+        {
+          "date": "2026-12-15",
+          "price": 227.23
+        },
+        {
+          "date": "2026-12-16",
+          "price": 231.22
+        },
+        {
+          "date": "2026-12-17",
+          "price": 232.26
+        },
+        {
+          "date": "2026-12-18",
+          "price": 209.94
+        },
+        {
+          "date": "2026-12-19",
+          "price": 214.66
+        },
+        {
+          "date": "2026-12-20",
+          "price": 219.35
+        },
+        {
+          "date": "2026-12-21",
+          "price": 214.47
+        },
+        {
+          "date": "2026-12-22",
+          "price": 217.37
+        },
+        {
+          "date": "2026-12-23",
+          "price": 209.87
+        },
+        {
+          "date": "2026-12-24",
+          "price": 215.26
+        },
+        {
+          "date": "2026-12-25",
+          "price": 209.16
+        },
+        {
+          "date": "2026-12-26",
+          "price": 208.57
+        },
+        {
+          "date": "2026-12-27",
+          "price": 210.48
+        },
+        {
+          "date": "2026-12-28",
+          "price": 214.03
+        },
+        {
+          "date": "2026-12-29",
+          "price": 198.65
+        },
+        {
+          "date": "2026-12-30",
+          "price": 192.9
+        }
+      ],
+      "normalized_title": "华为freebudsse2真无线耳机",
+      "extra": {
+        "brand": "华为"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "94245937320",
+      "title": "漫步者 LolliPods Pro 无线降噪耳机",
+      "price": 200.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=94245937320",
+      "original_price": 311.9,
+      "sales": 27514,
+      "sales_text": "2.8万+人付款",
+      "shop_name": "漫步者拼多多品牌专营店",
+      "shop_rating": 4.61,
+      "location": "浙江杭州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 56.5,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 229.28
+        },
+        {
+          "date": "2026-12-02",
+          "price": 237.17
+        },
+        {
+          "date": "2026-12-03",
+          "price": 241.22
+        },
+        {
+          "date": "2026-12-04",
+          "price": 245.51
+        },
+        {
+          "date": "2026-12-05",
+          "price": 197.29
+        },
+        {
+          "date": "2026-12-06",
+          "price": 228.97
+        },
+        {
+          "date": "2026-12-07",
+          "price": 255.58
+        },
+        {
+          "date": "2026-12-08",
+          "price": 247.95
+        },
+        {
+          "date": "2026-12-09",
+          "price": 248.89
+        },
+        {
+          "date": "2026-12-10",
+          "price": 244.68
+        },
+        {
+          "date": "2026-12-11",
+          "price": 244.74
+        },
+        {
+          "date": "2026-12-12",
+          "price": 236.34
+        },
+        {
+          "date": "2026-12-13",
+          "price": 233.21
+        },
+        {
+          "date": "2026-12-14",
+          "price": 227.49
+        },
+        {
+          "date": "2026-12-15",
+          "price": 235.49
+        },
+        {
+          "date": "2026-12-16",
+          "price": 232.72
+        },
+        {
+          "date": "2026-12-17",
+          "price": 238.93
+        },
+        {
+          "date": "2026-12-18",
+          "price": 236.61
+        },
+        {
+          "date": "2026-12-19",
+          "price": 244.18
+        },
+        {
+          "date": "2026-12-20",
+          "price": 244.12
+        },
+        {
+          "date": "2026-12-21",
+          "price": 248.28
+        },
+        {
+          "date": "2026-12-22",
+          "price": 251.79
+        },
+        {
+          "date": "2026-12-23",
+          "price": 254.95
+        },
+        {
+          "date": "2026-12-24",
+          "price": 248.91
+        },
+        {
+          "date": "2026-12-25",
+          "price": 240.19
+        },
+        {
+          "date": "2026-12-26",
+          "price": 234.11
+        },
+        {
+          "date": "2026-12-27",
+          "price": 238.85
+        },
+        {
+          "date": "2026-12-28",
+          "price": 240.4
+        },
+        {
+          "date": "2026-12-29",
+          "price": 198.19
+        },
+        {
+          "date": "2026-12-30",
+          "price": 200.9
+        }
+      ],
+      "normalized_title": "漫步者lollipodspro无线降噪耳机",
+      "extra": {
+        "brand": "漫步者"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1008505190122",
+      "title": "漫步者 LolliPods Pro 无线降噪耳机",
+      "price": 204.0,
+      "url": "https://item.jd.com/1008505190122.html",
+      "original_price": 263.9,
+      "sales": 13765,
+      "sales_text": "1.4万+人付款",
+      "shop_name": "漫步者京东自营旗舰店",
+      "shop_rating": 4.9,
+      "location": "广东广州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 61.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 240.79
+        },
+        {
+          "date": "2026-12-02",
+          "price": 244.07
+        },
+        {
+          "date": "2026-12-03",
+          "price": 243.55
+        },
+        {
+          "date": "2026-12-04",
+          "price": 250.03
+        },
+        {
+          "date": "2026-12-05",
+          "price": 252.08
+        },
+        {
+          "date": "2026-12-06",
+          "price": 207.83
+        },
+        {
+          "date": "2026-12-07",
+          "price": 221.76
+        },
+        {
+          "date": "2026-12-08",
+          "price": 232.88
+        },
+        {
+          "date": "2026-12-09",
+          "price": 235.66
+        },
+        {
+          "date": "2026-12-10",
+          "price": 228.75
+        },
+        {
+          "date": "2026-12-11",
+          "price": 224.95
+        },
+        {
+          "date": "2026-12-12",
+          "price": 222.21
+        },
+        {
+          "date": "2026-12-13",
+          "price": 221.92
+        },
+        {
+          "date": "2026-12-14",
+          "price": 226.14
+        },
+        {
+          "date": "2026-12-15",
+          "price": 228.35
+        },
+        {
+          "date": "2026-12-16",
+          "price": 236.12
+        },
+        {
+          "date": "2026-12-17",
+          "price": 233.5
+        },
+        {
+          "date": "2026-12-18",
+          "price": 226.67
+        },
+        {
+          "date": "2026-12-19",
+          "price": 229.8
+        },
+        {
+          "date": "2026-12-20",
+          "price": 230.3
+        },
+        {
+          "date": "2026-12-21",
+          "price": 227.96
+        },
+        {
+          "date": "2026-12-22",
+          "price": 234.99
+        },
+        {
+          "date": "2026-12-23",
+          "price": 240.56
+        },
+        {
+          "date": "2026-12-24",
+          "price": 234.98
+        },
+        {
+          "date": "2026-12-25",
+          "price": 232.57
+        },
+        {
+          "date": "2026-12-26",
+          "price": 240.05
+        },
+        {
+          "date": "2026-12-27",
+          "price": 247.56
+        },
+        {
+          "date": "2026-12-28",
+          "price": 241.6
+        },
+        {
+          "date": "2026-12-29",
+          "price": 207.76
+        },
+        {
+          "date": "2026-12-30",
+          "price": 204.0
+        }
+      ],
+      "normalized_title": "漫步者lollipodspro无线降噪耳机",
+      "extra": {
+        "brand": "漫步者"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1009292969720",
+      "title": "倍思 M2s Pro 降噪蓝牙耳机",
+      "price": 216.0,
+      "url": "https://item.jd.com/1009292969720.html",
+      "original_price": 348.0,
+      "sales": 2599,
+      "sales_text": "2599+人付款",
+      "shop_name": "倍思京东自营旗舰店",
+      "shop_rating": 4.92,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 57.8,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 243.23
+        },
+        {
+          "date": "2026-12-02",
+          "price": 246.33
+        },
+        {
+          "date": "2026-12-03",
+          "price": 247.2
+        },
+        {
+          "date": "2026-12-04",
+          "price": 254.13
+        },
+        {
+          "date": "2026-12-05",
+          "price": 261.05
+        },
+        {
+          "date": "2026-12-06",
+          "price": 257.45
+        },
+        {
+          "date": "2026-12-07",
+          "price": 260.58
+        },
+        {
+          "date": "2026-12-08",
+          "price": 215.1
+        },
+        {
+          "date": "2026-12-09",
+          "price": 238.21
+        },
+        {
+          "date": "2026-12-10",
+          "price": 247.4
+        },
+        {
+          "date": "2026-12-11",
+          "price": 199.13
+        },
+        {
+          "date": "2026-12-12",
+          "price": 221.95
+        },
+        {
+          "date": "2026-12-13",
+          "price": 243.2
+        },
+        {
+          "date": "2026-12-14",
+          "price": 243.47
+        },
+        {
+          "date": "2026-12-15",
+          "price": 243.64
+        },
+        {
+          "date": "2026-12-16",
+          "price": 246.92
+        },
+        {
+          "date": "2026-12-17",
+          "price": 246.57
+        },
+        {
+          "date": "2026-12-18",
+          "price": 246.93
+        },
+        {
+          "date": "2026-12-19",
+          "price": 239.8
+        },
+        {
+          "date": "2026-12-20",
+          "price": 248.49
+        },
+        {
+          "date": "2026-12-21",
+          "price": 256.3
+        },
+        {
+          "date": "2026-12-22",
+          "price": 247.18
+        },
+        {
+          "date": "2026-12-23",
+          "price": 240.11
+        },
+        {
+          "date": "2026-12-24",
+          "price": 242.48
+        },
+        {
+          "date": "2026-12-25",
+          "price": 247.44
+        },
+        {
+          "date": "2026-12-26",
+          "price": 254.13
+        },
+        {
+          "date": "2026-12-27",
+          "price": 245.72
+        },
+        {
+          "date": "2026-12-28",
+          "price": 253.04
+        },
+        {
+          "date": "2026-12-29",
+          "price": 216.96
+        },
+        {
+          "date": "2026-12-30",
+          "price": 216.0
+        }
+      ],
+      "normalized_title": "倍思m2spro降噪蓝牙耳机",
+      "extra": {
+        "brand": "倍思"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1007787618646",
+      "title": "小米 Redmi Buds 5 入耳式降噪耳机",
+      "price": 217.0,
+      "url": "https://item.jd.com/1007787618646.html",
+      "original_price": 264.0,
+      "sales": 11737,
+      "sales_text": "1.2万+人付款",
+      "shop_name": "小米京东自营旗舰店",
+      "shop_rating": 4.88,
+      "location": "四川成都",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 59.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 255.11
+        },
+        {
+          "date": "2026-12-02",
+          "price": 252.58
+        },
+        {
+          "date": "2026-12-03",
+          "price": 258.92
+        },
+        {
+          "date": "2026-12-04",
+          "price": 259.98
+        },
+        {
+          "date": "2026-12-05",
+          "price": 257.7
+        },
+        {
+          "date": "2026-12-06",
+          "price": 251.9
+        },
+        {
+          "date": "2026-12-07",
+          "price": 249.76
+        },
+        {
+          "date": "2026-12-08",
+          "price": 254.15
+        },
+        {
+          "date": "2026-12-09",
+          "price": 246.66
+        },
+        {
+          "date": "2026-12-10",
+          "price": 251.67
+        },
+        {
+          "date": "2026-12-11",
+          "price": 245.51
+        },
+        {
+          "date": "2026-12-12",
+          "price": 240.92
+        },
+        {
+          "date": "2026-12-13",
+          "price": 249.39
+        },
+        {
+          "date": "2026-12-14",
+          "price": 245.35
+        },
+        {
+          "date": "2026-12-15",
+          "price": 252.5
+        },
+        {
+          "date": "2026-12-16",
+          "price": 209.48
+        },
+        {
+          "date": "2026-12-17",
+          "price": 236.26
+        },
+        {
+          "date": "2026-12-18",
+          "price": 261.63
+        },
+        {
+          "date": "2026-12-19",
+          "price": 263.62
+        },
+        {
+          "date": "2026-12-20",
+          "price": 254.97
+        },
+        {
+          "date": "2026-12-21",
+          "price": 247.11
+        },
+        {
+          "date": "2026-12-22",
+          "price": 248.48
+        },
+        {
+          "date": "2026-12-23",
+          "price": 240.38
+        },
+        {
+          "date": "2026-12-24",
+          "price": 245.21
+        },
+        {
+          "date": "2026-12-25",
+          "price": 193.7
+        },
+        {
+          "date": "2026-12-26",
+          "price": 223.14
+        },
+        {
+          "date": "2026-12-27",
+          "price": 234.84
+        },
+        {
+          "date": "2026-12-28",
+          "price": 240.87
+        },
+        {
+          "date": "2026-12-29",
+          "price": 216.22
+        },
+        {
+          "date": "2026-12-30",
+          "price": 217.0
+        }
+      ],
+      "normalized_title": "小米redmibuds5入耳式降噪耳机",
+      "extra": {
+        "brand": "小米"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "66685345504",
+      "title": "漫步者 LolliPods Pro 无线降噪耳机",
+      "price": 217.0,
+      "url": "https://item.taobao.com/item.htm?id=66685345504",
+      "original_price": 292.9,
+      "sales": 1081,
+      "sales_text": "1081+人付款",
+      "shop_name": "漫步者淘宝官方旗舰店",
+      "shop_rating": 4.77,
+      "location": "四川成都",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 52.0,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 264.02
+        },
+        {
+          "date": "2026-12-02",
+          "price": 258.94
+        },
+        {
+          "date": "2026-12-03",
+          "price": 261.93
+        },
+        {
+          "date": "2026-12-04",
+          "price": 257.34
+        },
+        {
+          "date": "2026-12-05",
+          "price": 257.2
+        },
+        {
+          "date": "2026-12-06",
+          "price": 259.18
+        },
+        {
+          "date": "2026-12-07",
+          "price": 256.25
+        },
+        {
+          "date": "2026-12-08",
+          "price": 264.64
+        },
+        {
+          "date": "2026-12-09",
+          "price": 260.1
+        },
+        {
+          "date": "2026-12-10",
+          "price": 252.24
+        },
+        {
+          "date": "2026-12-11",
+          "price": 249.53
+        },
+        {
+          "date": "2026-12-12",
+          "price": 254.46
+        },
+        {
+          "date": "2026-12-13",
+          "price": 260.97
+        },
+        {
+          "date": "2026-12-14",
+          "price": 260.1
+        },
+        {
+          "date": "2026-12-15",
+          "price": 263.89
+        },
+        {
+          "date": "2026-12-16",
+          "price": 264.41
+        },
+        {
+          "date": "2026-12-17",
+          "price": 263.07
+        },
+        {
+          "date": "2026-12-18",
+          "price": 242.72
+        },
+        {
+          "date": "2026-12-19",
+          "price": 263.09
+        },
+        {
+          "date": "2026-12-20",
+          "price": 277.59
+        },
+        {
+          "date": "2026-12-21",
+          "price": 272.67
+        },
+        {
+          "date": "2026-12-22",
+          "price": 273.77
+        },
+        {
+          "date": "2026-12-23",
+          "price": 265.22
+        },
+        {
+          "date": "2026-12-24",
+          "price": 262.12
+        },
+        {
+          "date": "2026-12-25",
+          "price": 267.87
+        },
+        {
+          "date": "2026-12-26",
+          "price": 261.38
+        },
+        {
+          "date": "2026-12-27",
+          "price": 268.14
+        },
+        {
+          "date": "2026-12-28",
+          "price": 265.19
+        },
+        {
+          "date": "2026-12-29",
+          "price": 220.39
+        },
+        {
+          "date": "2026-12-30",
+          "price": 217.0
+        }
+      ],
+      "normalized_title": "漫步者lollipodspro无线降噪耳机",
+      "extra": {
+        "brand": "漫步者"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1003233757595",
+      "title": "OPPO Enco Air4 真无线耳机",
+      "price": 226.0,
+      "url": "https://item.jd.com/1003233757595.html",
+      "original_price": 353.0,
+      "sales": 14300,
+      "sales_text": "1.4万+人付款",
+      "shop_name": "OPPO京东自营旗舰店",
+      "shop_rating": 4.9,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 60.2,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 246.25
+        },
+        {
+          "date": "2026-12-02",
+          "price": 253.9
+        },
+        {
+          "date": "2026-12-03",
+          "price": 261.06
+        },
+        {
+          "date": "2026-12-04",
+          "price": 262.25
+        },
+        {
+          "date": "2026-12-05",
+          "price": 264.61
+        },
+        {
+          "date": "2026-12-06",
+          "price": 263.17
+        },
+        {
+          "date": "2026-12-07",
+          "price": 268.0
+        },
+        {
+          "date": "2026-12-08",
+          "price": 268.15
+        },
+        {
+          "date": "2026-12-09",
+          "price": 259.97
+        },
+        {
+          "date": "2026-12-10",
+          "price": 251.46
+        },
+        {
+          "date": "2026-12-11",
+          "price": 252.72
+        },
+        {
+          "date": "2026-12-12",
+          "price": 221.27
+        },
+        {
+          "date": "2026-12-13",
+          "price": 241.62
+        },
+        {
+          "date": "2026-12-14",
+          "price": 250.69
+        },
+        {
+          "date": "2026-12-15",
+          "price": 248.61
+        },
+        {
+          "date": "2026-12-16",
+          "price": 252.99
+        },
+        {
+          "date": "2026-12-17",
+          "price": 252.09
+        },
+        {
+          "date": "2026-12-18",
+          "price": 228.25
+        },
+        {
+          "date": "2026-12-19",
+          "price": 238.24
+        },
+        {
+          "date": "2026-12-20",
+          "price": 246.44
+        },
+        {
+          "date": "2026-12-21",
+          "price": 240.27
+        },
+        {
+          "date": "2026-12-22",
+          "price": 233.36
+        },
+        {
+          "date": "2026-12-23",
+          "price": 241.67
+        },
+        {
+          "date": "2026-12-24",
+          "price": 243.89
+        },
+        {
+          "date": "2026-12-25",
+          "price": 240.66
+        },
+        {
+          "date": "2026-12-26",
+          "price": 246.37
+        },
+        {
+          "date": "2026-12-27",
+          "price": 246.7
+        },
+        {
+          "date": "2026-12-28",
+          "price": 252.0
+        },
+        {
+          "date": "2026-12-29",
+          "price": 231.26
+        },
+        {
+          "date": "2026-12-30",
+          "price": 226.0
+        }
+      ],
+      "normalized_title": "oppoencoair4真无线耳机",
+      "extra": {
+        "brand": "OPPO"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "92802610891",
+      "title": "苹果 AirPods 4 无线蓝牙耳机",
+      "price": 613.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=92802610891",
+      "original_price": 808.9,
+      "sales": 7907,
+      "sales_text": "7907+人付款",
+      "shop_name": "苹果拼多多品牌专营店",
+      "shop_rating": 4.74,
+      "location": "广东深圳",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 44.1,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 656.01
+        },
+        {
+          "date": "2026-12-02",
+          "price": 660.32
+        },
+        {
+          "date": "2026-12-03",
+          "price": 663.51
+        },
+        {
+          "date": "2026-12-04",
+          "price": 642.82
+        },
+        {
+          "date": "2026-12-05",
+          "price": 655.18
+        },
+        {
+          "date": "2026-12-06",
+          "price": 666.86
+        },
+        {
+          "date": "2026-12-07",
+          "price": 648.82
+        },
+        {
+          "date": "2026-12-08",
+          "price": 663.16
+        },
+        {
+          "date": "2026-12-09",
+          "price": 673.41
+        },
+        {
+          "date": "2026-12-10",
+          "price": 692.33
+        },
+        {
+          "date": "2026-12-11",
+          "price": 704.02
+        },
+        {
+          "date": "2026-12-12",
+          "price": 718.33
+        },
+        {
+          "date": "2026-12-13",
+          "price": 730.72
+        },
+        {
+          "date": "2026-12-14",
+          "price": 746.55
+        },
+        {
+          "date": "2026-12-15",
+          "price": 723.89
+        },
+        {
+          "date": "2026-12-16",
+          "price": 733.12
+        },
+        {
+          "date": "2026-12-17",
+          "price": 591.68
+        },
+        {
+          "date": "2026-12-18",
+          "price": 643.05
+        },
+        {
+          "date": "2026-12-19",
+          "price": 680.18
+        },
+        {
+          "date": "2026-12-20",
+          "price": 696.53
+        },
+        {
+          "date": "2026-12-21",
+          "price": 692.43
+        },
+        {
+          "date": "2026-12-22",
+          "price": 692.14
+        },
+        {
+          "date": "2026-12-23",
+          "price": 673.91
+        },
+        {
+          "date": "2026-12-24",
+          "price": 651.42
+        },
+        {
+          "date": "2026-12-25",
+          "price": 636.86
+        },
+        {
+          "date": "2026-12-26",
+          "price": 633.24
+        },
+        {
+          "date": "2026-12-27",
+          "price": 642.33
+        },
+        {
+          "date": "2026-12-28",
+          "price": 643.4
+        },
+        {
+          "date": "2026-12-29",
+          "price": 608.81
+        },
+        {
+          "date": "2026-12-30",
+          "price": 613.9
+        }
+      ],
+      "normalized_title": "苹果airpods4无线蓝牙耳机",
+      "extra": {
+        "brand": "苹果"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "61133213557",
+      "title": "苹果 AirPods 4 无线蓝牙耳机",
+      "price": 832.9,
+      "url": "https://item.taobao.com/item.htm?id=61133213557",
+      "original_price": 1302.9,
+      "sales": 9820,
+      "sales_text": "9820+人付款",
+      "shop_name": "苹果淘宝官方旗舰店",
+      "shop_rating": 4.75,
+      "location": "广东深圳",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 43.2,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 975.19
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1004.19
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1004.93
+        },
+        {
+          "date": "2026-12-04",
+          "price": 991.66
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1010.6
+        },
+        {
+          "date": "2026-12-06",
+          "price": 982.26
+        },
+        {
+          "date": "2026-12-07",
+          "price": 990.57
+        },
+        {
+          "date": "2026-12-08",
+          "price": 960.66
+        },
+        {
+          "date": "2026-12-09",
+          "price": 971.18
+        },
+        {
+          "date": "2026-12-10",
+          "price": 956.03
+        },
+        {
+          "date": "2026-12-11",
+          "price": 951.73
+        },
+        {
+          "date": "2026-12-12",
+          "price": 954.83
+        },
+        {
+          "date": "2026-12-13",
+          "price": 928.58
+        },
+        {
+          "date": "2026-12-14",
+          "price": 942.66
+        },
+        {
+          "date": "2026-12-15",
+          "price": 963.83
+        },
+        {
+          "date": "2026-12-16",
+          "price": 938.87
+        },
+        {
+          "date": "2026-12-17",
+          "price": 947.01
+        },
+        {
+          "date": "2026-12-18",
+          "price": 832.77
+        },
+        {
+          "date": "2026-12-19",
+          "price": 913.21
+        },
+        {
+          "date": "2026-12-20",
+          "price": 945.98
+        },
+        {
+          "date": "2026-12-21",
+          "price": 847.55
+        },
+        {
+          "date": "2026-12-22",
+          "price": 922.39
+        },
+        {
+          "date": "2026-12-23",
+          "price": 955.88
+        },
+        {
+          "date": "2026-12-24",
+          "price": 968.1
+        },
+        {
+          "date": "2026-12-25",
+          "price": 955.15
+        },
+        {
+          "date": "2026-12-26",
+          "price": 974.41
+        },
+        {
+          "date": "2026-12-27",
+          "price": 973.85
+        },
+        {
+          "date": "2026-12-28",
+          "price": 957.62
+        },
+        {
+          "date": "2026-12-29",
+          "price": 827.41
+        },
+        {
+          "date": "2026-12-30",
+          "price": 832.9
+        }
+      ],
+      "normalized_title": "苹果airpods4无线蓝牙耳机",
+      "extra": {
+        "brand": "苹果"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1008878190998",
+      "title": "苹果 AirPods 4 无线蓝牙耳机",
+      "price": 1080.9,
+      "url": "https://item.jd.com/1008878190998.html",
+      "original_price": 1682.9,
+      "sales": 3495,
+      "sales_text": "3495+人付款",
+      "shop_name": "苹果京东自营旗舰店",
+      "shop_rating": 4.97,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 45.4,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 1175.02
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1154.05
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1185.31
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1066.01
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1095.4
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1141.78
+        },
+        {
+          "date": "2026-12-07",
+          "price": 1159.25
+        },
+        {
+          "date": "2026-12-08",
+          "price": 1153.88
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1127.49
+        },
+        {
+          "date": "2026-12-10",
+          "price": 1165.02
+        },
+        {
+          "date": "2026-12-11",
+          "price": 1144.19
+        },
+        {
+          "date": "2026-12-12",
+          "price": 1113.88
+        },
+        {
+          "date": "2026-12-13",
+          "price": 1139.66
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1176.86
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1140.34
+        },
+        {
+          "date": "2026-12-16",
+          "price": 928.43
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1060.63
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1192.73
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1159.1
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1121.15
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1110.74
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1088.06
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1069.5
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1063.4
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1115.46
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1094.51
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1091.3
+        },
+        {
+          "date": "2026-12-28",
+          "price": 1108.42
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1076.43
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1080.9
+        }
+      ],
+      "normalized_title": "苹果airpods4无线蓝牙耳机",
+      "extra": {
+        "brand": "苹果"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "90854058744",
+      "title": "索尼 WF-1000XM5 旗舰降噪豆",
+      "price": 1149.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=90854058744",
+      "original_price": 1557.0,
+      "sales": 3452,
+      "sales_text": "3452+人付款",
+      "shop_name": "索尼拼多多品牌专营店",
+      "shop_rating": 4.56,
+      "location": "北京",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 34.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 1294.76
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1297.02
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1283.54
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1259.24
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1308.44
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1122.55
+        },
+        {
+          "date": "2026-12-07",
+          "price": 1245.88
+        },
+        {
+          "date": "2026-12-08",
+          "price": 1277.03
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1253.26
+        },
+        {
+          "date": "2026-12-10",
+          "price": 1289.37
+        },
+        {
+          "date": "2026-12-11",
+          "price": 1280.51
+        },
+        {
+          "date": "2026-12-12",
+          "price": 1285.95
+        },
+        {
+          "date": "2026-12-13",
+          "price": 1317.75
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1303.47
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1330.32
+        },
+        {
+          "date": "2026-12-16",
+          "price": 1304.45
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1317.49
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1346.86
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1353.45
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1345.62
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1387.82
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1372.43
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1343.52
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1308.89
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1266.93
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1247.24
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1216.56
+        },
+        {
+          "date": "2026-12-28",
+          "price": 1270.44
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1173.49
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1149.9
+        }
+      ],
+      "normalized_title": "索尼wf1000m5旗舰降噪豆",
+      "extra": {
+        "brand": "索尼"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1005590794249",
+      "title": "索尼 WF-1000XM5 旗舰降噪豆",
+      "price": 1551.0,
+      "url": "https://item.jd.com/1005590794249.html",
+      "original_price": 2262.9,
+      "sales": 686,
+      "sales_text": "686+人付款",
+      "shop_name": "索尼京东自营旗舰店",
+      "shop_rating": 4.76,
+      "location": "江苏苏州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 35.6,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 1757.35
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1713.69
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1772.69
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1494.85
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1659.11
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1746.35
+        },
+        {
+          "date": "2026-12-07",
+          "price": 1748.61
+        },
+        {
+          "date": "2026-12-08",
+          "price": 1730.73
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1733.18
+        },
+        {
+          "date": "2026-12-10",
+          "price": 1748.83
+        },
+        {
+          "date": "2026-12-11",
+          "price": 1717.14
+        },
+        {
+          "date": "2026-12-12",
+          "price": 1758.86
+        },
+        {
+          "date": "2026-12-13",
+          "price": 1814.74
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1780.8
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1740.87
+        },
+        {
+          "date": "2026-12-16",
+          "price": 1734.67
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1735.8
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1746.93
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1755.17
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1752.23
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1748.29
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1402.64
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1579.51
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1723.89
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1680.63
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1693.1
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1646.7
+        },
+        {
+          "date": "2026-12-28",
+          "price": 1677.97
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1596.29
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1551.0
+        }
+      ],
+      "normalized_title": "索尼wf1000m5旗舰降噪豆",
+      "extra": {
+        "brand": "索尼"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "69603681771",
+      "title": "索尼 WF-1000XM5 旗舰降噪豆",
+      "price": 1688.9,
+      "url": "https://item.taobao.com/item.htm?id=69603681771",
+      "original_price": 2450.0,
+      "sales": 21506,
+      "sales_text": "2.2万+人付款",
+      "shop_name": "索尼淘宝官方旗舰店",
+      "shop_rating": 4.83,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 44.6,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 1863.71
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1856.69
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1847.96
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1797.29
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1784.87
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1789.7
+        },
+        {
+          "date": "2026-12-07",
+          "price": 1829.83
+        },
+        {
+          "date": "2026-12-08",
+          "price": 1830.93
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1792.65
+        },
+        {
+          "date": "2026-12-10",
+          "price": 1830.76
+        },
+        {
+          "date": "2026-12-11",
+          "price": 1851.12
+        },
+        {
+          "date": "2026-12-12",
+          "price": 1726.75
+        },
+        {
+          "date": "2026-12-13",
+          "price": 1868.98
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1962.19
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1915.81
+        },
+        {
+          "date": "2026-12-16",
+          "price": 1961.08
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1909.23
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1947.12
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1982.81
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1999.07
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1978.45
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1982.62
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1974.29
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1961.27
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1994.77
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1993.7
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1976.43
+        },
+        {
+          "date": "2026-12-28",
+          "price": 2026.31
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1669.55
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1688.9
+        }
+      ],
+      "normalized_title": "索尼wf1000m5旗舰降噪豆",
+      "extra": {
+        "brand": "索尼"
+      }
+    }
+  ],
+  "platform_summary": [
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "color": "#d63384",
+      "count": 8,
+      "min_price": 76.9,
+      "avg_price": 325.44,
+      "median_price": 177.0,
+      "total_sales": 196140,
+      "avg_rating": 4.63
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "color": "#ff6a00",
+      "count": 8,
+      "min_price": 126.0,
+      "avg_price": 447.8,
+      "median_price": 190.9,
+      "total_sales": 56326,
+      "avg_rating": 4.74
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "color": "#e1251b",
+      "count": 8,
+      "min_price": 144.9,
+      "avg_price": 479.09,
+      "median_price": 217.0,
+      "total_sales": 58806,
+      "avg_rating": 4.91
+    }
+  ],
+  "recommendations": {
+    "cheapest": "99779345763",
+    "best_value": "99779345763",
+    "best_sales": "90496283854",
+    "best_rated": "1008318411258"
+  },
+  "raw_products": [
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1008505190122",
+      "title": "漫步者 LolliPods Pro 无线降噪耳机",
+      "price": 204.0,
+      "url": "https://item.jd.com/1008505190122.html",
+      "original_price": 263.9,
+      "sales": 13765,
+      "sales_text": "1.4万+人付款",
+      "shop_name": "漫步者京东自营旗舰店",
+      "shop_rating": 4.9,
+      "location": "广东广州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 61.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 240.79
+        },
+        {
+          "date": "2026-12-02",
+          "price": 244.07
+        },
+        {
+          "date": "2026-12-03",
+          "price": 243.55
+        },
+        {
+          "date": "2026-12-04",
+          "price": 250.03
+        },
+        {
+          "date": "2026-12-05",
+          "price": 252.08
+        },
+        {
+          "date": "2026-12-06",
+          "price": 207.83
+        },
+        {
+          "date": "2026-12-07",
+          "price": 221.76
+        },
+        {
+          "date": "2026-12-08",
+          "price": 232.88
+        },
+        {
+          "date": "2026-12-09",
+          "price": 235.66
+        },
+        {
+          "date": "2026-12-10",
+          "price": 228.75
+        },
+        {
+          "date": "2026-12-11",
+          "price": 224.95
+        },
+        {
+          "date": "2026-12-12",
+          "price": 222.21
+        },
+        {
+          "date": "2026-12-13",
+          "price": 221.92
+        },
+        {
+          "date": "2026-12-14",
+          "price": 226.14
+        },
+        {
+          "date": "2026-12-15",
+          "price": 228.35
+        },
+        {
+          "date": "2026-12-16",
+          "price": 236.12
+        },
+        {
+          "date": "2026-12-17",
+          "price": 233.5
+        },
+        {
+          "date": "2026-12-18",
+          "price": 226.67
+        },
+        {
+          "date": "2026-12-19",
+          "price": 229.8
+        },
+        {
+          "date": "2026-12-20",
+          "price": 230.3
+        },
+        {
+          "date": "2026-12-21",
+          "price": 227.96
+        },
+        {
+          "date": "2026-12-22",
+          "price": 234.99
+        },
+        {
+          "date": "2026-12-23",
+          "price": 240.56
+        },
+        {
+          "date": "2026-12-24",
+          "price": 234.98
+        },
+        {
+          "date": "2026-12-25",
+          "price": 232.57
+        },
+        {
+          "date": "2026-12-26",
+          "price": 240.05
+        },
+        {
+          "date": "2026-12-27",
+          "price": 247.56
+        },
+        {
+          "date": "2026-12-28",
+          "price": 241.6
+        },
+        {
+          "date": "2026-12-29",
+          "price": 207.76
+        },
+        {
+          "date": "2026-12-30",
+          "price": 204.0
+        }
+      ],
+      "normalized_title": "漫步者lollipodspro无线降噪耳机",
+      "extra": {
+        "brand": "漫步者"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1007787618646",
+      "title": "小米 Redmi Buds 5 入耳式降噪耳机",
+      "price": 217.0,
+      "url": "https://item.jd.com/1007787618646.html",
+      "original_price": 264.0,
+      "sales": 11737,
+      "sales_text": "1.2万+人付款",
+      "shop_name": "小米京东自营旗舰店",
+      "shop_rating": 4.88,
+      "location": "四川成都",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 59.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 255.11
+        },
+        {
+          "date": "2026-12-02",
+          "price": 252.58
+        },
+        {
+          "date": "2026-12-03",
+          "price": 258.92
+        },
+        {
+          "date": "2026-12-04",
+          "price": 259.98
+        },
+        {
+          "date": "2026-12-05",
+          "price": 257.7
+        },
+        {
+          "date": "2026-12-06",
+          "price": 251.9
+        },
+        {
+          "date": "2026-12-07",
+          "price": 249.76
+        },
+        {
+          "date": "2026-12-08",
+          "price": 254.15
+        },
+        {
+          "date": "2026-12-09",
+          "price": 246.66
+        },
+        {
+          "date": "2026-12-10",
+          "price": 251.67
+        },
+        {
+          "date": "2026-12-11",
+          "price": 245.51
+        },
+        {
+          "date": "2026-12-12",
+          "price": 240.92
+        },
+        {
+          "date": "2026-12-13",
+          "price": 249.39
+        },
+        {
+          "date": "2026-12-14",
+          "price": 245.35
+        },
+        {
+          "date": "2026-12-15",
+          "price": 252.5
+        },
+        {
+          "date": "2026-12-16",
+          "price": 209.48
+        },
+        {
+          "date": "2026-12-17",
+          "price": 236.26
+        },
+        {
+          "date": "2026-12-18",
+          "price": 261.63
+        },
+        {
+          "date": "2026-12-19",
+          "price": 263.62
+        },
+        {
+          "date": "2026-12-20",
+          "price": 254.97
+        },
+        {
+          "date": "2026-12-21",
+          "price": 247.11
+        },
+        {
+          "date": "2026-12-22",
+          "price": 248.48
+        },
+        {
+          "date": "2026-12-23",
+          "price": 240.38
+        },
+        {
+          "date": "2026-12-24",
+          "price": 245.21
+        },
+        {
+          "date": "2026-12-25",
+          "price": 193.7
+        },
+        {
+          "date": "2026-12-26",
+          "price": 223.14
+        },
+        {
+          "date": "2026-12-27",
+          "price": 234.84
+        },
+        {
+          "date": "2026-12-28",
+          "price": 240.87
+        },
+        {
+          "date": "2026-12-29",
+          "price": 216.22
+        },
+        {
+          "date": "2026-12-30",
+          "price": 217.0
+        }
+      ],
+      "normalized_title": "小米redmibuds5入耳式降噪耳机",
+      "extra": {
+        "brand": "小米"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1007809756386",
+      "title": "华为 FreeBuds SE 2 真无线耳机",
+      "price": 192.9,
+      "url": "https://item.jd.com/1007809756386.html",
+      "original_price": 255.0,
+      "sales": 6974,
+      "sales_text": "6974+人付款",
+      "shop_name": "华为京东自营旗舰店",
+      "shop_rating": 4.92,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 62.0,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 213.23
+        },
+        {
+          "date": "2026-12-02",
+          "price": 220.05
+        },
+        {
+          "date": "2026-12-03",
+          "price": 219.63
+        },
+        {
+          "date": "2026-12-04",
+          "price": 214.24
+        },
+        {
+          "date": "2026-12-05",
+          "price": 220.23
+        },
+        {
+          "date": "2026-12-06",
+          "price": 220.81
+        },
+        {
+          "date": "2026-12-07",
+          "price": 223.54
+        },
+        {
+          "date": "2026-12-08",
+          "price": 226.22
+        },
+        {
+          "date": "2026-12-09",
+          "price": 229.95
+        },
+        {
+          "date": "2026-12-10",
+          "price": 225.47
+        },
+        {
+          "date": "2026-12-11",
+          "price": 228.65
+        },
+        {
+          "date": "2026-12-12",
+          "price": 229.25
+        },
+        {
+          "date": "2026-12-13",
+          "price": 229.53
+        },
+        {
+          "date": "2026-12-14",
+          "price": 221.06
+        },
+        {
+          "date": "2026-12-15",
+          "price": 227.23
+        },
+        {
+          "date": "2026-12-16",
+          "price": 231.22
+        },
+        {
+          "date": "2026-12-17",
+          "price": 232.26
+        },
+        {
+          "date": "2026-12-18",
+          "price": 209.94
+        },
+        {
+          "date": "2026-12-19",
+          "price": 214.66
+        },
+        {
+          "date": "2026-12-20",
+          "price": 219.35
+        },
+        {
+          "date": "2026-12-21",
+          "price": 214.47
+        },
+        {
+          "date": "2026-12-22",
+          "price": 217.37
+        },
+        {
+          "date": "2026-12-23",
+          "price": 209.87
+        },
+        {
+          "date": "2026-12-24",
+          "price": 215.26
+        },
+        {
+          "date": "2026-12-25",
+          "price": 209.16
+        },
+        {
+          "date": "2026-12-26",
+          "price": 208.57
+        },
+        {
+          "date": "2026-12-27",
+          "price": 210.48
+        },
+        {
+          "date": "2026-12-28",
+          "price": 214.03
+        },
+        {
+          "date": "2026-12-29",
+          "price": 198.65
+        },
+        {
+          "date": "2026-12-30",
+          "price": 192.9
+        }
+      ],
+      "normalized_title": "华为freebudsse2真无线耳机",
+      "extra": {
+        "brand": "华为"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1008318411258",
+      "title": "QCY ArcBuds Lite 主动降噪耳机",
+      "price": 144.9,
+      "url": "https://item.jd.com/1008318411258.html",
+      "original_price": 216.9,
+      "sales": 5250,
+      "sales_text": "5250+人付款",
+      "shop_name": "QCY京东自营旗舰店",
+      "shop_rating": 4.99,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 69.8,
+      "badges": [
+        "口碑之选",
+        "京东低价"
+      ],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 167.44
+        },
+        {
+          "date": "2026-12-02",
+          "price": 165.39
+        },
+        {
+          "date": "2026-12-03",
+          "price": 169.21
+        },
+        {
+          "date": "2026-12-04",
+          "price": 174.55
+        },
+        {
+          "date": "2026-12-05",
+          "price": 170.71
+        },
+        {
+          "date": "2026-12-06",
+          "price": 167.77
+        },
+        {
+          "date": "2026-12-07",
+          "price": 162.31
+        },
+        {
+          "date": "2026-12-08",
+          "price": 168.16
+        },
+        {
+          "date": "2026-12-09",
+          "price": 164.98
+        },
+        {
+          "date": "2026-12-10",
+          "price": 167.7
+        },
+        {
+          "date": "2026-12-11",
+          "price": 163.22
+        },
+        {
+          "date": "2026-12-12",
+          "price": 136.71
+        },
+        {
+          "date": "2026-12-13",
+          "price": 152.29
+        },
+        {
+          "date": "2026-12-14",
+          "price": 159.75
+        },
+        {
+          "date": "2026-12-15",
+          "price": 158.73
+        },
+        {
+          "date": "2026-12-16",
+          "price": 154.44
+        },
+        {
+          "date": "2026-12-17",
+          "price": 152.69
+        },
+        {
+          "date": "2026-12-18",
+          "price": 149.89
+        },
+        {
+          "date": "2026-12-19",
+          "price": 150.07
+        },
+        {
+          "date": "2026-12-20",
+          "price": 148.79
+        },
+        {
+          "date": "2026-12-21",
+          "price": 144.85
+        },
+        {
+          "date": "2026-12-22",
+          "price": 148.71
+        },
+        {
+          "date": "2026-12-23",
+          "price": 152.53
+        },
+        {
+          "date": "2026-12-24",
+          "price": 156.9
+        },
+        {
+          "date": "2026-12-25",
+          "price": 159.1
+        },
+        {
+          "date": "2026-12-26",
+          "price": 157.46
+        },
+        {
+          "date": "2026-12-27",
+          "price": 155.51
+        },
+        {
+          "date": "2026-12-28",
+          "price": 160.82
+        },
+        {
+          "date": "2026-12-29",
+          "price": 145.0
+        },
+        {
+          "date": "2026-12-30",
+          "price": 144.9
+        }
+      ],
+      "normalized_title": "qcyarcbudslite主动降噪耳机",
+      "extra": {
+        "brand": "QCY"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1008878190998",
+      "title": "苹果 AirPods 4 无线蓝牙耳机",
+      "price": 1080.9,
+      "url": "https://item.jd.com/1008878190998.html",
+      "original_price": 1682.9,
+      "sales": 3495,
+      "sales_text": "3495+人付款",
+      "shop_name": "苹果京东自营旗舰店",
+      "shop_rating": 4.97,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 45.4,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 1175.02
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1154.05
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1185.31
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1066.01
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1095.4
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1141.78
+        },
+        {
+          "date": "2026-12-07",
+          "price": 1159.25
+        },
+        {
+          "date": "2026-12-08",
+          "price": 1153.88
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1127.49
+        },
+        {
+          "date": "2026-12-10",
+          "price": 1165.02
+        },
+        {
+          "date": "2026-12-11",
+          "price": 1144.19
+        },
+        {
+          "date": "2026-12-12",
+          "price": 1113.88
+        },
+        {
+          "date": "2026-12-13",
+          "price": 1139.66
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1176.86
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1140.34
+        },
+        {
+          "date": "2026-12-16",
+          "price": 928.43
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1060.63
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1192.73
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1159.1
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1121.15
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1110.74
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1088.06
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1069.5
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1063.4
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1115.46
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1094.51
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1091.3
+        },
+        {
+          "date": "2026-12-28",
+          "price": 1108.42
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1076.43
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1080.9
+        }
+      ],
+      "normalized_title": "苹果airpods4无线蓝牙耳机",
+      "extra": {
+        "brand": "苹果"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1005590794249",
+      "title": "索尼 WF-1000XM5 旗舰降噪豆",
+      "price": 1551.0,
+      "url": "https://item.jd.com/1005590794249.html",
+      "original_price": 2262.9,
+      "sales": 686,
+      "sales_text": "686+人付款",
+      "shop_name": "索尼京东自营旗舰店",
+      "shop_rating": 4.76,
+      "location": "江苏苏州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 35.6,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 1757.35
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1713.69
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1772.69
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1494.85
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1659.11
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1746.35
+        },
+        {
+          "date": "2026-12-07",
+          "price": 1748.61
+        },
+        {
+          "date": "2026-12-08",
+          "price": 1730.73
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1733.18
+        },
+        {
+          "date": "2026-12-10",
+          "price": 1748.83
+        },
+        {
+          "date": "2026-12-11",
+          "price": 1717.14
+        },
+        {
+          "date": "2026-12-12",
+          "price": 1758.86
+        },
+        {
+          "date": "2026-12-13",
+          "price": 1814.74
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1780.8
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1740.87
+        },
+        {
+          "date": "2026-12-16",
+          "price": 1734.67
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1735.8
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1746.93
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1755.17
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1752.23
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1748.29
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1402.64
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1579.51
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1723.89
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1680.63
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1693.1
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1646.7
+        },
+        {
+          "date": "2026-12-28",
+          "price": 1677.97
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1596.29
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1551.0
+        }
+      ],
+      "normalized_title": "索尼wf1000m5旗舰降噪豆",
+      "extra": {
+        "brand": "索尼"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1009292969720",
+      "title": "倍思 M2s Pro 降噪蓝牙耳机",
+      "price": 216.0,
+      "url": "https://item.jd.com/1009292969720.html",
+      "original_price": 348.0,
+      "sales": 2599,
+      "sales_text": "2599+人付款",
+      "shop_name": "倍思京东自营旗舰店",
+      "shop_rating": 4.92,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 57.8,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 243.23
+        },
+        {
+          "date": "2026-12-02",
+          "price": 246.33
+        },
+        {
+          "date": "2026-12-03",
+          "price": 247.2
+        },
+        {
+          "date": "2026-12-04",
+          "price": 254.13
+        },
+        {
+          "date": "2026-12-05",
+          "price": 261.05
+        },
+        {
+          "date": "2026-12-06",
+          "price": 257.45
+        },
+        {
+          "date": "2026-12-07",
+          "price": 260.58
+        },
+        {
+          "date": "2026-12-08",
+          "price": 215.1
+        },
+        {
+          "date": "2026-12-09",
+          "price": 238.21
+        },
+        {
+          "date": "2026-12-10",
+          "price": 247.4
+        },
+        {
+          "date": "2026-12-11",
+          "price": 199.13
+        },
+        {
+          "date": "2026-12-12",
+          "price": 221.95
+        },
+        {
+          "date": "2026-12-13",
+          "price": 243.2
+        },
+        {
+          "date": "2026-12-14",
+          "price": 243.47
+        },
+        {
+          "date": "2026-12-15",
+          "price": 243.64
+        },
+        {
+          "date": "2026-12-16",
+          "price": 246.92
+        },
+        {
+          "date": "2026-12-17",
+          "price": 246.57
+        },
+        {
+          "date": "2026-12-18",
+          "price": 246.93
+        },
+        {
+          "date": "2026-12-19",
+          "price": 239.8
+        },
+        {
+          "date": "2026-12-20",
+          "price": 248.49
+        },
+        {
+          "date": "2026-12-21",
+          "price": 256.3
+        },
+        {
+          "date": "2026-12-22",
+          "price": 247.18
+        },
+        {
+          "date": "2026-12-23",
+          "price": 240.11
+        },
+        {
+          "date": "2026-12-24",
+          "price": 242.48
+        },
+        {
+          "date": "2026-12-25",
+          "price": 247.44
+        },
+        {
+          "date": "2026-12-26",
+          "price": 254.13
+        },
+        {
+          "date": "2026-12-27",
+          "price": 245.72
+        },
+        {
+          "date": "2026-12-28",
+          "price": 253.04
+        },
+        {
+          "date": "2026-12-29",
+          "price": 216.96
+        },
+        {
+          "date": "2026-12-30",
+          "price": 216.0
+        }
+      ],
+      "normalized_title": "倍思m2spro降噪蓝牙耳机",
+      "extra": {
+        "brand": "倍思"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1003233757595",
+      "title": "OPPO Enco Air4 真无线耳机",
+      "price": 226.0,
+      "url": "https://item.jd.com/1003233757595.html",
+      "original_price": 353.0,
+      "sales": 14300,
+      "sales_text": "1.4万+人付款",
+      "shop_name": "OPPO京东自营旗舰店",
+      "shop_rating": 4.9,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 60.2,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 246.25
+        },
+        {
+          "date": "2026-12-02",
+          "price": 253.9
+        },
+        {
+          "date": "2026-12-03",
+          "price": 261.06
+        },
+        {
+          "date": "2026-12-04",
+          "price": 262.25
+        },
+        {
+          "date": "2026-12-05",
+          "price": 264.61
+        },
+        {
+          "date": "2026-12-06",
+          "price": 263.17
+        },
+        {
+          "date": "2026-12-07",
+          "price": 268.0
+        },
+        {
+          "date": "2026-12-08",
+          "price": 268.15
+        },
+        {
+          "date": "2026-12-09",
+          "price": 259.97
+        },
+        {
+          "date": "2026-12-10",
+          "price": 251.46
+        },
+        {
+          "date": "2026-12-11",
+          "price": 252.72
+        },
+        {
+          "date": "2026-12-12",
+          "price": 221.27
+        },
+        {
+          "date": "2026-12-13",
+          "price": 241.62
+        },
+        {
+          "date": "2026-12-14",
+          "price": 250.69
+        },
+        {
+          "date": "2026-12-15",
+          "price": 248.61
+        },
+        {
+          "date": "2026-12-16",
+          "price": 252.99
+        },
+        {
+          "date": "2026-12-17",
+          "price": 252.09
+        },
+        {
+          "date": "2026-12-18",
+          "price": 228.25
+        },
+        {
+          "date": "2026-12-19",
+          "price": 238.24
+        },
+        {
+          "date": "2026-12-20",
+          "price": 246.44
+        },
+        {
+          "date": "2026-12-21",
+          "price": 240.27
+        },
+        {
+          "date": "2026-12-22",
+          "price": 233.36
+        },
+        {
+          "date": "2026-12-23",
+          "price": 241.67
+        },
+        {
+          "date": "2026-12-24",
+          "price": 243.89
+        },
+        {
+          "date": "2026-12-25",
+          "price": 240.66
+        },
+        {
+          "date": "2026-12-26",
+          "price": 246.37
+        },
+        {
+          "date": "2026-12-27",
+          "price": 246.7
+        },
+        {
+          "date": "2026-12-28",
+          "price": 252.0
+        },
+        {
+          "date": "2026-12-29",
+          "price": 231.26
+        },
+        {
+          "date": "2026-12-30",
+          "price": 226.0
+        }
+      ],
+      "normalized_title": "oppoencoair4真无线耳机",
+      "extra": {
+        "brand": "OPPO"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1008505190122",
+      "title": "漫步者 LolliPods Pro 无线降噪耳机",
+      "price": 204.0,
+      "url": "https://item.jd.com/1008505190122.html",
+      "original_price": 263.9,
+      "sales": 13765,
+      "sales_text": "1.4万+人付款",
+      "shop_name": "漫步者京东自营旗舰店",
+      "shop_rating": 4.9,
+      "location": "广东广州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": null,
+      "badges": [],
+      "price_trend": [],
+      "normalized_title": "漫步者lollipodspro无线降噪耳机",
+      "extra": {
+        "brand": "漫步者"
+      }
+    },
+    {
+      "platform": "jd",
+      "platform_name": "京东",
+      "platform_product_id": "1000351974011",
+      "title": "【官方正品】小米 Redmi Buds 5 入耳式降噪耳机",
+      "price": 217.0,
+      "url": "https://item.jd.com/1000351974011.html",
+      "original_price": 264.0,
+      "sales": 11737,
+      "sales_text": "1.2万+人付款",
+      "shop_name": "小米京东自营旗舰店",
+      "shop_rating": 4.88,
+      "location": "四川成都",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": null,
+      "badges": [],
+      "price_trend": [],
+      "normalized_title": "小米redmibuds5入耳式降噪耳机",
+      "extra": {
+        "brand": "小米"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "66685345504",
+      "title": "漫步者 LolliPods Pro 无线降噪耳机",
+      "price": 217.0,
+      "url": "https://item.taobao.com/item.htm?id=66685345504",
+      "original_price": 292.9,
+      "sales": 1081,
+      "sales_text": "1081+人付款",
+      "shop_name": "漫步者淘宝官方旗舰店",
+      "shop_rating": 4.77,
+      "location": "四川成都",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 52.0,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 264.02
+        },
+        {
+          "date": "2026-12-02",
+          "price": 258.94
+        },
+        {
+          "date": "2026-12-03",
+          "price": 261.93
+        },
+        {
+          "date": "2026-12-04",
+          "price": 257.34
+        },
+        {
+          "date": "2026-12-05",
+          "price": 257.2
+        },
+        {
+          "date": "2026-12-06",
+          "price": 259.18
+        },
+        {
+          "date": "2026-12-07",
+          "price": 256.25
+        },
+        {
+          "date": "2026-12-08",
+          "price": 264.64
+        },
+        {
+          "date": "2026-12-09",
+          "price": 260.1
+        },
+        {
+          "date": "2026-12-10",
+          "price": 252.24
+        },
+        {
+          "date": "2026-12-11",
+          "price": 249.53
+        },
+        {
+          "date": "2026-12-12",
+          "price": 254.46
+        },
+        {
+          "date": "2026-12-13",
+          "price": 260.97
+        },
+        {
+          "date": "2026-12-14",
+          "price": 260.1
+        },
+        {
+          "date": "2026-12-15",
+          "price": 263.89
+        },
+        {
+          "date": "2026-12-16",
+          "price": 264.41
+        },
+        {
+          "date": "2026-12-17",
+          "price": 263.07
+        },
+        {
+          "date": "2026-12-18",
+          "price": 242.72
+        },
+        {
+          "date": "2026-12-19",
+          "price": 263.09
+        },
+        {
+          "date": "2026-12-20",
+          "price": 277.59
+        },
+        {
+          "date": "2026-12-21",
+          "price": 272.67
+        },
+        {
+          "date": "2026-12-22",
+          "price": 273.77
+        },
+        {
+          "date": "2026-12-23",
+          "price": 265.22
+        },
+        {
+          "date": "2026-12-24",
+          "price": 262.12
+        },
+        {
+          "date": "2026-12-25",
+          "price": 267.87
+        },
+        {
+          "date": "2026-12-26",
+          "price": 261.38
+        },
+        {
+          "date": "2026-12-27",
+          "price": 268.14
+        },
+        {
+          "date": "2026-12-28",
+          "price": 265.19
+        },
+        {
+          "date": "2026-12-29",
+          "price": 220.39
+        },
+        {
+          "date": "2026-12-30",
+          "price": 217.0
+        }
+      ],
+      "normalized_title": "漫步者lollipodspro无线降噪耳机",
+      "extra": {
+        "brand": "漫步者"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "64406083359",
+      "title": "小米 Redmi Buds 5 入耳式降噪耳机",
+      "price": 190.9,
+      "url": "https://item.taobao.com/item.htm?id=64406083359",
+      "original_price": 272.9,
+      "sales": 485,
+      "sales_text": "485+人付款",
+      "shop_name": "小米淘宝官方旗舰店",
+      "shop_rating": 4.76,
+      "location": "江苏苏州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 52.5,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 216.96
+        },
+        {
+          "date": "2026-12-02",
+          "price": 218.32
+        },
+        {
+          "date": "2026-12-03",
+          "price": 219.92
+        },
+        {
+          "date": "2026-12-04",
+          "price": 220.65
+        },
+        {
+          "date": "2026-12-05",
+          "price": 214.13
+        },
+        {
+          "date": "2026-12-06",
+          "price": 220.77
+        },
+        {
+          "date": "2026-12-07",
+          "price": 182.16
+        },
+        {
+          "date": "2026-12-08",
+          "price": 207.42
+        },
+        {
+          "date": "2026-12-09",
+          "price": 227.69
+        },
+        {
+          "date": "2026-12-10",
+          "price": 230.93
+        },
+        {
+          "date": "2026-12-11",
+          "price": 235.89
+        },
+        {
+          "date": "2026-12-12",
+          "price": 230.03
+        },
+        {
+          "date": "2026-12-13",
+          "price": 228.38
+        },
+        {
+          "date": "2026-12-14",
+          "price": 229.63
+        },
+        {
+          "date": "2026-12-15",
+          "price": 229.5
+        },
+        {
+          "date": "2026-12-16",
+          "price": 221.67
+        },
+        {
+          "date": "2026-12-17",
+          "price": 223.79
+        },
+        {
+          "date": "2026-12-18",
+          "price": 223.73
+        },
+        {
+          "date": "2026-12-19",
+          "price": 218.87
+        },
+        {
+          "date": "2026-12-20",
+          "price": 219.66
+        },
+        {
+          "date": "2026-12-21",
+          "price": 220.9
+        },
+        {
+          "date": "2026-12-22",
+          "price": 226.67
+        },
+        {
+          "date": "2026-12-23",
+          "price": 227.71
+        },
+        {
+          "date": "2026-12-24",
+          "price": 232.74
+        },
+        {
+          "date": "2026-12-25",
+          "price": 228.86
+        },
+        {
+          "date": "2026-12-26",
+          "price": 227.68
+        },
+        {
+          "date": "2026-12-27",
+          "price": 226.22
+        },
+        {
+          "date": "2026-12-28",
+          "price": 220.49
+        },
+        {
+          "date": "2026-12-29",
+          "price": 188.85
+        },
+        {
+          "date": "2026-12-30",
+          "price": 190.9
+        }
+      ],
+      "normalized_title": "小米redmibuds5入耳式降噪耳机",
+      "extra": {
+        "brand": "小米"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "63759453777",
+      "title": "华为 FreeBuds SE 2 真无线耳机",
+      "price": 157.9,
+      "url": "https://item.taobao.com/item.htm?id=63759453777",
+      "original_price": 194.9,
+      "sales": 420,
+      "sales_text": "420+人付款",
+      "shop_name": "华为淘宝官方旗舰店",
+      "shop_rating": 4.74,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 55.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 178.15
+        },
+        {
+          "date": "2026-12-02",
+          "price": 176.9
+        },
+        {
+          "date": "2026-12-03",
+          "price": 180.77
+        },
+        {
+          "date": "2026-12-04",
+          "price": 180.05
+        },
+        {
+          "date": "2026-12-05",
+          "price": 181.34
+        },
+        {
+          "date": "2026-12-06",
+          "price": 175.47
+        },
+        {
+          "date": "2026-12-07",
+          "price": 172.15
+        },
+        {
+          "date": "2026-12-08",
+          "price": 171.19
+        },
+        {
+          "date": "2026-12-09",
+          "price": 167.01
+        },
+        {
+          "date": "2026-12-10",
+          "price": 166.44
+        },
+        {
+          "date": "2026-12-11",
+          "price": 165.86
+        },
+        {
+          "date": "2026-12-12",
+          "price": 162.58
+        },
+        {
+          "date": "2026-12-13",
+          "price": 159.35
+        },
+        {
+          "date": "2026-12-14",
+          "price": 162.48
+        },
+        {
+          "date": "2026-12-15",
+          "price": 162.75
+        },
+        {
+          "date": "2026-12-16",
+          "price": 168.64
+        },
+        {
+          "date": "2026-12-17",
+          "price": 166.65
+        },
+        {
+          "date": "2026-12-18",
+          "price": 138.5
+        },
+        {
+          "date": "2026-12-19",
+          "price": 162.15
+        },
+        {
+          "date": "2026-12-20",
+          "price": 179.16
+        },
+        {
+          "date": "2026-12-21",
+          "price": 180.2
+        },
+        {
+          "date": "2026-12-22",
+          "price": 183.32
+        },
+        {
+          "date": "2026-12-23",
+          "price": 188.37
+        },
+        {
+          "date": "2026-12-24",
+          "price": 191.28
+        },
+        {
+          "date": "2026-12-25",
+          "price": 185.0
+        },
+        {
+          "date": "2026-12-26",
+          "price": 181.72
+        },
+        {
+          "date": "2026-12-27",
+          "price": 182.65
+        },
+        {
+          "date": "2026-12-28",
+          "price": 179.9
+        },
+        {
+          "date": "2026-12-29",
+          "price": 161.98
+        },
+        {
+          "date": "2026-12-30",
+          "price": 157.9
+        }
+      ],
+      "normalized_title": "华为freebudsse2真无线耳机",
+      "extra": {
+        "brand": "华为"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "69208605345",
+      "title": "QCY ArcBuds Lite 主动降噪耳机",
+      "price": 126.0,
+      "url": "https://item.taobao.com/item.htm?id=69208605345",
+      "original_price": 154.0,
+      "sales": 1257,
+      "sales_text": "1257+人付款",
+      "shop_name": "QCY淘宝官方旗舰店",
+      "shop_rating": 4.6,
+      "location": "广东广州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 60.9,
+      "badges": [
+        "淘宝低价"
+      ],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 137.42
+        },
+        {
+          "date": "2026-12-02",
+          "price": 134.31
+        },
+        {
+          "date": "2026-12-03",
+          "price": 132.94
+        },
+        {
+          "date": "2026-12-04",
+          "price": 130.86
+        },
+        {
+          "date": "2026-12-05",
+          "price": 133.04
+        },
+        {
+          "date": "2026-12-06",
+          "price": 134.07
+        },
+        {
+          "date": "2026-12-07",
+          "price": 134.89
+        },
+        {
+          "date": "2026-12-08",
+          "price": 133.73
+        },
+        {
+          "date": "2026-12-09",
+          "price": 133.88
+        },
+        {
+          "date": "2026-12-10",
+          "price": 138.0
+        },
+        {
+          "date": "2026-12-11",
+          "price": 141.43
+        },
+        {
+          "date": "2026-12-12",
+          "price": 139.33
+        },
+        {
+          "date": "2026-12-13",
+          "price": 141.03
+        },
+        {
+          "date": "2026-12-14",
+          "price": 141.91
+        },
+        {
+          "date": "2026-12-15",
+          "price": 136.86
+        },
+        {
+          "date": "2026-12-16",
+          "price": 134.87
+        },
+        {
+          "date": "2026-12-17",
+          "price": 130.88
+        },
+        {
+          "date": "2026-12-18",
+          "price": 126.7
+        },
+        {
+          "date": "2026-12-19",
+          "price": 109.58
+        },
+        {
+          "date": "2026-12-20",
+          "price": 118.14
+        },
+        {
+          "date": "2026-12-21",
+          "price": 127.64
+        },
+        {
+          "date": "2026-12-22",
+          "price": 127.14
+        },
+        {
+          "date": "2026-12-23",
+          "price": 125.96
+        },
+        {
+          "date": "2026-12-24",
+          "price": 122.67
+        },
+        {
+          "date": "2026-12-25",
+          "price": 119.88
+        },
+        {
+          "date": "2026-12-26",
+          "price": 122.72
+        },
+        {
+          "date": "2026-12-27",
+          "price": 125.08
+        },
+        {
+          "date": "2026-12-28",
+          "price": 123.28
+        },
+        {
+          "date": "2026-12-29",
+          "price": 128.55
+        },
+        {
+          "date": "2026-12-30",
+          "price": 126.0
+        }
+      ],
+      "normalized_title": "qcyarcbudslite主动降噪耳机",
+      "extra": {
+        "brand": "QCY"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "61133213557",
+      "title": "苹果 AirPods 4 无线蓝牙耳机",
+      "price": 832.9,
+      "url": "https://item.taobao.com/item.htm?id=61133213557",
+      "original_price": 1302.9,
+      "sales": 9820,
+      "sales_text": "9820+人付款",
+      "shop_name": "苹果淘宝官方旗舰店",
+      "shop_rating": 4.75,
+      "location": "广东深圳",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 43.2,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 975.19
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1004.19
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1004.93
+        },
+        {
+          "date": "2026-12-04",
+          "price": 991.66
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1010.6
+        },
+        {
+          "date": "2026-12-06",
+          "price": 982.26
+        },
+        {
+          "date": "2026-12-07",
+          "price": 990.57
+        },
+        {
+          "date": "2026-12-08",
+          "price": 960.66
+        },
+        {
+          "date": "2026-12-09",
+          "price": 971.18
+        },
+        {
+          "date": "2026-12-10",
+          "price": 956.03
+        },
+        {
+          "date": "2026-12-11",
+          "price": 951.73
+        },
+        {
+          "date": "2026-12-12",
+          "price": 954.83
+        },
+        {
+          "date": "2026-12-13",
+          "price": 928.58
+        },
+        {
+          "date": "2026-12-14",
+          "price": 942.66
+        },
+        {
+          "date": "2026-12-15",
+          "price": 963.83
+        },
+        {
+          "date": "2026-12-16",
+          "price": 938.87
+        },
+        {
+          "date": "2026-12-17",
+          "price": 947.01
+        },
+        {
+          "date": "2026-12-18",
+          "price": 832.77
+        },
+        {
+          "date": "2026-12-19",
+          "price": 913.21
+        },
+        {
+          "date": "2026-12-20",
+          "price": 945.98
+        },
+        {
+          "date": "2026-12-21",
+          "price": 847.55
+        },
+        {
+          "date": "2026-12-22",
+          "price": 922.39
+        },
+        {
+          "date": "2026-12-23",
+          "price": 955.88
+        },
+        {
+          "date": "2026-12-24",
+          "price": 968.1
+        },
+        {
+          "date": "2026-12-25",
+          "price": 955.15
+        },
+        {
+          "date": "2026-12-26",
+          "price": 974.41
+        },
+        {
+          "date": "2026-12-27",
+          "price": 973.85
+        },
+        {
+          "date": "2026-12-28",
+          "price": 957.62
+        },
+        {
+          "date": "2026-12-29",
+          "price": 827.41
+        },
+        {
+          "date": "2026-12-30",
+          "price": 832.9
+        }
+      ],
+      "normalized_title": "苹果airpods4无线蓝牙耳机",
+      "extra": {
+        "brand": "苹果"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "69603681771",
+      "title": "索尼 WF-1000XM5 旗舰降噪豆",
+      "price": 1688.9,
+      "url": "https://item.taobao.com/item.htm?id=69603681771",
+      "original_price": 2450.0,
+      "sales": 21506,
+      "sales_text": "2.2万+人付款",
+      "shop_name": "索尼淘宝官方旗舰店",
+      "shop_rating": 4.83,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 44.6,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 1863.71
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1856.69
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1847.96
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1797.29
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1784.87
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1789.7
+        },
+        {
+          "date": "2026-12-07",
+          "price": 1829.83
+        },
+        {
+          "date": "2026-12-08",
+          "price": 1830.93
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1792.65
+        },
+        {
+          "date": "2026-12-10",
+          "price": 1830.76
+        },
+        {
+          "date": "2026-12-11",
+          "price": 1851.12
+        },
+        {
+          "date": "2026-12-12",
+          "price": 1726.75
+        },
+        {
+          "date": "2026-12-13",
+          "price": 1868.98
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1962.19
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1915.81
+        },
+        {
+          "date": "2026-12-16",
+          "price": 1961.08
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1909.23
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1947.12
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1982.81
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1999.07
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1978.45
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1982.62
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1974.29
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1961.27
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1994.77
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1993.7
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1976.43
+        },
+        {
+          "date": "2026-12-28",
+          "price": 2026.31
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1669.55
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1688.9
+        }
+      ],
+      "normalized_title": "索尼wf1000m5旗舰降噪豆",
+      "extra": {
+        "brand": "索尼"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "64057702852",
+      "title": "倍思 M2s Pro 降噪蓝牙耳机",
+      "price": 180.9,
+      "url": "https://item.taobao.com/item.htm?id=64057702852",
+      "original_price": 259.9,
+      "sales": 20137,
+      "sales_text": "2.0万+人付款",
+      "shop_name": "倍思淘宝官方旗舰店",
+      "shop_rating": 4.8,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 62.6,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 216.82
+        },
+        {
+          "date": "2026-12-02",
+          "price": 213.15
+        },
+        {
+          "date": "2026-12-03",
+          "price": 206.75
+        },
+        {
+          "date": "2026-12-04",
+          "price": 204.36
+        },
+        {
+          "date": "2026-12-05",
+          "price": 209.91
+        },
+        {
+          "date": "2026-12-06",
+          "price": 186.79
+        },
+        {
+          "date": "2026-12-07",
+          "price": 202.44
+        },
+        {
+          "date": "2026-12-08",
+          "price": 207.34
+        },
+        {
+          "date": "2026-12-09",
+          "price": 205.57
+        },
+        {
+          "date": "2026-12-10",
+          "price": 203.02
+        },
+        {
+          "date": "2026-12-11",
+          "price": 197.14
+        },
+        {
+          "date": "2026-12-12",
+          "price": 159.9
+        },
+        {
+          "date": "2026-12-13",
+          "price": 183.7
+        },
+        {
+          "date": "2026-12-14",
+          "price": 193.28
+        },
+        {
+          "date": "2026-12-15",
+          "price": 188.86
+        },
+        {
+          "date": "2026-12-16",
+          "price": 185.47
+        },
+        {
+          "date": "2026-12-17",
+          "price": 193.53
+        },
+        {
+          "date": "2026-12-18",
+          "price": 197.32
+        },
+        {
+          "date": "2026-12-19",
+          "price": 201.95
+        },
+        {
+          "date": "2026-12-20",
+          "price": 199.21
+        },
+        {
+          "date": "2026-12-21",
+          "price": 204.14
+        },
+        {
+          "date": "2026-12-22",
+          "price": 204.32
+        },
+        {
+          "date": "2026-12-23",
+          "price": 199.64
+        },
+        {
+          "date": "2026-12-24",
+          "price": 203.94
+        },
+        {
+          "date": "2026-12-25",
+          "price": 204.17
+        },
+        {
+          "date": "2026-12-26",
+          "price": 202.49
+        },
+        {
+          "date": "2026-12-27",
+          "price": 207.93
+        },
+        {
+          "date": "2026-12-28",
+          "price": 210.68
+        },
+        {
+          "date": "2026-12-29",
+          "price": 183.61
+        },
+        {
+          "date": "2026-12-30",
+          "price": 180.9
+        }
+      ],
+      "normalized_title": "倍思m2spro降噪蓝牙耳机",
+      "extra": {
+        "brand": "倍思"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "67608750455",
+      "title": "OPPO Enco Air4 真无线耳机",
+      "price": 187.9,
+      "url": "https://item.taobao.com/item.htm?id=67608750455",
+      "original_price": 252.0,
+      "sales": 1620,
+      "sales_text": "1620+人付款",
+      "shop_name": "OPPO淘宝官方旗舰店",
+      "shop_rating": 4.7,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 53.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 208.34
+        },
+        {
+          "date": "2026-12-02",
+          "price": 201.65
+        },
+        {
+          "date": "2026-12-03",
+          "price": 199.61
+        },
+        {
+          "date": "2026-12-04",
+          "price": 193.34
+        },
+        {
+          "date": "2026-12-05",
+          "price": 197.14
+        },
+        {
+          "date": "2026-12-06",
+          "price": 195.6
+        },
+        {
+          "date": "2026-12-07",
+          "price": 197.45
+        },
+        {
+          "date": "2026-12-08",
+          "price": 192.46
+        },
+        {
+          "date": "2026-12-09",
+          "price": 197.88
+        },
+        {
+          "date": "2026-12-10",
+          "price": 196.09
+        },
+        {
+          "date": "2026-12-11",
+          "price": 200.74
+        },
+        {
+          "date": "2026-12-12",
+          "price": 195.74
+        },
+        {
+          "date": "2026-12-13",
+          "price": 203.59
+        },
+        {
+          "date": "2026-12-14",
+          "price": 209.51
+        },
+        {
+          "date": "2026-12-15",
+          "price": 177.82
+        },
+        {
+          "date": "2026-12-16",
+          "price": 201.9
+        },
+        {
+          "date": "2026-12-17",
+          "price": 215.39
+        },
+        {
+          "date": "2026-12-18",
+          "price": 211.53
+        },
+        {
+          "date": "2026-12-19",
+          "price": 217.19
+        },
+        {
+          "date": "2026-12-20",
+          "price": 212.03
+        },
+        {
+          "date": "2026-12-21",
+          "price": 204.53
+        },
+        {
+          "date": "2026-12-22",
+          "price": 209.91
+        },
+        {
+          "date": "2026-12-23",
+          "price": 208.07
+        },
+        {
+          "date": "2026-12-24",
+          "price": 208.07
+        },
+        {
+          "date": "2026-12-25",
+          "price": 208.39
+        },
+        {
+          "date": "2026-12-26",
+          "price": 211.38
+        },
+        {
+          "date": "2026-12-27",
+          "price": 208.86
+        },
+        {
+          "date": "2026-12-28",
+          "price": 209.5
+        },
+        {
+          "date": "2026-12-29",
+          "price": 189.49
+        },
+        {
+          "date": "2026-12-30",
+          "price": 187.9
+        }
+      ],
+      "normalized_title": "oppoencoair4真无线耳机",
+      "extra": {
+        "brand": "OPPO"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "66685345504",
+      "title": "漫步者 LolliPods Pro 无线降噪耳机",
+      "price": 217.0,
+      "url": "https://item.taobao.com/item.htm?id=66685345504",
+      "original_price": 292.9,
+      "sales": 1081,
+      "sales_text": "1081+人付款",
+      "shop_name": "漫步者淘宝官方旗舰店",
+      "shop_rating": 4.77,
+      "location": "四川成都",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": null,
+      "badges": [],
+      "price_trend": [],
+      "normalized_title": "漫步者lollipodspro无线降噪耳机",
+      "extra": {
+        "brand": "漫步者"
+      }
+    },
+    {
+      "platform": "taobao",
+      "platform_name": "淘宝",
+      "platform_product_id": "69280867995",
+      "title": "【新品冲量】小米 Redmi Buds 5 入耳式降噪耳机",
+      "price": 190.9,
+      "url": "https://item.taobao.com/item.htm?id=69280867995",
+      "original_price": 272.9,
+      "sales": 485,
+      "sales_text": "485+人付款",
+      "shop_name": "小米淘宝官方旗舰店",
+      "shop_rating": 4.76,
+      "location": "江苏苏州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": null,
+      "badges": [],
+      "price_trend": [],
+      "normalized_title": "小米redmibuds5入耳式降噪耳机",
+      "extra": {
+        "brand": "小米"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "94245937320",
+      "title": "漫步者 LolliPods Pro 无线降噪耳机",
+      "price": 200.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=94245937320",
+      "original_price": 311.9,
+      "sales": 27514,
+      "sales_text": "2.8万+人付款",
+      "shop_name": "漫步者拼多多品牌专营店",
+      "shop_rating": 4.61,
+      "location": "浙江杭州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 56.5,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 229.28
+        },
+        {
+          "date": "2026-12-02",
+          "price": 237.17
+        },
+        {
+          "date": "2026-12-03",
+          "price": 241.22
+        },
+        {
+          "date": "2026-12-04",
+          "price": 245.51
+        },
+        {
+          "date": "2026-12-05",
+          "price": 197.29
+        },
+        {
+          "date": "2026-12-06",
+          "price": 228.97
+        },
+        {
+          "date": "2026-12-07",
+          "price": 255.58
+        },
+        {
+          "date": "2026-12-08",
+          "price": 247.95
+        },
+        {
+          "date": "2026-12-09",
+          "price": 248.89
+        },
+        {
+          "date": "2026-12-10",
+          "price": 244.68
+        },
+        {
+          "date": "2026-12-11",
+          "price": 244.74
+        },
+        {
+          "date": "2026-12-12",
+          "price": 236.34
+        },
+        {
+          "date": "2026-12-13",
+          "price": 233.21
+        },
+        {
+          "date": "2026-12-14",
+          "price": 227.49
+        },
+        {
+          "date": "2026-12-15",
+          "price": 235.49
+        },
+        {
+          "date": "2026-12-16",
+          "price": 232.72
+        },
+        {
+          "date": "2026-12-17",
+          "price": 238.93
+        },
+        {
+          "date": "2026-12-18",
+          "price": 236.61
+        },
+        {
+          "date": "2026-12-19",
+          "price": 244.18
+        },
+        {
+          "date": "2026-12-20",
+          "price": 244.12
+        },
+        {
+          "date": "2026-12-21",
+          "price": 248.28
+        },
+        {
+          "date": "2026-12-22",
+          "price": 251.79
+        },
+        {
+          "date": "2026-12-23",
+          "price": 254.95
+        },
+        {
+          "date": "2026-12-24",
+          "price": 248.91
+        },
+        {
+          "date": "2026-12-25",
+          "price": 240.19
+        },
+        {
+          "date": "2026-12-26",
+          "price": 234.11
+        },
+        {
+          "date": "2026-12-27",
+          "price": 238.85
+        },
+        {
+          "date": "2026-12-28",
+          "price": 240.4
+        },
+        {
+          "date": "2026-12-29",
+          "price": 198.19
+        },
+        {
+          "date": "2026-12-30",
+          "price": 200.9
+        }
+      ],
+      "normalized_title": "漫步者lollipodspro无线降噪耳机",
+      "extra": {
+        "brand": "漫步者"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "92119037395",
+      "title": "小米 Redmi Buds 5 入耳式降噪耳机",
+      "price": 115.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=92119037395",
+      "original_price": 151.0,
+      "sales": 15413,
+      "sales_text": "1.5万+人付款",
+      "shop_name": "小米拼多多品牌专营店",
+      "shop_rating": 4.54,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 67.5,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 126.0
+        },
+        {
+          "date": "2026-12-02",
+          "price": 121.64
+        },
+        {
+          "date": "2026-12-03",
+          "price": 123.28
+        },
+        {
+          "date": "2026-12-04",
+          "price": 102.9
+        },
+        {
+          "date": "2026-12-05",
+          "price": 114.48
+        },
+        {
+          "date": "2026-12-06",
+          "price": 108.93
+        },
+        {
+          "date": "2026-12-07",
+          "price": 113.51
+        },
+        {
+          "date": "2026-12-08",
+          "price": 119.7
+        },
+        {
+          "date": "2026-12-09",
+          "price": 121.37
+        },
+        {
+          "date": "2026-12-10",
+          "price": 123.06
+        },
+        {
+          "date": "2026-12-11",
+          "price": 120.66
+        },
+        {
+          "date": "2026-12-12",
+          "price": 125.29
+        },
+        {
+          "date": "2026-12-13",
+          "price": 129.15
+        },
+        {
+          "date": "2026-12-14",
+          "price": 127.49
+        },
+        {
+          "date": "2026-12-15",
+          "price": 125.38
+        },
+        {
+          "date": "2026-12-16",
+          "price": 121.52
+        },
+        {
+          "date": "2026-12-17",
+          "price": 119.49
+        },
+        {
+          "date": "2026-12-18",
+          "price": 119.31
+        },
+        {
+          "date": "2026-12-19",
+          "price": 124.04
+        },
+        {
+          "date": "2026-12-20",
+          "price": 122.91
+        },
+        {
+          "date": "2026-12-21",
+          "price": 127.5
+        },
+        {
+          "date": "2026-12-22",
+          "price": 131.62
+        },
+        {
+          "date": "2026-12-23",
+          "price": 126.9
+        },
+        {
+          "date": "2026-12-24",
+          "price": 123.59
+        },
+        {
+          "date": "2026-12-25",
+          "price": 126.78
+        },
+        {
+          "date": "2026-12-26",
+          "price": 124.28
+        },
+        {
+          "date": "2026-12-27",
+          "price": 127.23
+        },
+        {
+          "date": "2026-12-28",
+          "price": 129.86
+        },
+        {
+          "date": "2026-12-29",
+          "price": 119.23
+        },
+        {
+          "date": "2026-12-30",
+          "price": 115.9
+        }
+      ],
+      "normalized_title": "小米redmibuds5入耳式降噪耳机",
+      "extra": {
+        "brand": "小米"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "90496283854",
+      "title": "华为 FreeBuds SE 2 真无线耳机",
+      "price": 130.0,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=90496283854",
+      "original_price": 176.0,
+      "sales": 107237,
+      "sales_text": "10.7万+人付款",
+      "shop_name": "华为拼多多品牌专营店",
+      "shop_rating": 4.6,
+      "location": "广东深圳",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 69.6,
+      "badges": [
+        "销量爆款"
+      ],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 135.79
+        },
+        {
+          "date": "2026-12-02",
+          "price": 136.65
+        },
+        {
+          "date": "2026-12-03",
+          "price": 132.85
+        },
+        {
+          "date": "2026-12-04",
+          "price": 135.2
+        },
+        {
+          "date": "2026-12-05",
+          "price": 132.46
+        },
+        {
+          "date": "2026-12-06",
+          "price": 129.65
+        },
+        {
+          "date": "2026-12-07",
+          "price": 128.64
+        },
+        {
+          "date": "2026-12-08",
+          "price": 128.17
+        },
+        {
+          "date": "2026-12-09",
+          "price": 126.56
+        },
+        {
+          "date": "2026-12-10",
+          "price": 126.89
+        },
+        {
+          "date": "2026-12-11",
+          "price": 124.94
+        },
+        {
+          "date": "2026-12-12",
+          "price": 126.56
+        },
+        {
+          "date": "2026-12-13",
+          "price": 81.84
+        },
+        {
+          "date": "2026-12-14",
+          "price": 107.66
+        },
+        {
+          "date": "2026-12-15",
+          "price": 131.95
+        },
+        {
+          "date": "2026-12-16",
+          "price": 136.44
+        },
+        {
+          "date": "2026-12-17",
+          "price": 139.81
+        },
+        {
+          "date": "2026-12-18",
+          "price": 144.22
+        },
+        {
+          "date": "2026-12-19",
+          "price": 147.07
+        },
+        {
+          "date": "2026-12-20",
+          "price": 144.94
+        },
+        {
+          "date": "2026-12-21",
+          "price": 140.04
+        },
+        {
+          "date": "2026-12-22",
+          "price": 142.27
+        },
+        {
+          "date": "2026-12-23",
+          "price": 144.23
+        },
+        {
+          "date": "2026-12-24",
+          "price": 139.64
+        },
+        {
+          "date": "2026-12-25",
+          "price": 137.7
+        },
+        {
+          "date": "2026-12-26",
+          "price": 133.1
+        },
+        {
+          "date": "2026-12-27",
+          "price": 133.3
+        },
+        {
+          "date": "2026-12-28",
+          "price": 132.81
+        },
+        {
+          "date": "2026-12-29",
+          "price": 132.13
+        },
+        {
+          "date": "2026-12-30",
+          "price": 130.0
+        }
+      ],
+      "normalized_title": "华为freebudsse2真无线耳机",
+      "extra": {
+        "brand": "华为"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "99779345763",
+      "title": "QCY ArcBuds Lite 主动降噪耳机",
+      "price": 76.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=99779345763",
+      "original_price": 115.0,
+      "sales": 1840,
+      "sales_text": "1840+人付款",
+      "shop_name": "QCY拼多多品牌专营店",
+      "shop_rating": 4.58,
+      "location": "江苏苏州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 80.7,
+      "badges": [
+        "全网最低价",
+        "性价比之选"
+      ],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 87.88
+        },
+        {
+          "date": "2026-12-02",
+          "price": 87.04
+        },
+        {
+          "date": "2026-12-03",
+          "price": 84.19
+        },
+        {
+          "date": "2026-12-04",
+          "price": 86.5
+        },
+        {
+          "date": "2026-12-05",
+          "price": 86.19
+        },
+        {
+          "date": "2026-12-06",
+          "price": 88.55
+        },
+        {
+          "date": "2026-12-07",
+          "price": 88.2
+        },
+        {
+          "date": "2026-12-08",
+          "price": 88.15
+        },
+        {
+          "date": "2026-12-09",
+          "price": 89.34
+        },
+        {
+          "date": "2026-12-10",
+          "price": 88.72
+        },
+        {
+          "date": "2026-12-11",
+          "price": 87.74
+        },
+        {
+          "date": "2026-12-12",
+          "price": 90.07
+        },
+        {
+          "date": "2026-12-13",
+          "price": 88.73
+        },
+        {
+          "date": "2026-12-14",
+          "price": 87.75
+        },
+        {
+          "date": "2026-12-15",
+          "price": 88.09
+        },
+        {
+          "date": "2026-12-16",
+          "price": 85.43
+        },
+        {
+          "date": "2026-12-17",
+          "price": 86.2
+        },
+        {
+          "date": "2026-12-18",
+          "price": 87.6
+        },
+        {
+          "date": "2026-12-19",
+          "price": 74.06
+        },
+        {
+          "date": "2026-12-20",
+          "price": 82.68
+        },
+        {
+          "date": "2026-12-21",
+          "price": 91.3
+        },
+        {
+          "date": "2026-12-22",
+          "price": 90.52
+        },
+        {
+          "date": "2026-12-23",
+          "price": 91.46
+        },
+        {
+          "date": "2026-12-24",
+          "price": 92.88
+        },
+        {
+          "date": "2026-12-25",
+          "price": 91.06
+        },
+        {
+          "date": "2026-12-26",
+          "price": 89.07
+        },
+        {
+          "date": "2026-12-27",
+          "price": 86.28
+        },
+        {
+          "date": "2026-12-28",
+          "price": 87.19
+        },
+        {
+          "date": "2026-12-29",
+          "price": 77.79
+        },
+        {
+          "date": "2026-12-30",
+          "price": 76.9
+        }
+      ],
+      "normalized_title": "qcyarcbudslite主动降噪耳机",
+      "extra": {
+        "brand": "QCY"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "92802610891",
+      "title": "苹果 AirPods 4 无线蓝牙耳机",
+      "price": 613.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=92802610891",
+      "original_price": 808.9,
+      "sales": 7907,
+      "sales_text": "7907+人付款",
+      "shop_name": "苹果拼多多品牌专营店",
+      "shop_rating": 4.74,
+      "location": "广东深圳",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 44.1,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 656.01
+        },
+        {
+          "date": "2026-12-02",
+          "price": 660.32
+        },
+        {
+          "date": "2026-12-03",
+          "price": 663.51
+        },
+        {
+          "date": "2026-12-04",
+          "price": 642.82
+        },
+        {
+          "date": "2026-12-05",
+          "price": 655.18
+        },
+        {
+          "date": "2026-12-06",
+          "price": 666.86
+        },
+        {
+          "date": "2026-12-07",
+          "price": 648.82
+        },
+        {
+          "date": "2026-12-08",
+          "price": 663.16
+        },
+        {
+          "date": "2026-12-09",
+          "price": 673.41
+        },
+        {
+          "date": "2026-12-10",
+          "price": 692.33
+        },
+        {
+          "date": "2026-12-11",
+          "price": 704.02
+        },
+        {
+          "date": "2026-12-12",
+          "price": 718.33
+        },
+        {
+          "date": "2026-12-13",
+          "price": 730.72
+        },
+        {
+          "date": "2026-12-14",
+          "price": 746.55
+        },
+        {
+          "date": "2026-12-15",
+          "price": 723.89
+        },
+        {
+          "date": "2026-12-16",
+          "price": 733.12
+        },
+        {
+          "date": "2026-12-17",
+          "price": 591.68
+        },
+        {
+          "date": "2026-12-18",
+          "price": 643.05
+        },
+        {
+          "date": "2026-12-19",
+          "price": 680.18
+        },
+        {
+          "date": "2026-12-20",
+          "price": 696.53
+        },
+        {
+          "date": "2026-12-21",
+          "price": 692.43
+        },
+        {
+          "date": "2026-12-22",
+          "price": 692.14
+        },
+        {
+          "date": "2026-12-23",
+          "price": 673.91
+        },
+        {
+          "date": "2026-12-24",
+          "price": 651.42
+        },
+        {
+          "date": "2026-12-25",
+          "price": 636.86
+        },
+        {
+          "date": "2026-12-26",
+          "price": 633.24
+        },
+        {
+          "date": "2026-12-27",
+          "price": 642.33
+        },
+        {
+          "date": "2026-12-28",
+          "price": 643.4
+        },
+        {
+          "date": "2026-12-29",
+          "price": 608.81
+        },
+        {
+          "date": "2026-12-30",
+          "price": 613.9
+        }
+      ],
+      "normalized_title": "苹果airpods4无线蓝牙耳机",
+      "extra": {
+        "brand": "苹果"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "90854058744",
+      "title": "索尼 WF-1000XM5 旗舰降噪豆",
+      "price": 1149.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=90854058744",
+      "original_price": 1557.0,
+      "sales": 3452,
+      "sales_text": "3452+人付款",
+      "shop_name": "索尼拼多多品牌专营店",
+      "shop_rating": 4.56,
+      "location": "北京",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 34.9,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 1294.76
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1297.02
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1283.54
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1259.24
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1308.44
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1122.55
+        },
+        {
+          "date": "2026-12-07",
+          "price": 1245.88
+        },
+        {
+          "date": "2026-12-08",
+          "price": 1277.03
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1253.26
+        },
+        {
+          "date": "2026-12-10",
+          "price": 1289.37
+        },
+        {
+          "date": "2026-12-11",
+          "price": 1280.51
+        },
+        {
+          "date": "2026-12-12",
+          "price": 1285.95
+        },
+        {
+          "date": "2026-12-13",
+          "price": 1317.75
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1303.47
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1330.32
+        },
+        {
+          "date": "2026-12-16",
+          "price": 1304.45
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1317.49
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1346.86
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1353.45
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1345.62
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1387.82
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1372.43
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1343.52
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1308.89
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1266.93
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1247.24
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1216.56
+        },
+        {
+          "date": "2026-12-28",
+          "price": 1270.44
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1173.49
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1149.9
+        }
+      ],
+      "normalized_title": "索尼wf1000m5旗舰降噪豆",
+      "extra": {
+        "brand": "索尼"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "95060934296",
+      "title": "倍思 M2s Pro 降噪蓝牙耳机",
+      "price": 177.0,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=95060934296",
+      "original_price": 226.9,
+      "sales": 29689,
+      "sales_text": "3.0万+人付款",
+      "shop_name": "倍思拼多多品牌专营店",
+      "shop_rating": 4.72,
+      "location": "上海",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 62.0,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 200.45
+        },
+        {
+          "date": "2026-12-02",
+          "price": 202.19
+        },
+        {
+          "date": "2026-12-03",
+          "price": 201.91
+        },
+        {
+          "date": "2026-12-04",
+          "price": 197.12
+        },
+        {
+          "date": "2026-12-05",
+          "price": 196.26
+        },
+        {
+          "date": "2026-12-06",
+          "price": 193.67
+        },
+        {
+          "date": "2026-12-07",
+          "price": 167.62
+        },
+        {
+          "date": "2026-12-08",
+          "price": 188.25
+        },
+        {
+          "date": "2026-12-09",
+          "price": 192.56
+        },
+        {
+          "date": "2026-12-10",
+          "price": 156.51
+        },
+        {
+          "date": "2026-12-11",
+          "price": 171.89
+        },
+        {
+          "date": "2026-12-12",
+          "price": 186.04
+        },
+        {
+          "date": "2026-12-13",
+          "price": 186.24
+        },
+        {
+          "date": "2026-12-14",
+          "price": 189.38
+        },
+        {
+          "date": "2026-12-15",
+          "price": 188.12
+        },
+        {
+          "date": "2026-12-16",
+          "price": 184.68
+        },
+        {
+          "date": "2026-12-17",
+          "price": 181.43
+        },
+        {
+          "date": "2026-12-18",
+          "price": 177.65
+        },
+        {
+          "date": "2026-12-19",
+          "price": 182.01
+        },
+        {
+          "date": "2026-12-20",
+          "price": 177.79
+        },
+        {
+          "date": "2026-12-21",
+          "price": 174.89
+        },
+        {
+          "date": "2026-12-22",
+          "price": 177.66
+        },
+        {
+          "date": "2026-12-23",
+          "price": 182.32
+        },
+        {
+          "date": "2026-12-24",
+          "price": 187.61
+        },
+        {
+          "date": "2026-12-25",
+          "price": 182.28
+        },
+        {
+          "date": "2026-12-26",
+          "price": 188.37
+        },
+        {
+          "date": "2026-12-27",
+          "price": 193.94
+        },
+        {
+          "date": "2026-12-28",
+          "price": 189.33
+        },
+        {
+          "date": "2026-12-29",
+          "price": 179.53
+        },
+        {
+          "date": "2026-12-30",
+          "price": 177.0
+        }
+      ],
+      "normalized_title": "倍思m2spro降噪蓝牙耳机",
+      "extra": {
+        "brand": "倍思"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "93884370220",
+      "title": "OPPO Enco Air4 真无线耳机",
+      "price": 139.0,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=93884370220",
+      "original_price": 183.0,
+      "sales": 3088,
+      "sales_text": "3088+人付款",
+      "shop_name": "OPPO拼多多品牌专营店",
+      "shop_rating": 4.7,
+      "location": "广东广州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": 62.5,
+      "badges": [],
+      "price_trend": [
+        {
+          "date": "2026-12-01",
+          "price": 151.6
+        },
+        {
+          "date": "2026-12-02",
+          "price": 154.5
+        },
+        {
+          "date": "2026-12-03",
+          "price": 149.95
+        },
+        {
+          "date": "2026-12-04",
+          "price": 145.89
+        },
+        {
+          "date": "2026-12-05",
+          "price": 145.18
+        },
+        {
+          "date": "2026-12-06",
+          "price": 147.02
+        },
+        {
+          "date": "2026-12-07",
+          "price": 147.18
+        },
+        {
+          "date": "2026-12-08",
+          "price": 142.38
+        },
+        {
+          "date": "2026-12-09",
+          "price": 142.31
+        },
+        {
+          "date": "2026-12-10",
+          "price": 147.41
+        },
+        {
+          "date": "2026-12-11",
+          "price": 144.92
+        },
+        {
+          "date": "2026-12-12",
+          "price": 148.22
+        },
+        {
+          "date": "2026-12-13",
+          "price": 147.21
+        },
+        {
+          "date": "2026-12-14",
+          "price": 143.95
+        },
+        {
+          "date": "2026-12-15",
+          "price": 133.78
+        },
+        {
+          "date": "2026-12-16",
+          "price": 146.31
+        },
+        {
+          "date": "2026-12-17",
+          "price": 148.64
+        },
+        {
+          "date": "2026-12-18",
+          "price": 150.49
+        },
+        {
+          "date": "2026-12-19",
+          "price": 120.49
+        },
+        {
+          "date": "2026-12-20",
+          "price": 135.33
+        },
+        {
+          "date": "2026-12-21",
+          "price": 143.49
+        },
+        {
+          "date": "2026-12-22",
+          "price": 140.21
+        },
+        {
+          "date": "2026-12-23",
+          "price": 143.69
+        },
+        {
+          "date": "2026-12-24",
+          "price": 146.92
+        },
+        {
+          "date": "2026-12-25",
+          "price": 152.24
+        },
+        {
+          "date": "2026-12-26",
+          "price": 148.91
+        },
+        {
+          "date": "2026-12-27",
+          "price": 145.96
+        },
+        {
+          "date": "2026-12-28",
+          "price": 149.38
+        },
+        {
+          "date": "2026-12-29",
+          "price": 137.23
+        },
+        {
+          "date": "2026-12-30",
+          "price": 139.0
+        }
+      ],
+      "normalized_title": "oppoencoair4真无线耳机",
+      "extra": {
+        "brand": "OPPO"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "94245937320",
+      "title": "漫步者 LolliPods Pro 无线降噪耳机",
+      "price": 200.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=94245937320",
+      "original_price": 311.9,
+      "sales": 27514,
+      "sales_text": "2.8万+人付款",
+      "shop_name": "漫步者拼多多品牌专营店",
+      "shop_rating": 4.61,
+      "location": "浙江杭州",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": null,
+      "badges": [],
+      "price_trend": [],
+      "normalized_title": "漫步者lollipodspro无线降噪耳机",
+      "extra": {
+        "brand": "漫步者"
+      }
+    },
+    {
+      "platform": "pdd",
+      "platform_name": "拼多多",
+      "platform_product_id": "94521281732",
+      "title": "【新品冲量】小米 Redmi Buds 5 入耳式降噪耳机",
+      "price": 115.9,
+      "url": "https://mobile.yangkeduo.com/goods.html?goods_id=94521281732",
+      "original_price": 151.0,
+      "sales": 15413,
+      "sales_text": "1.5万+人付款",
+      "shop_name": "小米拼多多品牌专营店",
+      "shop_rating": 4.54,
+      "location": "福建厦门",
+      "collected_at": "2026-12-30T16:28:17+08:00",
+      "source_mode": "simulated",
+      "value_score": null,
+      "badges": [],
+      "price_trend": [],
+      "normalized_title": "小米redmibuds5入耳式降噪耳机",
+      "extra": {
+        "brand": "小米"
+      }
+    }
+  ]
+}
